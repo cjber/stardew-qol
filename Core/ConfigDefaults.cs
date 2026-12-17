@@ -14,9 +14,16 @@ public static class ConfigDefaults
     public const bool ShowFacingIndicator = true;
     public const bool ShowFacingHudMessages = true;
 
+    public const bool CandyHuntEnabled = true;
+    public const int CandyHuntSeconds = 180;
+    public const int CandyHuntGoal = 6;
+
     public const bool WorldAlmanacEnabled = true;
     public const string AlmanacOpenKey = "F6";
     public const string AlmanacCopyKey = "F9";
     public const bool ShowSeedOnLoad = true;
     public const bool TeachAlmanacRecipe = true;
+
+    public const bool WeddingGuestsEnabled = true;
+    public const bool WeddingGuestsCheer = true;
 }

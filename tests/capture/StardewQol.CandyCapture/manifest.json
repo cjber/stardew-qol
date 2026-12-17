@@ -1,0 +1,10 @@
+{
+  "Name": "Homestead Helper Candy Hunt Capture",
+  "Author": "cjber",
+  "Version": "1.0.0",
+  "Description": "Test-only harness that plays the Candy Hunt for Homestead Helper screenshots.",
+  "UniqueID": "cjber.StardewQol.CandyCapture",
+  "EntryDll": "StardewQolCandyCapture.dll",
+  "MinimumApiVersion": "4.5.2",
+  "UpdateKeys": []
+}

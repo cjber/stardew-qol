@@ -1,6 +1,6 @@
 {
   "name": "Homestead Helper",
-  "summary": "Adds dated reminders, a facing-direction lock, and a World Almanac with the world seed and farm options.",
+  "summary": "Adds dated reminders, a facing-direction lock, a World Almanac, a Spirit's Eve candy hunt and co-op wedding guests.",
   "categories": ["Gameplay", "Utility"],
   "game_versions": ["1.6.15"]
 }

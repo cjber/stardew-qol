@@ -1,0 +1,10 @@
+{
+  "Name": "Homestead Helper Wedding Capture",
+  "Author": "cjber",
+  "Version": "1.0.0",
+  "Description": "Test-only harness that drives a two-instance LAN wedding for Homestead Helper screenshots.",
+  "UniqueID": "cjber.StardewQol.WeddingCapture",
+  "EntryDll": "StardewQolWeddingCapture.dll",
+  "MinimumApiVersion": "4.5.2",
+  "UpdateKeys": []
+}

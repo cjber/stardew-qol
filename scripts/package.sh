@@ -8,7 +8,7 @@ stage=dist/stage/StardewQol
 rm -rf dist/stage
 mkdir -p "$stage/assets" "$stage/i18n"
 cp "$out/StardewQol.dll" StardewQol/manifest.json "$stage/"
-cp StardewQol/assets/almanac.png "$stage/assets/"
+cp StardewQol/assets/almanac.png StardewQol/assets/cursed-candy.png "$stage/assets/"
 cp StardewQol/i18n/default.json "$stage/i18n/"
 rm -f dist/stardew-qol.zip
 (cd dist/stage && zip -qrD ../stardew-qol.zip StardewQol)
@@ -26,6 +26,7 @@ with zipfile.ZipFile(path) as z:
         "StardewQol/StardewQol.dll",
         "StardewQol/manifest.json",
         "StardewQol/assets/almanac.png",
+        "StardewQol/assets/cursed-candy.png",
         "StardewQol/i18n/default.json",
     ])
     if names != expected:

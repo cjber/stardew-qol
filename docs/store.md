@@ -1,6 +1,6 @@
 # Homestead Helper
 
-Adds dated reminders, a lock for the farmer's facing direction, and a World Almanac with your world seed and farm options to Stardew Valley.
+Adds dated reminders, a lock for the farmer's facing direction, a World Almanac with your world seed and farm options, a Spirit's Eve candy hunt, and seats for co-op players at weddings to Stardew Valley.
 
 For Stardew Valley 1.6.15 with SMAPI 4.5.2 or later.
 
@@ -38,6 +38,18 @@ Press F6 to open the World Almanac page. The World Almanac recipe (5 Wood, 5 Fib
 
 The game forgets the bundle type, the year 1 guarantee, starting cabins and cabin layout after a farm is created. Homestead Helper records them when you create a new farm with the mod installed. On older saves they show as "Not recorded", except bundles, which are detected from your save.
 
+## Trick-or-Treat Candy Hunt
+
+On Spirit's Eve (Fall 27), walk into Pelican Town between 9:00 AM and 11:00 PM to start a candy hunt. Ten candies are hidden around town, two of them cursed. Find 6 sweet candies within 3 minutes, hand villagers the candy they wish for, and avoid Cursed Candy, which costs points and slows you down. Reaching the goal starts the Great Pumpkin finale: find the hidden Golden Pumpkin in 45 seconds for bonus points. Your score decides the prize, from a Golden Pumpkin and 250g up to Magic Rock Candy and 650g.
+
+In co-op the host runs the hunt, farmhands in town take part, and everyone still in town when the hunt is won gets the prize. With a shared wallet the gold is paid once for the team.
+
+The host can run `trick_or_treat_start` in the SMAPI console to start a hunt on any day while standing in town, `trick_or_treat_stop` to end it, and `trick_or_treat_reset` to play again the same day.
+
+## Co-op wedding guests
+
+When a player marries in a co-op game, the other online players stand with the townsfolk beside the altar instead of in a row at the bottom of the screen, and show a heart and jump when the village celebrates after the vows. Players without the mod see the normal wedding.
+
 ## Settings
 
 Settings live in `Mods/StardewQol/config.json` and also appear in Generic Mod Config Menu when installed. Each feature has an `Enabled` switch.
@@ -49,6 +61,8 @@ The top of the settings page in Generic Mod Config Menu, showing the Reminders a
 - `Reminders`: `Enabled`, `OpenMenuKey` (default `F7`), `AlsoShowHudMessage` (default `false`) and `PlaySound` (default `true`).
 - `FacingLock`: `Enabled`, `ToggleKey` (default `F8`), `ControllerToggleKey` (default `LeftStick`), `ShowIndicator` (default `true`) and `ShowHudMessages` (default `true`).
 - `WorldAlmanac`: `Enabled`, `OpenKey` (default `F6`), `CopySeedKey` (default `F9`), `ShowSeedOnLoad` (default `true`) and `TeachAlmanacRecipe` (default `true`).
+- `CandyHunt`: `Enabled`, `HuntSeconds` (default `180`, from 15 to 900) and `CandyGoal` (default `6`, from 1 to 20).
+- `WeddingGuests`: `Enabled` and `Cheer` (default `true`).
 
 Restart the game after changing an `Enabled` switch or editing the file by hand.
 
@@ -57,6 +71,8 @@ Restart the game after changing an `Enabled` switch or editing the file by hand.
 Works in single player and multiplayer. In multiplayer each player keeps their own reminders and facing lock, and the host's farm details fill the World Almanac; install the mod on every player who wants to read it. New-game options are recorded when the host creates the farm with the mod installed. Uninstalling is safe and leaves saves loadable.
 
 Saves that already hold reminders from the earlier reminders mod, or recorded new-game options from the earlier seed mod, are read and kept.
+
+Homestead Helper replaces the separate Trick-or-Treat Candy Hunt and Co-op Wedding Guests mods: remove them when you install it. Cursed Candy you already carry stays valid; their settings are not carried over. In co-op, every player who wants to join the candy hunt or be seated at a wedding needs the mod.
 
 ## Install
 

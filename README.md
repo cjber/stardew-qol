@@ -2,7 +2,7 @@
 
 <h1 align="center">Homestead Helper</h1>
 
-<p align="center">Adds dated reminders, a lock for the farmer's facing direction, and a World Almanac with your world seed and farm options to Stardew Valley.</p>
+<p align="center">Adds dated reminders, a lock for the farmer's facing direction, a World Almanac with your world seed and farm options, a Spirit's Eve candy hunt, and seats for co-op players at weddings to Stardew Valley.</p>
 
 <p align="center">
 <a href="https://github.com/cjber/stardew-qol/actions/workflows/ci.yml"><img src="https://github.com/cjber/stardew-qol/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -19,11 +19,11 @@ The World Almanac page in a farm with seed 424242, remixed bundles, remixed mine
 2. Download the zip from the [releases page](https://github.com/cjber/stardew-qol/releases) and unzip it into your `Stardew Valley/Mods` folder, so you have `Mods/StardewQol/manifest.json`.
 3. Launch the game through SMAPI. The console lists `Homestead Helper 1.0.0 by cjber`.
 
-Generic Mod Config Menu is optional. When it is installed, all settings for the three features appear together in its menu for this mod.
+Generic Mod Config Menu is optional. When it is installed, all settings for the five features appear together in its menu for this mod.
 
 ## Usage
 
-Use F7 for the reminders menu, F8 to lock and release your facing direction, and F6 for the World Almanac page. Each feature can be switched off in its own section of the mod's settings. The sections below give the full controls and console commands for each one.
+Use F7 for the reminders menu, F8 to lock and release your facing direction, and F6 for the World Almanac page. The candy hunt starts by itself on Spirit's Eve in Pelican Town, and wedding guests are seated by themselves at a co-op wedding. Each feature can be switched off in its own section of the mod's settings. The sections below give the full controls and console commands for each one.
 
 ## Reminders
 
@@ -80,6 +80,36 @@ The World Almanac recipe (5 Wood, 5 Fiber) is taught when a save loads. Hold the
 
 The game forgets four choices once a farm exists: bundle type, the year 1 completion guarantee, starting cabins and cabin layout. Homestead Helper records them into a new save when you create a farm with it installed. On older saves these show as "Not recorded", except bundles, which the mod detects by comparing your bundles with the default set and labels "Remixed (detected)" if they differ. Custom farm types from other mods show their display name.
 
+## Trick-or-Treat Candy Hunt
+
+On Spirit's Eve (Fall 27), walk into Pelican Town between 9:00 AM and 11:00 PM to start a candy hunt. Ten candies are hidden on tiles you can reach on foot: eight sweet treats and two Cursed Candy. The HUD shows the goal, your score, the countdown and three villager wishes.
+
+- Walk next to a sweet candy to pick it up for 10 points. It goes into your inventory, or drops at your feet if your inventory is full.
+- Talk to a villager with a wish while carrying the candy they asked for. You get 50 points and 50 friendship points.
+- Cursed Candy costs 20 points and slows you for 12 seconds. It does not count toward the goal.
+- Find 6 sweet candies within 3 minutes to start the Great Pumpkin finale. You then have 45 seconds to find the hidden Golden Pumpkin, with a direction hint, for 80 more points. If the finale runs out, you keep your prize.
+- Your score sets the prize. Trickster wins a Golden Pumpkin and 250g, Prankster 400g, and Spirit's Favourite adds Magic Rock Candy for 650g in total. Each second left on the countdown adds 1 point.
+
+If the countdown ends before you reach the goal, you keep the candies you found. Leaving town during the candy stage ends the hunt; leaving during the finale still pays the prize.
+
+The sweet candies are Cranberry Candy, Chocolate Cake, Cookies, Pink Cake, Pumpkin Pie, Maple Bar, Plum Pudding and Miner's Treat. Cursed Candy is a new item with its own sprite.
+
+In co-op the host runs the hunt. Farmhands in town see the same HUD, pick up candies and hand in wishes, and every player still in town when the hunt is won gets the prize. The host confirms each wish hand-in before the candy leaves your inventory. With a shared wallet the gold is paid once for the team; with separate wallets each player gets it.
+
+The console commands are run by the host:
+
+- `trick_or_treat_start` starts a hunt now while you stand in Pelican Town, on any day.
+- `trick_or_treat_stop` ends the hunt and removes its candies.
+- `trick_or_treat_reset` clears today's record so you can play again today.
+
+Spawned candies and the finale pumpkin are removed when the hunt ends, when the day ends and when a save loads.
+
+## Co-op wedding guests
+
+In a co-op game, when a player marries, every other online player stands with the townsfolk beside the altar instead of waiting in a row at the bottom of the screen. When the villagers celebrate after the vows, the guests show a heart and jump. In a wedding between two players, both are the couple and everyone else is a guest.
+
+Up to seven guests stand beside the altar, filled in player order so every game puts each player on the same spot. Any more guests stand in the back row. Each player sees their own copy of the wedding, so a player without the mod sees the normal wedding. A single-player wedding has no guests, so nothing changes.
+
 ## Settings
 
 `Mods/StardewQol/config.json` is created on first launch. The settings also appear in Generic Mod Config Menu when installed.
@@ -111,6 +141,15 @@ The file has one section per feature:
     "CopySeedKey": "F9",
     "ShowSeedOnLoad": true,
     "TeachAlmanacRecipe": true
+  },
+  "CandyHunt": {
+    "Enabled": true,
+    "HuntSeconds": 180,
+    "CandyGoal": 6
+  },
+  "WeddingGuests": {
+    "Enabled": true,
+    "Cheer": true
   }
 }
 ```
@@ -118,14 +157,20 @@ The file has one section per feature:
 - `Reminders.Enabled` switches the reminders menu, pop-ups and commands off. `OpenMenuKey` is any SMAPI keybind, or blank for F7. `AlsoShowHudMessage` adds each reminder to the bottom-left message list. `PlaySound` plays a chime when a reminder pops up.
 - `FacingLock.Enabled` switches the facing lock off. `ToggleKey` and `ControllerToggleKey` take any SMAPI key name, or `None` to disable one. `ShowIndicator` draws the top-left badge, and `ShowHudMessages` shows a HUD message when the lock changes.
 - `WorldAlmanac.Enabled` switches the page, item, recipe, seed message and commands off. `OpenKey` opens the page, `CopySeedKey` copies the seed, `ShowSeedOnLoad` shows the seed message, and `TeachAlmanacRecipe` teaches the recipe on load.
+- `CandyHunt.Enabled` switches the Spirit's Eve hunt and its commands off. `HuntSeconds` is the candy countdown, from 15 to 900 seconds, and `CandyGoal` is how many sweet candies start the finale, from 1 to 20. Values outside the range are clamped.
+- `WeddingGuests.Enabled` switches guest seating off. `Cheer` turns the heart and jump after the vows on or off.
 
-Each feature has its own default keys, so the three do not clash: F7 for reminders, F8 for the facing lock, and F6 and F9 for the World Almanac. Restart the game after changing an `Enabled` switch or editing the file by hand.
+Each feature has its own default keys, so they do not clash: F7 for reminders, F8 for the facing lock, and F6 and F9 for the World Almanac. Restart the game after changing an `Enabled` switch or editing the file by hand.
 
 ## Compatibility
 
 Works in single player and multiplayer. In multiplayer each player keeps their own reminders and facing lock, and the host's farm details fill the World Almanac; install the mod on every player who wants to read it. New-game options are recorded when the host creates the farm with the mod installed. Uninstalling is safe and leaves saves loadable.
 
 Saves that already hold reminders from the earlier reminders mod, or recorded new-game options from the earlier seed mod, are read and kept.
+
+Homestead Helper replaces the separate Trick-or-Treat Candy Hunt and Co-op Wedding Guests mods: remove them when you install it. Cursed Candy you already carry stays valid. Their settings are not carried over.
+
+The candy hunt and wedding guests need the mod on every player in co-op who wants to take part. The wedding guests edit the wedding scripts in `Data/Weddings` late, so another mod that replaces those scripts can override them.
 
 ## Development
 
@@ -136,10 +181,12 @@ scripts/gate.sh                  # tests, mod build, dist/stardew-qol.zip and SM
 SKIP_MOD_BUILD=1 scripts/gate.sh # tests only, no game needed
 scripts/smoke.sh                 # SMAPI smoke run on Xvfb with the fixture save
 scripts/capture.sh               # rebuild docs/screenshots on Xvfb
+scripts/capture-candy.sh         # rebuild the candy hunt screenshots on Xvfb
+scripts/capture-wedding.sh       # rebuild the wedding screenshots from a two-player LAN game on Xvfb
 python3 scripts/build-icon.py    # rebuild media/icon-400.png from the almanac sprite
 ```
 
-The date, reminder, facing, almanac and interaction rules live in `Core/` and are covered by the xunit tests in `tests/`. Player-facing text lives in `StardewQol/i18n/default.json`; add `<locale>.json` next to it to translate. `tests/capture/StardewQol.Capture` is the test-only helper that stages the screenshots and runs the in-game checks under Xvfb.
+The date, reminder, facing, almanac, candy hunt, wedding seating and interaction rules live in `Core/` and are covered by the xunit tests in `tests/`. Player-facing text lives in `StardewQol/i18n/default.json`; add `<locale>.json` next to it to translate. `tests/capture/StardewQol.Capture` is the test-only helper that stages the screenshots and runs the in-game checks under Xvfb; `StardewQol.CandyCapture` and `StardewQol.WeddingCapture` stage the candy hunt and wedding scenes.
 
 ## Contributing
 

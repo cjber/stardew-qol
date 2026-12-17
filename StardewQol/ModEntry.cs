@@ -14,6 +14,8 @@ public sealed class ModEntry : Mod
     internal ReminderFeature Reminders { get; private set; } = null!;
     internal FacingFeature FacingLock { get; private set; } = null!;
     internal AlmanacFeature WorldAlmanac { get; private set; } = null!;
+    internal CandyHuntFeature CandyHunt { get; private set; } = null!;
+    internal WeddingGuestsFeature WeddingGuests { get; private set; } = null!;
 
     internal static GameDate Today => new(Game1.year, Game1.seasonIndex, Game1.dayOfMonth);
 
@@ -25,6 +27,8 @@ public sealed class ModEntry : Mod
         Reminders = new ReminderFeature(this);
         FacingLock = new FacingFeature(this);
         WorldAlmanac = new AlmanacFeature(this);
+        CandyHunt = new CandyHuntFeature(this);
+        WeddingGuests = new WeddingGuestsFeature(this);
 
         helper.Events.GameLoop.GameLaunched += OnGameLaunched;
         helper.Events.GameLoop.SaveLoaded += OnSaveLoaded;
@@ -32,10 +36,13 @@ public sealed class ModEntry : Mod
         var harmony = new Harmony(ModManifest.UniqueID);
         FacingLock.Register(harmony);
         WorldAlmanac.Register(harmony);
+        CandyHunt.Register(harmony);
 
         Reminders.RegisterEvents();
         FacingLock.RegisterEvents();
         WorldAlmanac.RegisterEvents();
+        CandyHunt.RegisterEvents();
+        WeddingGuests.RegisterEvents();
 
         ApplyConfig();
     }
@@ -55,6 +62,8 @@ public sealed class ModEntry : Mod
         Reminders.OnEnabledChanged();
         FacingLock.OnEnabledChanged();
         WorldAlmanac.OnEnabledChanged();
+        CandyHunt.OnEnabledChanged();
+        WeddingGuests.OnEnabledChanged();
     }
 
     private void OnGameLaunched(object? sender, GameLaunchedEventArgs e)
@@ -197,5 +206,56 @@ public sealed class ModEntry : Mod
             () => T(TranslationKeys.ConfigTeachRecipeName),
             () => T(TranslationKeys.ConfigTeachRecipeTooltip),
             "almanac-teach-recipe");
+
+        api.AddSectionTitle(ModManifest, () => T("gmcm.section.candy"));
+        api.AddBoolOption(
+            ModManifest,
+            () => Config.CandyHunt.Enabled,
+            value =>
+            {
+                Config.CandyHunt.Enabled = value;
+                CandyHunt.OnEnabledChanged();
+            },
+            () => T("gmcm.enabled.name"),
+            () => T("gmcm.enabled.tooltip"),
+            "candy-enabled");
+        api.AddNumberOption(
+            ModManifest,
+            () => Config.CandyHunt.HuntSeconds,
+            value => Config.CandyHunt.HuntSeconds = CandyHuntRules.NormalizeHuntSeconds(value),
+            () => T(CandyHuntText.GmcmHuntSecondsName),
+            () => T(CandyHuntText.GmcmHuntSecondsTooltip),
+            CandyHuntRules.MinHuntSeconds,
+            CandyHuntRules.MaxHuntSeconds,
+            fieldId: "candy-hunt-seconds");
+        api.AddNumberOption(
+            ModManifest,
+            () => Config.CandyHunt.CandyGoal,
+            value => Config.CandyHunt.CandyGoal = CandyHuntRules.NormalizeCandyGoal(value),
+            () => T(CandyHuntText.GmcmGoalName),
+            () => T(CandyHuntText.GmcmGoalTooltip),
+            CandyHuntRules.MinCandyGoal,
+            CandyHuntRules.MaxCandyGoal,
+            fieldId: "candy-goal");
+
+        api.AddSectionTitle(ModManifest, () => T("gmcm.section.wedding"));
+        api.AddBoolOption(
+            ModManifest,
+            () => Config.WeddingGuests.Enabled,
+            value =>
+            {
+                Config.WeddingGuests.Enabled = value;
+                WeddingGuests.OnEnabledChanged();
+            },
+            () => T("gmcm.enabled.name"),
+            () => T("gmcm.enabled.tooltip"),
+            "wedding-enabled");
+        api.AddBoolOption(
+            ModManifest,
+            () => Config.WeddingGuests.Cheer,
+            value => Config.WeddingGuests.Cheer = value,
+            () => T(WeddingGuestsText.ConfigCheerName),
+            () => T(WeddingGuestsText.ConfigCheerTooltip),
+            "wedding-cheer");
     }
 }

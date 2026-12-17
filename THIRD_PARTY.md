@@ -1,8 +1,8 @@
 # Third-party notices
 
-Homestead Helper ships no borrowed code or data. The World Almanac sprite, icon, screenshots and text were made for this project. The icon is built from the mod's own World Almanac sprite.
+Homestead Helper ships no borrowed code or data. The World Almanac sprite, the Cursed Candy sprite, the icon, screenshots and text were made for this project. The icon is built from the mod's own World Almanac sprite. The candy hunt's sweet candies and prizes are existing Stardew Valley items drawn with the game's own sprites at runtime; no game files are redistributed. Screenshots are captures of the game running the mod.
 
-The World Almanac came from peon.gg request 354 (https://peon.gg/requests/354).
+The World Almanac came from peon.gg request 354 (https://peon.gg/requests/354). The candy hunt and wedding guests have no recorded request.
 
 It builds against and runs on:
 

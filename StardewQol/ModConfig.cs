@@ -10,6 +10,8 @@ public sealed class ModConfig
     public ReminderConfig Reminders { get; set; } = new();
     public FacingLockConfig FacingLock { get; set; } = new();
     public WorldAlmanacConfig WorldAlmanac { get; set; } = new();
+    public CandyHuntConfig CandyHunt { get; set; } = new();
+    public WeddingGuestsConfig WeddingGuests { get; set; } = new();
 
     /// <summary>Keeps every feature's keybinds usable after a hand edit or reset.</summary>
     public void Normalize()
@@ -17,6 +19,10 @@ public sealed class ModConfig
         Reminders ??= new ReminderConfig();
         FacingLock ??= new FacingLockConfig();
         WorldAlmanac ??= new WorldAlmanacConfig();
+        CandyHunt ??= new CandyHuntConfig();
+        CandyHunt.HuntSeconds = CandyHuntRules.NormalizeHuntSeconds(CandyHunt.HuntSeconds);
+        CandyHunt.CandyGoal = CandyHuntRules.NormalizeCandyGoal(CandyHunt.CandyGoal);
+        WeddingGuests ??= new WeddingGuestsConfig();
 
         Reminders.OpenMenuKey = ParseKey(Reminders.OpenMenuKey, ConfigDefaults.RemindersMenuKey);
         WorldAlmanac.OpenKey = ParseKey(WorldAlmanac.OpenKey, ConfigDefaults.AlmanacOpenKey);
@@ -76,4 +82,25 @@ public sealed class WorldAlmanacConfig
 
     /// <summary>Teach every player the World Almanac crafting recipe.</summary>
     public bool TeachAlmanacRecipe { get; set; } = ConfigDefaults.TeachAlmanacRecipe;
+}
+
+public sealed class CandyHuntConfig
+{
+    /// <summary>Whether the Trick-or-Treat Candy Hunt runs on Spirit's Eve.</summary>
+    public bool Enabled { get; set; } = ConfigDefaults.CandyHuntEnabled;
+
+    /// <summary>Seconds you have to find the candies, from 15 to 900.</summary>
+    public int HuntSeconds { get; set; } = ConfigDefaults.CandyHuntSeconds;
+
+    /// <summary>Candies you must find to win, from 1 to 20.</summary>
+    public int CandyGoal { get; set; } = ConfigDefaults.CandyHuntGoal;
+}
+
+public sealed class WeddingGuestsConfig
+{
+    /// <summary>Whether co-op players are seated at weddings and cheer.</summary>
+    public bool Enabled { get; set; } = ConfigDefaults.WeddingGuestsEnabled;
+
+    /// <summary>Whether guests emote and jump when the villagers celebrate after the vows.</summary>
+    public bool Cheer { get; set; } = ConfigDefaults.WeddingGuestsCheer;
 }
