@@ -12,6 +12,7 @@ public sealed class ModConfig
     public WorldAlmanacConfig WorldAlmanac { get; set; } = new();
     public CandyHuntConfig CandyHunt { get; set; } = new();
     public WeddingGuestsConfig WeddingGuests { get; set; } = new();
+    public ObsoleteScannerConfig ObsoleteScanner { get; set; } = new();
 
     /// <summary>Keeps every feature's keybinds usable after a hand edit or reset.</summary>
     public void Normalize()
@@ -23,10 +24,13 @@ public sealed class ModConfig
         CandyHunt.HuntSeconds = CandyHuntRules.NormalizeHuntSeconds(CandyHunt.HuntSeconds);
         CandyHunt.CandyGoal = CandyHuntRules.NormalizeCandyGoal(CandyHunt.CandyGoal);
         WeddingGuests ??= new WeddingGuestsConfig();
+        ObsoleteScanner ??= new ObsoleteScannerConfig();
+        ObsoleteScanner.IgnoredMods ??= Array.Empty<string>();
 
         Reminders.OpenMenuKey = ParseKey(Reminders.OpenMenuKey, ConfigDefaults.RemindersMenuKey);
         WorldAlmanac.OpenKey = ParseKey(WorldAlmanac.OpenKey, ConfigDefaults.AlmanacOpenKey);
         WorldAlmanac.CopySeedKey = ParseKey(WorldAlmanac.CopySeedKey, ConfigDefaults.AlmanacCopyKey);
+        ObsoleteScanner.OpenMenuKey = ParseKey(ObsoleteScanner.OpenMenuKey, ConfigDefaults.ScannerOpenMenuKey);
     }
 
     private static KeybindList ParseKey(KeybindList? key, string fallback) =>
@@ -103,4 +107,22 @@ public sealed class WeddingGuestsConfig
 
     /// <summary>Whether guests emote and jump when the villagers celebrate after the vows.</summary>
     public bool Cheer { get; set; } = ConfigDefaults.WeddingGuestsCheer;
+}
+
+public sealed class ObsoleteScannerConfig
+{
+    /// <summary>Whether the scanner window, launch log and console commands are active.</summary>
+    public bool Enabled { get; set; } = ConfigDefaults.ObsoleteScannerEnabled;
+
+    /// <summary>Opens the scanner window, on the title screen or in a save.</summary>
+    public KeybindList OpenMenuKey { get; set; } = KeybindList.Parse(ConfigDefaults.ScannerOpenMenuKey);
+
+    /// <summary>Writes a warning to the SMAPI console at launch listing each mod that can be removed.</summary>
+    public bool LogFindingsOnLaunch { get; set; } = ConfigDefaults.ScannerLogFindingsOnLaunch;
+
+    /// <summary>Opens the scanner window once per launch on the title screen when it finds something.</summary>
+    public bool OpenOnTitleWhenFound { get; set; } = ConfigDefaults.ScannerOpenOnTitleWhenFound;
+
+    /// <summary>Unique IDs or Mods-relative folder paths to leave alone. Edit with obsolete_ignore or obsolete_unignore.</summary>
+    public string[] IgnoredMods { get; set; } = Array.Empty<string>();
 }

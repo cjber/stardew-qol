@@ -11,6 +11,9 @@ All notable changes to this project are documented here. The format follows
 - Trick-or-Treat Candy Hunt: on Spirit's Eve, find candies hidden around Pelican Town before the countdown ends, hand villagers the candy they wish for, avoid Cursed Candy and find the Great Pumpkin for a bigger prize. Works in co-op.
 - Co-op wedding guests: at a co-op wedding, the other online players stand beside the altar with the townsfolk and cheer after the vows.
 - `CandyHunt` settings (`Enabled`, `HuntSeconds`, `CandyGoal`) and `WeddingGuests` settings (`Enabled`, `Cheer`), also in Generic Mod Config Menu.
+- Obsolete mod scanner: finds installed mods that SMAPI marks obsolete or that a newer installed mod replaced, opens a window on the title screen (or F10 in a save) to move them out of the Mods folder, and keeps every removal reversible with a restore command and an ignore list. SMAPI already reports duplicates, missing dependencies and broken mods, so those are not repeated.
+- `ObsoleteScanner` settings (`Enabled`, `OpenMenuKey`, `LogFindingsOnLaunch`, `OpenOnTitleWhenFound`, `IgnoredMods`), also in Generic Mod Config Menu.
+- The `obsolete_scan`, `obsolete_remove`, `obsolete_restore`, `obsolete_ignore` and `obsolete_unignore` console commands.
 - The `trick_or_treat_start`, `trick_or_treat_stop` and `trick_or_treat_reset` console commands.
 
 ## [1.0.0] - 2026-12-17

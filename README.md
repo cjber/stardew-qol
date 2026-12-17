@@ -2,7 +2,7 @@
 
 <h1 align="center">Homestead Helper</h1>
 
-<p align="center">Adds dated reminders, a lock for the farmer's facing direction, a World Almanac with your world seed and farm options, a Spirit's Eve candy hunt, and seats for co-op players at weddings to Stardew Valley.</p>
+<p align="center">Adds dated reminders, a lock for the farmer's facing direction, a World Almanac with your world seed and farm options, a Spirit's Eve candy hunt, seats for co-op players at weddings, and a scanner for obsolete mods to Stardew Valley.</p>
 
 <p align="center">
 <a href="https://github.com/cjber/stardew-qol/actions/workflows/ci.yml"><img src="https://github.com/cjber/stardew-qol/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -19,11 +19,11 @@ The World Almanac page in a farm with seed 424242, remixed bundles, remixed mine
 2. Download the zip from the [releases page](https://github.com/cjber/stardew-qol/releases) and unzip it into your `Stardew Valley/Mods` folder, so you have `Mods/StardewQol/manifest.json`.
 3. Launch the game through SMAPI. The console lists `Homestead Helper 1.0.0 by cjber`.
 
-Generic Mod Config Menu is optional. When it is installed, all settings for the five features appear together in its menu for this mod.
+Generic Mod Config Menu is optional. When it is installed, all settings for the six features appear together in its menu for this mod.
 
 ## Usage
 
-Use F7 for the reminders menu, F8 to lock and release your facing direction, and F6 for the World Almanac page. The candy hunt starts by itself on Spirit's Eve in Pelican Town, and wedding guests are seated by themselves at a co-op wedding. Each feature can be switched off in its own section of the mod's settings. The sections below give the full controls and console commands for each one.
+Use F7 for the reminders menu, F8 to lock and release your facing direction, F6 for the World Almanac page and F10 for the obsolete mod scanner, which also opens by itself on the title screen when it finds a mod to remove. The candy hunt starts by itself on Spirit's Eve in Pelican Town, and wedding guests are seated by themselves at a co-op wedding. Each feature can be switched off in its own section of the mod's settings. The sections below give the full controls and console commands for each one.
 
 ## Reminders
 
@@ -110,6 +110,27 @@ In a co-op game, when a player marries, every other online player stands with th
 
 Up to seven guests stand beside the altar, filled in player order so every game puts each player on the same spot. Any more guests stand in the back row. Each player sees their own copy of the wedding, so a player without the mod sees the normal wedding. A single-player wedding has no guests, so nothing changes.
 
+## Obsolete mod scanner
+
+At launch the scanner reads SMAPI's own compatibility list and each installed mod's `manifest.json`, and flags mods you no longer need. When it finds something, the scanner window opens on the title screen and the SMAPI console lists each mod. Press F10 to open the window again, on the title screen or in a save.
+
+| Tag | Meaning |
+| --- | --- |
+| Obsolete | SMAPI's compatibility list marks the mod obsolete, usually because the game or SMAPI now does what it did. |
+| Replaced | SMAPI lists the mod's ID as a former ID of another mod that is also installed, so the old copy under its previous name can go. |
+
+Click **Remove** on a row, or **Remove all**, then restart the game. Hover a row to read the full reason. SMAPI already reports duplicate copies, missing dependencies, missing DLLs and broken mods in its own log, so the scanner leaves those alone. Mods with an unreadable manifest are never flagged.
+
+Removed mods are moved, not deleted, into `Mods/.obsolete-mod-scanner-removed/`, which SMAPI ignores because the name starts with a dot. Each removal records the mod's name, version and ID there. If a folder cannot be moved while the game runs, close the game and move it by hand.
+
+The console commands are:
+
+- `obsolete_scan` scans again and lists every flagged mod.
+- `obsolete_remove <folder|unique ID|all>` moves flagged mods out of the Mods folder.
+- `obsolete_restore [folder|unique ID|name|all]` lists removed mods, or moves matching ones back to the top of the Mods folder (a mod removed from a subfolder returns flattened, as `Parent_Child`).
+- `obsolete_ignore <folder|unique ID>` stops flagging a mod; with no argument it lists ignored mods.
+- `obsolete_unignore <folder|unique ID>` flags an ignored mod again.
+
 ## Settings
 
 `Mods/StardewQol/config.json` is created on first launch. The settings also appear in Generic Mod Config Menu when installed.
@@ -150,6 +171,13 @@ The file has one section per feature:
   "WeddingGuests": {
     "Enabled": true,
     "Cheer": true
+  },
+  "ObsoleteScanner": {
+    "Enabled": true,
+    "OpenMenuKey": "F10",
+    "LogFindingsOnLaunch": true,
+    "OpenOnTitleWhenFound": true,
+    "IgnoredMods": []
   }
 }
 ```
@@ -159,8 +187,9 @@ The file has one section per feature:
 - `WorldAlmanac.Enabled` switches the page, item, recipe, seed message and commands off. `OpenKey` opens the page, `CopySeedKey` copies the seed, `ShowSeedOnLoad` shows the seed message, and `TeachAlmanacRecipe` teaches the recipe on load.
 - `CandyHunt.Enabled` switches the Spirit's Eve hunt and its commands off. `HuntSeconds` is the candy countdown, from 15 to 900 seconds, and `CandyGoal` is how many sweet candies start the finale, from 1 to 20. Values outside the range are clamped.
 - `WeddingGuests.Enabled` switches guest seating off. `Cheer` turns the heart and jump after the vows on or off.
+- `ObsoleteScanner.Enabled` switches the scanner window, launch log and commands off. `OpenMenuKey` opens the window, `LogFindingsOnLaunch` lists flagged mods in the SMAPI console at launch, and `OpenOnTitleWhenFound` opens the window once per launch on the title screen when something is flagged. `IgnoredMods` holds the unique IDs or Mods-relative folder paths to leave alone; change it with `obsolete_ignore` and `obsolete_unignore`, or edit the list by hand.
 
-Each feature has its own default keys, so they do not clash: F7 for reminders, F8 for the facing lock, and F6 and F9 for the World Almanac. Restart the game after changing an `Enabled` switch or editing the file by hand.
+Each feature has its own default keys, so they do not clash: F7 for reminders, F8 for the facing lock, F6 and F9 for the World Almanac, and F10 for the scanner. Restart the game after changing an `Enabled` switch or editing the file by hand.
 
 ## Compatibility
 
@@ -168,9 +197,9 @@ Works in single player and multiplayer. In multiplayer each player keeps their o
 
 Saves that already hold reminders from the earlier reminders mod, or recorded new-game options from the earlier seed mod, are read and kept.
 
-Homestead Helper replaces the separate Trick-or-Treat Candy Hunt and Co-op Wedding Guests mods: remove them when you install it. Cursed Candy you already carry stays valid. Their settings are not carried over.
+Homestead Helper replaces the separate Trick-or-Treat Candy Hunt, Co-op Wedding Guests and Obsolete Mod Scanner mods: remove them when you install it. Cursed Candy you already carry stays valid, and mods the old scanner moved stay in `Mods/.obsolete-mod-scanner-removed/`, where `obsolete_restore` still finds them. Their settings are not carried over.
 
-The candy hunt and wedding guests need the mod on every player in co-op who wants to take part. The wedding guests edit the wedding scripts in `Data/Weddings` late, so another mod that replaces those scripts can override them.
+The scanner runs on your own computer and scans your own Mods folder, so each player manages their own mods. The candy hunt and wedding guests need the mod on every player in co-op who wants to take part. The wedding guests edit the wedding scripts in `Data/Weddings` late, so another mod that replaces those scripts can override them.
 
 ## Development
 
@@ -186,7 +215,7 @@ scripts/capture-wedding.sh       # rebuild the wedding screenshots from a two-pl
 python3 scripts/build-icon.py    # rebuild media/icon-400.png from the almanac sprite
 ```
 
-The date, reminder, facing, almanac, candy hunt, wedding seating and interaction rules live in `Core/` and are covered by the xunit tests in `tests/`. Player-facing text lives in `StardewQol/i18n/default.json`; add `<locale>.json` next to it to translate. `tests/capture/StardewQol.Capture` is the test-only helper that stages the screenshots and runs the in-game checks under Xvfb; `StardewQol.CandyCapture` and `StardewQol.WeddingCapture` stage the candy hunt and wedding scenes.
+The date, reminder, facing, almanac, candy hunt, wedding seating, mod scanning and interaction rules live in `Core/` and are covered by the xunit tests in `tests/`. Player-facing text lives in `StardewQol/i18n/default.json`; add `<locale>.json` next to it to translate. `tests/capture/StardewQol.Capture` is the test-only helper that stages the screenshots and runs the in-game checks under Xvfb; `StardewQol.CandyCapture` and `StardewQol.WeddingCapture` stage the candy hunt and wedding scenes.
 
 ## Contributing
 

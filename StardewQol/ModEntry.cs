@@ -16,6 +16,7 @@ public sealed class ModEntry : Mod
     internal AlmanacFeature WorldAlmanac { get; private set; } = null!;
     internal CandyHuntFeature CandyHunt { get; private set; } = null!;
     internal WeddingGuestsFeature WeddingGuests { get; private set; } = null!;
+    internal ScannerFeature Scanner { get; private set; } = null!;
 
     internal static GameDate Today => new(Game1.year, Game1.seasonIndex, Game1.dayOfMonth);
 
@@ -29,6 +30,7 @@ public sealed class ModEntry : Mod
         WorldAlmanac = new AlmanacFeature(this);
         CandyHunt = new CandyHuntFeature(this);
         WeddingGuests = new WeddingGuestsFeature(this);
+        Scanner = new ScannerFeature(this);
 
         helper.Events.GameLoop.GameLaunched += OnGameLaunched;
         helper.Events.GameLoop.SaveLoaded += OnSaveLoaded;
@@ -43,6 +45,7 @@ public sealed class ModEntry : Mod
         WorldAlmanac.RegisterEvents();
         CandyHunt.RegisterEvents();
         WeddingGuests.RegisterEvents();
+        Scanner.RegisterEvents();
 
         ApplyConfig();
     }
@@ -64,6 +67,7 @@ public sealed class ModEntry : Mod
         WorldAlmanac.OnEnabledChanged();
         CandyHunt.OnEnabledChanged();
         WeddingGuests.OnEnabledChanged();
+        Scanner.OnEnabledChanged();
     }
 
     private void OnGameLaunched(object? sender, GameLaunchedEventArgs e)
@@ -257,5 +261,39 @@ public sealed class ModEntry : Mod
             () => T(WeddingGuestsText.ConfigCheerName),
             () => T(WeddingGuestsText.ConfigCheerTooltip),
             "wedding-cheer");
+
+        api.AddSectionTitle(ModManifest, () => T("gmcm.section.scanner"));
+        api.AddBoolOption(
+            ModManifest,
+            () => Config.ObsoleteScanner.Enabled,
+            value =>
+            {
+                Config.ObsoleteScanner.Enabled = value;
+                Scanner.OnEnabledChanged();
+            },
+            () => T("gmcm.enabled.name"),
+            () => T("gmcm.enabled.tooltip"),
+            "scanner-enabled");
+        api.AddKeybindList(
+            ModManifest,
+            () => Config.ObsoleteScanner.OpenMenuKey,
+            value => Config.ObsoleteScanner.OpenMenuKey = value,
+            () => T(ScannerText.ConfigOpenMenuKeyName),
+            () => T(ScannerText.ConfigOpenMenuKeyTooltip),
+            "scanner-open-menu-key");
+        api.AddBoolOption(
+            ModManifest,
+            () => Config.ObsoleteScanner.LogFindingsOnLaunch,
+            value => Config.ObsoleteScanner.LogFindingsOnLaunch = value,
+            () => T(ScannerText.ConfigLogFindingsName),
+            () => T(ScannerText.ConfigLogFindingsTooltip),
+            "scanner-log-findings");
+        api.AddBoolOption(
+            ModManifest,
+            () => Config.ObsoleteScanner.OpenOnTitleWhenFound,
+            value => Config.ObsoleteScanner.OpenOnTitleWhenFound = value,
+            () => T(ScannerText.ConfigOpenOnTitleName),
+            () => T(ScannerText.ConfigOpenOnTitleTooltip),
+            "scanner-open-on-title");
     }
 }

@@ -2,7 +2,7 @@
   "Name": "Homestead Helper",
   "Author": "cjber",
   "Version": "1.0.0",
-  "Description": "Adds dated reminders, a facing-direction lock, a World Almanac, a Spirit's Eve candy hunt and co-op wedding guests.",
+  "Description": "Adds dated reminders, a facing-direction lock, a World Almanac, a Spirit's Eve candy hunt, co-op wedding guests and an obsolete mod scanner.",
   "UniqueID": "cjber.StardewQol",
   "EntryDll": "StardewQol.dll",
   "MinimumApiVersion": "4.5.2",

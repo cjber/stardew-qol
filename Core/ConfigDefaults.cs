@@ -26,4 +26,9 @@ public static class ConfigDefaults
 
     public const bool WeddingGuestsEnabled = true;
     public const bool WeddingGuestsCheer = true;
+
+    public const bool ObsoleteScannerEnabled = true;
+    public const string ScannerOpenMenuKey = "F10";
+    public const bool ScannerLogFindingsOnLaunch = true;
+    public const bool ScannerOpenOnTitleWhenFound = true;
 }

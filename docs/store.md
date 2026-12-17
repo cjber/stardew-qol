@@ -1,6 +1,6 @@
 # Homestead Helper
 
-Adds dated reminders, a lock for the farmer's facing direction, a World Almanac with your world seed and farm options, a Spirit's Eve candy hunt, and seats for co-op players at weddings to Stardew Valley.
+Adds dated reminders, a lock for the farmer's facing direction, a World Almanac with your world seed and farm options, a Spirit's Eve candy hunt, seats for co-op players at weddings, and a scanner for obsolete mods to Stardew Valley.
 
 For Stardew Valley 1.6.15 with SMAPI 4.5.2 or later.
 
@@ -46,6 +46,12 @@ In co-op the host runs the hunt, farmhands in town take part, and everyone still
 
 The host can run `trick_or_treat_start` in the SMAPI console to start a hunt on any day while standing in town, `trick_or_treat_stop` to end it, and `trick_or_treat_reset` to play again the same day.
 
+## Obsolete mod scanner
+
+Press F10 to open the scanner. It reads SMAPI's own compatibility list and your installed mods' manifests, then lists mods you no longer need: ones SMAPI marks obsolete, and old copies of mods that a newer installed mod replaced. When it finds something it opens on the title screen and lists each mod in the SMAPI console. Click Remove on a row, or Remove all, then restart the game.
+
+Removed mods are moved into `Mods/.obsolete-mod-scanner-removed/`, not deleted. Run `obsolete_restore` in the SMAPI console to list them and bring one back, and `obsolete_ignore` to stop flagging a mod.
+
 ## Co-op wedding guests
 
 When a player marries in a co-op game, the other online players stand with the townsfolk beside the altar instead of in a row at the bottom of the screen, and show a heart and jump when the village celebrates after the vows. Players without the mod see the normal wedding.
@@ -63,6 +69,7 @@ The top of the settings page in Generic Mod Config Menu, showing the Reminders a
 - `WorldAlmanac`: `Enabled`, `OpenKey` (default `F6`), `CopySeedKey` (default `F9`), `ShowSeedOnLoad` (default `true`) and `TeachAlmanacRecipe` (default `true`).
 - `CandyHunt`: `Enabled`, `HuntSeconds` (default `180`, from 15 to 900) and `CandyGoal` (default `6`, from 1 to 20).
 - `WeddingGuests`: `Enabled` and `Cheer` (default `true`).
+- `ObsoleteScanner`: `Enabled`, `OpenMenuKey` (default `F10`), `LogFindingsOnLaunch` (default `true`), `OpenOnTitleWhenFound` (default `true`) and `IgnoredMods` (default empty).
 
 Restart the game after changing an `Enabled` switch or editing the file by hand.
 
@@ -72,7 +79,7 @@ Works in single player and multiplayer. In multiplayer each player keeps their o
 
 Saves that already hold reminders from the earlier reminders mod, or recorded new-game options from the earlier seed mod, are read and kept.
 
-Homestead Helper replaces the separate Trick-or-Treat Candy Hunt and Co-op Wedding Guests mods: remove them when you install it. Cursed Candy you already carry stays valid; their settings are not carried over. In co-op, every player who wants to join the candy hunt or be seated at a wedding needs the mod.
+Homestead Helper replaces the separate Trick-or-Treat Candy Hunt, Co-op Wedding Guests and Obsolete Mod Scanner mods: remove them when you install it. Cursed Candy you already carry stays valid, and mods the old scanner moved can still be restored; their settings are not carried over. In co-op, every player who wants to join the candy hunt or be seated at a wedding needs the mod.
 
 ## Install
 

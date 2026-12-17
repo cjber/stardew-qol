@@ -1,6 +1,6 @@
 {
   "name": "Homestead Helper",
-  "summary": "Adds dated reminders, a facing-direction lock, a World Almanac, a Spirit's Eve candy hunt and co-op wedding guests.",
+  "summary": "Adds dated reminders, a facing-direction lock, a World Almanac, a Spirit's Eve candy hunt, co-op wedding guests and an obsolete mod scanner.",
   "categories": ["Gameplay", "Utility"],
   "game_versions": ["1.6.15"]
 }

@@ -3,6 +3,7 @@
   "feature.facing": "Facing lock",
   "feature.almanac": "World Almanac",
   "feature.candyhunt": "Candy Hunt",
+  "feature.scanner": "Obsolete mod scanner",
   "feature.disabled": "{{feature}} is switched off in this mod's settings.",
 
   "gmcm.section.reminders": "Reminders",
@@ -10,6 +11,7 @@
   "gmcm.section.almanac": "World Almanac",
   "gmcm.section.wedding": "Wedding guests",
   "gmcm.section.candy": "Trick-or-Treat Candy Hunt",
+  "gmcm.section.scanner": "Obsolete mod scanner",
   "gmcm.enabled.name": "Enabled",
   "gmcm.enabled.tooltip": "Turn this feature on or off. Restart the game after changing this.",
 
@@ -197,5 +199,25 @@
   "candy.gmcm.hunt-seconds.name": "Hunt time (seconds)",
   "candy.gmcm.hunt-seconds.tooltip": "How long you have to find the candies. Between 15 and 900.",
   "candy.gmcm.goal.name": "Candies to find",
-  "candy.gmcm.goal.tooltip": "How many candies you must find to win. Between 1 and 20."
+  "candy.gmcm.goal.tooltip": "How many candies you must find to win. Between 1 and 20.",
+
+  "scanner.menu.title": "Obsolete Mod Scanner",
+  "scanner.menu.summary.empty": "No obsolete or replaced mods found. Your Mods folder is tidy.",
+  "scanner.menu.summary.count": "{{count}} installed mod{{plural}} can be removed. Remove moves a folder to Mods/{{removedFolder}}.",
+  "scanner.menu.button.remove": "Remove",
+  "scanner.menu.button.remove-all": "Remove all",
+  "scanner.menu.button.rescan": "Rescan",
+  "scanner.menu.result.moved": "Moved",
+  "scanner.menu.result.failed": "Failed",
+  "scanner.menu.status.rescanned": "Scanned again: {{count}} found.",
+  "scanner.menu.status.moved": "Moved {{count}}. Restart the game to finish.",
+  "scanner.menu.status.failed": "Could not move {{name}}: close the game and delete it by hand.",
+  "scanner.kind.obsolete": "Obsolete",
+  "scanner.kind.replaced": "Replaced",
+  "scanner.config.open-menu-key.name": "Open scanner key",
+  "scanner.config.open-menu-key.tooltip": "Opens the scanner window on the title screen or in a save.",
+  "scanner.config.log-findings.name": "Log flagged mods on launch",
+  "scanner.config.log-findings.tooltip": "Lists mods that can be removed in the SMAPI console at launch.",
+  "scanner.config.open-on-title.name": "Open on title screen when something is found",
+  "scanner.config.open-on-title.tooltip": "Opens the scanner window once per launch on the title screen when a mod is flagged."
 }
