@@ -1,0 +1,10 @@
+{
+  "Name": "Homestead Helper Capture",
+  "Author": "cjber",
+  "Version": "1.0.0",
+  "Description": "Test-only harness for Homestead Helper screenshots and smoke checks.",
+  "UniqueID": "cjber.StardewQol.Capture",
+  "EntryDll": "StardewQolCapture.dll",
+  "MinimumApiVersion": "4.5.2",
+  "UpdateKeys": []
+}

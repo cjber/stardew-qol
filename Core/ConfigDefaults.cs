@@ -1,0 +1,22 @@
+namespace StardewQol.Core;
+
+/// <summary>Default values for the settings listed in the README.</summary>
+public static class ConfigDefaults
+{
+    public const bool RemindersEnabled = true;
+    public const string RemindersMenuKey = "F7";
+    public const bool AlsoShowHudMessage = false;
+    public const bool PlaySound = true;
+
+    public const bool FacingLockEnabled = true;
+    public const string FacingToggleKey = "F8";
+    public const string FacingControllerToggleKey = "LeftStick";
+    public const bool ShowFacingIndicator = true;
+    public const bool ShowFacingHudMessages = true;
+
+    public const bool WorldAlmanacEnabled = true;
+    public const string AlmanacOpenKey = "F6";
+    public const string AlmanacCopyKey = "F9";
+    public const bool ShowSeedOnLoad = true;
+    public const bool TeachAlmanacRecipe = true;
+}

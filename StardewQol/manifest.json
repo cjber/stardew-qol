@@ -1,0 +1,16 @@
+{
+  "Name": "Homestead Helper",
+  "Author": "cjber",
+  "Version": "1.0.0",
+  "Description": "Adds dated reminders, a lock for the farmer's facing direction, and a World Almanac with the seed and game options.",
+  "UniqueID": "cjber.StardewQol",
+  "EntryDll": "StardewQol.dll",
+  "MinimumApiVersion": "4.5.2",
+  "UpdateKeys": [],
+  "Dependencies": [
+    {
+      "UniqueID": "spacechase0.GenericModConfigMenu",
+      "IsRequired": false
+    }
+  ]
+}
