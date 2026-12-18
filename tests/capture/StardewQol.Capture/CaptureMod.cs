@@ -513,7 +513,7 @@ public sealed class CaptureMod : Mod
 
     private void AddUpcomingReminders()
     {
-        this.TriggerCommand("reminder_add spring 5 every 7 Feed the chickens and refill the hay");
+        this.TriggerCommand("reminder_add spring 5 every 7 Feed the chickens");
         this.TriggerCommand("reminder_add spring 7 every 28 Check the cask in the cellar");
         this.TriggerCommand("reminder_add fall 13 Birthday: give Abigail an amethyst");
         this.TriggerCommand("reminder_add fall 16 every 112 Stardew Valley Fair: bring 9 items");

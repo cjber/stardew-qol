@@ -140,6 +140,8 @@ internal sealed class BriefingMenu : IClickableMenu
                 textX += 44;
             }
             string wrapped = Game1.parseText(line.Text, Game1.smallFont, columnWidth - (textX - x));
+            if (y + (int)Game1.smallFont.MeasureString(wrapped).Y > yPositionOnScreen + height - Gutter)
+                break;
             Color color = line.Tone switch { 1 => Color.DarkGreen, 2 => new Color(150, 40, 20), _ => Game1.textColor };
             b.DrawString(Game1.smallFont, wrapped, new Vector2(textX, y + 2), color);
             y += System.Math.Max(40, (int)Game1.smallFont.MeasureString(wrapped).Y + 10);
