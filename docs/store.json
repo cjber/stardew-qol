@@ -1,6 +1,6 @@
 {
   "name": "Homestead Helper",
-  "summary": "Adds dated reminders, a facing-direction lock, a World Almanac, a Spirit's Eve candy hunt, co-op wedding guests and an obsolete mod scanner.",
+  "summary": "Adds a farm briefing page, dated reminders, a facing-direction lock, a World Almanac, a Spirit's Eve candy hunt, co-op wedding guests and an obsolete mod scanner.",
   "categories": [
     "Gameplay",
     "Utility"
@@ -28,6 +28,11 @@
       "file": "docs/screenshots/facing-lock.png",
       "title": "Facing lock in a crop aisle",
       "description": "Press F8 to hold your facing direction while you walk, so tools keep aiming at the row beside you. The badge at the top left shows the held direction."
+    },
+    {
+      "file": "docs/screenshots/farm-briefing.png",
+      "title": "The farm briefing",
+      "description": "Press F5 for the weather, birthdays, festivals, ripe and withering crops, finished machines and your next reminders on one page."
     },
     {
       "file": "docs/screenshots/world-almanac.png",

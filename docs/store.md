@@ -1,12 +1,16 @@
-# Homestead Helper
+[![Source on GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/cjber/stardew-qol) [![Discord](https://img.shields.io/badge/help-Discord-5865F2?logo=discord&logoColor=white)](https://discord.gg/FpHugGxRJY)
 
-Adds dated reminders, a lock for the farmer's facing direction, a World Almanac with your world seed and farm options, a Spirit's Eve candy hunt, seats for co-op players at weddings, and a scanner for obsolete mods to Stardew Valley.
-
-For Stardew Valley 1.6.15 with SMAPI 4.5.2 or later.
+Seven small helpers for Stardew Valley 1.6.15 in one mod: a farm briefing page, dated reminders, a facing lock, a World Almanac, a Spirit's Eve candy hunt, co-op wedding guests and a scanner for obsolete mods. Each has its own key and its own off switch.
 
 ![The farmer hands a villager the treat they wished for on the town square at dusk, with the candy hunt panel above](https://raw.githubusercontent.com/cjber/stardew-qol/main/docs/screenshots/candy-lead.png)
 
-Trick-or-Treat Candy Hunt: find each villager the treat they wish for before the clock runs out.
+## Farm briefing
+
+Press F5 to open a one-page summary of the day ahead: today's and tomorrow's weather, birthdays and festivals in the next week, crops that are ripe, crops that will die unripe when the season ends, crops that need water, machines with a finished product, and your next reminders. Turn on `OpenEachMorning` to see it at the start of every day. The console command `briefing` opens it too.
+
+![The farm briefing page on a late fall morning](https://raw.githubusercontent.com/cjber/stardew-qol/main/docs/screenshots/farm-briefing.png)
+
+The briefing on Fall 24: rain tomorrow, birthdays and the Stardew Valley Fair coming up, ripe crops, pumpkins that will not finish before winter and three kegs ready to empty.
 
 ## Reminders
 
@@ -88,6 +92,7 @@ Settings live in `Mods/StardewQol/config.json` and also appear in Generic Mod Co
 
 The top of the settings page in Generic Mod Config Menu, showing the Reminders and Facing lock sections; the World Almanac section sits below the scroll.
 
+- `Briefing`: `Enabled`, `OpenKey` (default `F5`) and `OpenEachMorning` (default `false`).
 - `Reminders`: `Enabled`, `OpenMenuKey` (default `F7`), `AlsoShowHudMessage` (default `false`) and `PlaySound` (default `true`).
 - `FacingLock`: `Enabled`, `ToggleKey` (default `F8`), `ControllerToggleKey` (default `LeftStick`), `ShowIndicator` (default `true`) and `ShowHudMessages` (default `true`).
 - `WorldAlmanac`: `Enabled`, `OpenKey` (default `F6`), `CopySeedKey` (default `F9`), `ShowSeedOnLoad` (default `true`) and `TeachAlmanacRecipe` (default `true`).
@@ -99,16 +104,18 @@ Restart the game after changing an `Enabled` switch or editing the file by hand.
 
 ## Compatibility
 
-Works in single player and multiplayer. In multiplayer each player keeps their own reminders and facing lock, and the host's farm details fill the World Almanac; install the mod on every player who wants to read it. New-game options are recorded when the host creates the farm with the mod installed. Uninstalling is safe and leaves saves loadable.
+Stardew Valley 1.6.15 with SMAPI 4.5.2 or later. Works in single player and multiplayer. In multiplayer each player keeps their own reminders and facing lock, and the host's farm details fill the World Almanac; install the mod on every player who wants to read it. New-game options are recorded when the host creates the farm with the mod installed. Uninstalling is safe and leaves saves loadable.
 
 Saves that already hold reminders from the earlier reminders mod, or recorded new-game options from the earlier seed mod, are read and kept.
 
 Homestead Helper replaces the separate Trick-or-Treat Candy Hunt, Co-op Wedding Guests and Obsolete Mod Scanner mods: remove them when you install it. Cursed Candy you already carry stays valid, and mods the old scanner moved can still be restored; their settings are not carried over. In co-op, every player who wants to join the candy hunt or be seated at a wedding needs the mod.
 
-## Install
+Install [SMAPI](https://smapi.io) 4.5.2 or later, unzip the download into `Stardew Valley/Mods` and launch the game through SMAPI.
 
-1. Install [SMAPI](https://smapi.io) 4.5.2 or later.
-2. Unzip the download into your `Stardew Valley/Mods` folder.
-3. Launch the game through SMAPI.
+## Support
 
-Source: https://github.com/cjber/stardew-qol
+Free, with nothing locked behind it. If it saves you time, you can [sponsor me on GitHub](https://github.com/sponsors/cjber), which takes no fees, or [buy me a coffee on Ko-fi](https://ko-fi.com/cjber). For help or bug reports, [join me on Discord](https://discord.gg/FpHugGxRJY) or [open an issue](https://github.com/cjber/stardew-qol/issues).
+
+[![Join me on Discord](https://raw.githubusercontent.com/cjber/forever-core/main/docs/discord-button.png)](https://discord.gg/FpHugGxRJY) [![Sponsor me on GitHub](https://raw.githubusercontent.com/cjber/forever-core/main/docs/github-sponsors-button.png)](https://github.com/sponsors/cjber) [![Support me on Ko-fi](https://raw.githubusercontent.com/cjber/forever-core/main/docs/kofi-button.png)](https://ko-fi.com/cjber)
+
+Made by Cillian Berragan · [cillian.dev](https://cillian.dev/) · [GitHub](https://github.com/cjber)

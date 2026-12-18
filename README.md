@@ -2,7 +2,7 @@
 
 <h1 align="center">Homestead Helper</h1>
 
-<p align="center">Adds dated reminders, a lock for the farmer's facing direction, a World Almanac with your world seed and farm options, a Spirit's Eve candy hunt, seats for co-op players at weddings, and a scanner for obsolete mods to Stardew Valley.</p>
+<p align="center">Adds a farm briefing page, dated reminders, a lock for the farmer's facing direction, a World Almanac with your world seed and farm options, a Spirit's Eve candy hunt, seats for co-op players at weddings, and a scanner for obsolete mods to Stardew Valley.</p>
 
 <p align="center">
 <a href="https://github.com/cjber/stardew-qol/actions/workflows/ci.yml"><img src="https://github.com/cjber/stardew-qol/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -19,11 +19,21 @@ Trick-or-Treat Candy Hunt: find each villager the treat they wish for before the
 2. Download the zip from the [releases page](https://github.com/cjber/stardew-qol/releases) and unzip it into your `Stardew Valley/Mods` folder, so you have `Mods/StardewQol/manifest.json`.
 3. Launch the game through SMAPI. The console lists `Homestead Helper 1.0.0 by cjber`.
 
-Generic Mod Config Menu is optional. When it is installed, all settings for the six features appear together in its menu for this mod.
+Generic Mod Config Menu is optional. When it is installed, all settings for the seven features appear together in its menu for this mod.
 
 ## Usage
 
-Use F7 for the reminders menu, F8 to lock and release your facing direction, F6 for the World Almanac page and F10 for the obsolete mod scanner, which also opens by itself on the title screen when it finds a mod to remove. The candy hunt starts by itself on Spirit's Eve in Pelican Town, and wedding guests are seated by themselves at a co-op wedding. Each feature can be switched off in its own section of the mod's settings. The sections below give the full controls and console commands for each one.
+Use F5 for the farm briefing, F7 for the reminders menu, F8 to lock and release your facing direction, F6 for the World Almanac page and F10 for the obsolete mod scanner, which also opens by itself on the title screen when it finds a mod to remove. The candy hunt starts by itself on Spirit's Eve in Pelican Town, and wedding guests are seated by themselves at a co-op wedding. Each feature can be switched off in its own section of the mod's settings. The sections below give the full controls and console commands for each one.
+
+## Farm briefing
+
+Press F5 to open a one-page summary of the day ahead: today's and tomorrow's weather, birthdays and festivals in the next week, crops that are ripe, crops that will die unripe when the season ends, crops that need water, machines with a finished product, and your next reminders. Turn on `OpenEachMorning` to see it at the start of every day. The console command `briefing` opens it too.
+
+![The farm briefing page on a late fall morning](docs/screenshots/farm-briefing.png)
+
+The briefing on Fall 24: rain tomorrow, birthdays and the Stardew Valley Fair coming up, ripe crops, pumpkins that will not finish before winter and three kegs ready to empty.
+
+The briefing counts a crop as dying unripe when it will not finish growing before the last night of the season and does not grow in the next one. Crops that need water are not listed when it rains or storms today. Console command: `briefing`.
 
 ## Reminders
 
@@ -169,6 +179,11 @@ The file has one section per feature:
 
 ```json
 {
+  "Briefing": {
+    "Enabled": true,
+    "OpenKey": "F5",
+    "OpenEachMorning": false
+  },
   "Reminders": {
     "Enabled": true,
     "OpenMenuKey": "F7",
@@ -208,6 +223,7 @@ The file has one section per feature:
 }
 ```
 
+- `Briefing.Enabled` switches the page, key and command off. `OpenKey` opens it, and `OpenEachMorning` opens it once you can move at the start of each day.
 - `Reminders.Enabled` switches the reminders menu, pop-ups and commands off. `OpenMenuKey` is any SMAPI keybind, or blank for F7. `AlsoShowHudMessage` adds each reminder to the bottom-left message list. `PlaySound` plays a chime when a reminder pops up.
 - `FacingLock.Enabled` switches the facing lock off. `ToggleKey` and `ControllerToggleKey` take any SMAPI key name, or `None` to disable one. `ShowIndicator` draws the top-left badge, and `ShowHudMessages` shows a HUD message when the lock changes.
 - `WorldAlmanac.Enabled` switches the page, item, recipe, seed message and commands off. `OpenKey` opens the page, `CopySeedKey` copies the seed, `ShowSeedOnLoad` shows the seed message, and `TeachAlmanacRecipe` teaches the recipe on load.
@@ -215,7 +231,7 @@ The file has one section per feature:
 - `WeddingGuests.Enabled` switches guest seating off. `Cheer` turns the heart and jump after the vows on or off.
 - `ObsoleteScanner.Enabled` switches the scanner window, launch log and commands off. `OpenMenuKey` opens the window, `LogFindingsOnLaunch` lists flagged mods in the SMAPI console at launch, and `OpenOnTitleWhenFound` opens the window once per launch on the title screen when something is flagged. `IgnoredMods` holds the unique IDs or Mods-relative folder paths to leave alone; change it with `obsolete_ignore` and `obsolete_unignore`, or edit the list by hand.
 
-Each feature has its own default keys, so they do not clash: F7 for reminders, F8 for the facing lock, F6 and F9 for the World Almanac, and F10 for the scanner. Restart the game after changing an `Enabled` switch or editing the file by hand.
+Each feature has its own default keys, so they do not clash: F5 for the briefing, F7 for reminders, F8 for the facing lock, F6 and F9 for the World Almanac, and F10 for the scanner. Restart the game after changing an `Enabled` switch or editing the file by hand.
 
 ## Compatibility
 
@@ -239,7 +255,7 @@ scripts/capture.sh               # rebuild every image in docs/screenshots on Xv
 python3 scripts/build-icon.py    # redraw the almanac sprite and rebuild media/icon-400.png
 ```
 
-The date, reminder, facing, almanac, candy hunt, wedding seating, mod scanning and interaction rules live in `Core/` and are covered by the xunit tests in `tests/`. Player-facing text lives in `StardewQol/i18n/default.json`; add `<locale>.json` next to it to translate. `tests/capture/StardewQol.Capture` is the test-only helper that stages the screenshots and runs the in-game checks under Xvfb; `StardewQol.CandyCapture` and `StardewQol.WeddingCapture` stage the candy hunt and wedding scenes.
+The date, briefing, reminder, facing, almanac, candy hunt, wedding seating, mod scanning and interaction rules live in `Core/` and are covered by the xunit tests in `tests/`. Player-facing text lives in `StardewQol/i18n/default.json`; add `<locale>.json` next to it to translate. `tests/capture/StardewQol.Capture` is the test-only helper that stages the screenshots and runs the in-game checks under Xvfb; `StardewQol.CandyCapture` and `StardewQol.WeddingCapture` stage the candy hunt and wedding scenes.
 
 ## Contributing
 
@@ -248,3 +264,11 @@ See [CONTRIBUTING](https://github.com/cjber/.github/blob/main/CONTRIBUTING.md) a
 ## Licence
 
 [MIT](LICENSE). Third-party credits are in [THIRD_PARTY.md](THIRD_PARTY.md).
+
+## Support
+
+Free, with nothing locked behind it. If it saves you time, you can [sponsor me on GitHub](https://github.com/sponsors/cjber), which takes no fees, or [buy me a coffee on Ko-fi](https://ko-fi.com/cjber). For help or bug reports, [join me on Discord](https://discord.gg/FpHugGxRJY) or [open an issue](https://github.com/cjber/stardew-qol/issues).
+
+[![Join me on Discord](https://raw.githubusercontent.com/cjber/forever-core/main/docs/discord-button.png)](https://discord.gg/FpHugGxRJY) [![Sponsor me on GitHub](https://raw.githubusercontent.com/cjber/forever-core/main/docs/github-sponsors-button.png)](https://github.com/sponsors/cjber) [![Support me on Ko-fi](https://raw.githubusercontent.com/cjber/forever-core/main/docs/kofi-button.png)](https://ko-fi.com/cjber)
+
+Made by Cillian Berragan · [cillian.dev](https://cillian.dev/) · [GitHub](https://github.com/cjber)
