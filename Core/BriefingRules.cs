@@ -124,6 +124,4 @@ public static class BriefingRules
         _ => "briefing.weather.sun",
     };
 
-    /// <summary>Whether the weather waters crops by itself.</summary>
-    public static bool WateredByWeather(string? weatherId) => weatherId is "Rain" or "Storm" or "GreenRain";
 }

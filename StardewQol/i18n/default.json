@@ -262,7 +262,6 @@
   "briefing.farm.ripe": "Crops ready to harvest: {{count}}",
   "briefing.farm.withering": "Crops that die unripe when the season ends: {{count}}",
   "briefing.farm.water": "Crops that need water: {{count}}",
-  "briefing.farm.rain": "The weather waters your crops today.",
   "briefing.farm.machines": "Machines with a finished item: {{count}}",
   "briefing.reminders.nothing": "No reminders coming up.",
   "briefing.reminders.today": "Today: {{text}}",

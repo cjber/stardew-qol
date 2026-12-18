@@ -25,7 +25,6 @@ public static class BriefingText
     public const string FarmRipe = "briefing.farm.ripe";
     public const string FarmWithering = "briefing.farm.withering";
     public const string FarmWater = "briefing.farm.water";
-    public const string FarmRain = "briefing.farm.rain";
     public const string FarmMachines = "briefing.farm.machines";
     public const string RemindersNothing = "briefing.reminders.nothing";
     public const string ReminderToday = "briefing.reminders.today";
@@ -45,7 +44,7 @@ public static class BriefingText
         {
             FeatureName, GmcmSection, ConfigOpenKeyName, ConfigOpenKeyTooltip, ConfigMorningName, ConfigMorningTooltip,
             Title, Date, SectionWeather, SectionTown, SectionFarm, SectionReminders, WeatherToday, WeatherTomorrow,
-            TownNothing, FarmNothing, FarmRipe, FarmWithering, FarmWater, FarmRain, FarmMachines,
+            TownNothing, FarmNothing, FarmRipe, FarmWithering, FarmWater, FarmMachines,
             RemindersNothing, ReminderToday, ReminderLater, "date.short",
         };
         for (int day = 0; day < 7; day++)

@@ -118,18 +118,17 @@ public class BriefingTests
     }
 
     [Theory]
-    [InlineData("Rain", "briefing.weather.rain", true)]
-    [InlineData("Storm", "briefing.weather.storm", true)]
-    [InlineData("GreenRain", "briefing.weather.greenrain", true)]
-    [InlineData("Snow", "briefing.weather.snow", false)]
-    [InlineData("Wind", "briefing.weather.wind", false)]
-    [InlineData("Sun", "briefing.weather.sun", false)]
-    [InlineData("SomeModdedWeather", "briefing.weather.sun", false)]
-    [InlineData(null, "briefing.weather.sun", false)]
-    public void WeatherMapsToItsTextAndWatering(string? id, string key, bool waters)
+    [InlineData("Rain", "briefing.weather.rain")]
+    [InlineData("Storm", "briefing.weather.storm")]
+    [InlineData("GreenRain", "briefing.weather.greenrain")]
+    [InlineData("Snow", "briefing.weather.snow")]
+    [InlineData("Wind", "briefing.weather.wind")]
+    [InlineData("Sun", "briefing.weather.sun")]
+    [InlineData("SomeModdedWeather", "briefing.weather.sun")]
+    [InlineData(null, "briefing.weather.sun")]
+    public void WeatherMapsToItsText(string? id, string key)
     {
         Assert.Equal(key, BriefingRules.WeatherKey(id));
-        Assert.Equal(waters, BriefingRules.WateredByWeather(id));
     }
 
     [Fact]

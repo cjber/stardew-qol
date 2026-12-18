@@ -4,6 +4,7 @@ using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewQol.Core;
 using StardewValley;
+using StardewValley.Objects;
 using StardewValley.TerrainFeatures;
 
 namespace StardewQol;
@@ -91,14 +92,15 @@ internal sealed class BriefingFeature
         var festivalDates = Game1.content.Load<Dictionary<string, string>>("Data\\Festivals\\FestivalDates");
 
         int ripe = 0, withering = 0, thirsty = 0, machines = 0;
-        bool rained = BriefingRules.WateredByWeather(weather.Weather);
         int nextSeason = (today.SeasonIndex + 1) % 4;
         Utility.ForEachLocation(location =>
         {
             bool ignoresSeasons = location.SeedsIgnoreSeasonsHere();
-            foreach (TerrainFeature feature in location.terrainFeatures.Values)
+            var dirts = location.terrainFeatures.Values.OfType<HoeDirt>()
+                .Concat(location.objects.Values.OfType<IndoorPot>().Select(pot => pot.hoeDirt.Value));
+            foreach (HoeDirt dirt in dirts)
             {
-                if (feature is not HoeDirt { crop: { } crop } dirt || crop.dead.Value)
+                if (dirt.crop is not { } crop || crop.dead.Value)
                     continue;
                 bool isRipe = dirt.readyForHarvest();
                 var data = crop.GetData();
@@ -111,7 +113,7 @@ internal sealed class BriefingFeature
                     case CropOutlook.Ripe: ripe++; break;
                     case CropOutlook.WithersUnripe: withering++; break;
                 }
-                if (!rained && !isRipe && dirt.state.Value == HoeDirt.dry)
+                if (!isRipe && (data?.NeedsWatering ?? true) && dirt.state.Value == HoeDirt.dry)
                     thirsty++;
             }
             foreach (StardewValley.Object obj in location.objects.Values)

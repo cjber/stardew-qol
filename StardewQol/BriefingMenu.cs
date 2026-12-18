@@ -35,6 +35,24 @@ internal sealed class BriefingMenu : IClickableMenu
         Game1.playSound("bigSelect");
     }
 
+    public override void receiveLeftClick(int x, int y, bool playSound = true)
+    {
+        if (upperRightCloseButton is not null && upperRightCloseButton.containsPoint(x, y))
+        {
+            if (playSound)
+                Game1.playSound("bigDeSelect");
+            exitThisMenu();
+        }
+    }
+
+    public override void gameWindowSizeChanged(Rectangle oldBounds, Rectangle newBounds)
+    {
+        xPositionOnScreen = Game1.uiViewport.Width / 2 - MenuWidth / 2;
+        yPositionOnScreen = Game1.uiViewport.Height / 2 - MenuHeight / 2;
+        upperRightCloseButton.bounds.X = xPositionOnScreen + width - 36;
+        upperRightCloseButton.bounds.Y = yPositionOnScreen + 72;
+    }
+
     /// <summary>A line with an optional item icon and a tone: 0 plain, 1 good, 2 warning.</summary>
     private readonly record struct Line(string Text, string? ItemId = null, int Tone = 0);
 
@@ -152,6 +170,10 @@ internal sealed class BriefingMenu : IClickableMenu
     private static void DrawItem(SpriteBatch b, string qualifiedId, int x, int y)
     {
         ParsedItemData data = ItemRegistry.GetDataOrErrorItem(qualifiedId);
-        b.Draw(data.GetTexture(), new Rectangle(x, y, 36, 36), data.GetSourceRect(), Color.White);
+        Rectangle source = data.GetSourceRect();
+        // Keep the sprite's proportions: tall items such as the keg fit the box by height, not squashed into a square.
+        float scale = 36f / System.Math.Max(source.Width, source.Height);
+        var target = new Rectangle(x + (int)((36 - source.Width * scale) / 2), y, (int)(source.Width * scale), (int)(source.Height * scale));
+        b.Draw(data.GetTexture(), target, source, Color.White);
     }
 }
