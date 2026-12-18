@@ -12,6 +12,7 @@ public sealed class ModConfig
     public WorldAlmanacConfig WorldAlmanac { get; set; } = new();
     public CandyHuntConfig CandyHunt { get; set; } = new();
     public WeddingGuestsConfig WeddingGuests { get; set; } = new();
+    public BriefingConfig Briefing { get; set; } = new();
     public ObsoleteScannerConfig ObsoleteScanner { get; set; } = new();
 
     /// <summary>Keeps every feature's keybinds usable after a hand edit or reset.</summary>
@@ -24,12 +25,14 @@ public sealed class ModConfig
         CandyHunt.HuntSeconds = CandyHuntRules.NormalizeHuntSeconds(CandyHunt.HuntSeconds);
         CandyHunt.CandyGoal = CandyHuntRules.NormalizeCandyGoal(CandyHunt.CandyGoal);
         WeddingGuests ??= new WeddingGuestsConfig();
+        Briefing ??= new BriefingConfig();
         ObsoleteScanner ??= new ObsoleteScannerConfig();
         ObsoleteScanner.IgnoredMods ??= Array.Empty<string>();
 
         Reminders.OpenMenuKey = ParseKey(Reminders.OpenMenuKey, ConfigDefaults.RemindersMenuKey);
         WorldAlmanac.OpenKey = ParseKey(WorldAlmanac.OpenKey, ConfigDefaults.AlmanacOpenKey);
         WorldAlmanac.CopySeedKey = ParseKey(WorldAlmanac.CopySeedKey, ConfigDefaults.AlmanacCopyKey);
+        Briefing.OpenKey = ParseKey(Briefing.OpenKey, ConfigDefaults.BriefingOpenKey);
         ObsoleteScanner.OpenMenuKey = ParseKey(ObsoleteScanner.OpenMenuKey, ConfigDefaults.ScannerOpenMenuKey);
     }
 
@@ -50,6 +53,18 @@ public sealed class ReminderConfig
 
     /// <summary>Plays a sound when a reminder pops up.</summary>
     public bool PlaySound { get; set; } = ConfigDefaults.PlaySound;
+}
+
+public sealed class BriefingConfig
+{
+    /// <summary>Whether the farm briefing page is active.</summary>
+    public bool Enabled { get; set; } = ConfigDefaults.BriefingEnabled;
+
+    /// <summary>Opens the farm briefing page.</summary>
+    public KeybindList OpenKey { get; set; } = KeybindList.Parse(ConfigDefaults.BriefingOpenKey);
+
+    /// <summary>Opens the briefing by itself each morning once the player can move.</summary>
+    public bool OpenEachMorning { get; set; } = ConfigDefaults.BriefingOpenEachMorning;
 }
 
 public sealed class FacingLockConfig

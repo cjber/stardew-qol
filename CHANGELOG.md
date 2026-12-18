@@ -8,11 +8,14 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- The release package ships every file under `assets` and `i18n`, and the release check compares only `manifest.json` with the tag.
 - The facing lock badge is drawn as a vanilla box with an arrow for the held direction and the lock message no longer shows an empty icon box.
 - The World Almanac icon is redrawn as a green book with a gold sun.
 
 ### Added
 
+- Farm briefing: press F5 (or run `briefing`) for one page with today's and tomorrow's weather, birthdays and festivals in the next week, ripe crops, crops that will die unripe at season end, crops that need water, finished machines and your next reminders. It can open itself each morning.
+- `Briefing` settings (`Enabled`, `OpenKey`, `OpenEachMorning`), also in Generic Mod Config Menu.
 - Trick-or-Treat Candy Hunt: on Spirit's Eve, find candies hidden around Pelican Town before the countdown ends, hand villagers the candy they wish for, avoid Cursed Candy and find the Great Pumpkin for a bigger prize. Works in co-op.
 - Co-op wedding guests: at a co-op wedding, the other online players stand beside the altar with the townsfolk and cheer after the vows.
 - `CandyHunt` settings (`Enabled`, `HuntSeconds`, `CandyGoal`) and `WeddingGuests` settings (`Enabled`, `Cheer`), also in Generic Mod Config Menu.

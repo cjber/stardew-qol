@@ -5,7 +5,6 @@
     <Nullable>enable</Nullable>
     <AssemblyName>StardewQol</AssemblyName>
     <RootNamespace>StardewQol</RootNamespace>
-    <Version>1.0.0</Version>
     <EnableModDeploy>false</EnableModDeploy>
     <EnableModZip>false</EnableModZip>
     <EnableHarmony>true</EnableHarmony>
