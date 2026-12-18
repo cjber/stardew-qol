@@ -414,7 +414,7 @@ public sealed class CaptureMod : Mod
         }
         Game1.currentSeason = "fall";
         Game1.dayOfMonth = bestDay;
-        Game1.year = 2;
+        Game1.year = 1;
         Game1.setGraphicsForSeason();
         Game1.timeOfDay = 710;
         foreach (NPC npc in people)
