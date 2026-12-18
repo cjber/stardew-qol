@@ -57,7 +57,7 @@ GMCM="$CACHE/gmcm/GenericModConfigMenu"
 SHOTS="$CACHE/capture-shots"
 SCREEN="${SQ_WEDDING_SCREEN:-1600x900x24}"
 # The gallery, in store order. Each name is written by one stage below.
-GALLERY=(candy-lead reminder-popup reminders-menu facing-lock world-almanac candy-hunt-hud candy-villager-wish candy-finale
+GALLERY=(candy-lead reminder-popup reminders-menu facing-lock farm-briefing world-almanac candy-hunt-hud candy-villager-wish candy-finale
   wedding-guests obsolete-scanner gmcm-settings)
 
 for project in StardewQol tests/capture/StardewQol.Capture tests/capture/StardewQol.CandyCapture tests/capture/StardewQol.WeddingCapture; do

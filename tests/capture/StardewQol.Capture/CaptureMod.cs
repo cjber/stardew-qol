@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -201,11 +202,29 @@ public sealed class CaptureMod : Mod
             case 13:
                 // The screenshot is the last drawn frame, so it is taken a beat after the toast is cleared.
                 this.TakeScreenshot("facing-lock");
-                this.Monitor.Log("capture complete", LogLevel.Info);
                 this.step = 14;
-                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(1);
                 break;
             case 14:
+                this.heldButton = SButton.None;
+                this.PrepareBriefingScene();
+                this.step = 15;
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(3);
+                break;
+            case 15:
+                this.ClearHudMessages();
+                this.PressButton(SButton.F5);
+                this.step = 16;
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
+                break;
+            case 16:
+                this.Monitor.Log($"briefing menu={Game1.activeClickableMenu?.GetType().Name ?? "none"}", LogLevel.Info);
+                this.TakeScreenshot("farm-briefing");
+                this.Monitor.Log("capture complete", LogLevel.Info);
+                this.step = 17;
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
+                break;
+            case 17:
                 Environment.Exit(0);
                 break;
         }
@@ -263,20 +282,27 @@ public sealed class CaptureMod : Mod
                 this.TriggerCommand("reminder_list");
                 this.TriggerCommand("reminder_remove 1");
                 this.TriggerCommand("world_info");
+                this.TriggerCommand("briefing");
                 this.step = 6;
-                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(1);
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
                 break;
             case 6:
+                this.Check("farm briefing opens", Game1.activeClickableMenu?.GetType().Name == "BriefingMenu", Game1.activeClickableMenu?.GetType().Name ?? "none");
+                this.CloseMenu();
+                this.step = 7;
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(1);
+                break;
+            case 7:
                 if (this.smokeFailed)
                 {
                     this.Monitor.Log("smoke failed", LogLevel.Error);
                     Environment.Exit(1);
                 }
                 this.Monitor.Log("smoke complete", LogLevel.Info);
-                this.step = 7;
+                this.step = 8;
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
                 break;
-            case 7:
+            case 8:
                 Environment.Exit(0);
                 break;
         }
@@ -369,6 +395,69 @@ public sealed class CaptureMod : Mod
         Game1.warpFarmer("Farm", startX, aisleY, 0);
         Game1.player.FacingDirection = 0;
         this.Monitor.Log($"prepared crop field at Farm {startX},{aisleY} time={Game1.timeOfDay}", LogLevel.Info);
+    }
+
+    /// <summary>Stages a late-fall morning on the planted field: a few ripe crops, pumpkins that cannot finish before winter, dry soil, finished machines, rain tomorrow and a birthday today.</summary>
+    private void PrepareBriefingScene()
+    {
+        CloseOverlays();
+        Game1.displayHUD = true;
+        GameLocation farm = Game1.getFarm();
+
+        // Pick the late-fall day where the most villagers have a birthday this week, so the page is full.
+        var people = Utility.getAllCharacters().Where(n => n.CanSocialize && !string.IsNullOrEmpty(n.Birthday_Season)).ToList();
+        int bestDay = 22, bestCount = -1;
+        for (int day = 22; day <= 27; day++)
+        {
+            int count = people.Count(n => n.Birthday_Season == "fall" && n.Birthday_Day >= day && n.Birthday_Day <= day + 7);
+            if (count > bestCount) { bestCount = count; bestDay = day; }
+        }
+        Game1.currentSeason = "fall";
+        Game1.dayOfMonth = bestDay;
+        Game1.year = 2;
+        Game1.setGraphicsForSeason();
+        Game1.timeOfDay = 710;
+        foreach (NPC npc in people)
+            Game1.player.friendshipData.TryAdd(npc.Name, new Friendship(250));
+        this.Monitor.Log($"briefing day=fall {bestDay} birthdays={bestCount}", LogLevel.Info);
+
+        Game1.netWorldState.Value.GetWeatherForLocation("Default").WeatherForTomorrow = "Rain";
+
+        // Half the rows are ready, half are pumpkins in the ground too young to finish before winter; the soil is dry.
+        foreach (var (pos, feature) in farm.terrainFeatures.Pairs.ToList())
+        {
+            if (feature is not HoeDirt { crop: { } crop } dirt)
+                continue;
+            dirt.state.Value = 0;
+            int row = (int)pos.Y - this.origin.Y;
+            if (row >= 6)
+            {
+                dirt.crop = new Crop("490", (int)pos.X, (int)pos.Y, farm);
+                dirt.crop.currentPhase.Value = 1;
+            }
+        }
+        this.PlaceReadyMachines(farm);
+
+        this.TriggerCommand("reminder_add fall 27 Spirit's Eve: wear the costume and visit town");
+        this.TriggerCommand("reminder_add in 3 Sell the pumpkins before winter");
+        this.TriggerCommand("reminder_add winter 1 Buy winter seeds at Pierre's");
+        Game1.player.CurrentToolIndex = 0;
+        Game1.warpFarmer("Farm", this.origin.X + 3, this.origin.Y + 4, 0);
+        Game1.player.FacingDirection = 0;
+    }
+
+    private void PlaceReadyMachines(GameLocation farm)
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            var tile = new Vector2(this.origin.X + 22 + i, this.origin.Y + 2);
+            farm.objects.Remove(tile);
+            var keg = new StardewValley.Object(tile, "12");
+            keg.heldObject.Value = ItemRegistry.Create<StardewValley.Object>("(O)348");
+            keg.readyForHarvest.Value = true;
+            keg.MinutesUntilReady = 0;
+            farm.objects[tile] = keg;
+        }
     }
 
     /// <summary>Waters the row above the aisle up to the player, as if they had been walking it.</summary>
