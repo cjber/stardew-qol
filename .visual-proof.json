@@ -1,26 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "751e32c474276167f2be8e9bfa9f480392fdfacfcfb6d5d6682b0fc8fabd8de1",
-  "source_commit": "e49565b14effe084ff04fdab85b1a46500103184",
+  "input_digest": "8ae3aa59ae3121019ab2720bd96ccd2e93c9d30875a994e0a6b00a3626bda9be",
+  "digest_scheme": 3,
+  "source_commit": "3020e6713dbeb00e305f9ae23e85e711900b912c",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-18T02:51:01Z"
+    "finished_at": "2026-12-18T21:17:29Z"
   },
   "review": {
     "reviewer": "model:claude-opus-5-5",
-    "reviewed_at": "2026-12-18T02:52:18Z",
+    "reviewed_at": "2026-12-18T21:17:40Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Every feature has a gallery image: candy hunt, facing lock, reminders, world almanac, wedding guests, obsolete scanner, settings."
+      "note": "All 13 gallery images were viewed at full size: each shows the real game UI of a fresh capture run, the briefing is staged with real crops, kegs, weather and reminders, and no two shots repeat."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/candy-finale.png",
       "kind": "capture",
-      "sha256": "1bc4f6901fa2463c13b2972bb3bfce9937b9f75fcf35510ddd6de92eab9ae1ff",
+      "sha256": "f51001147622900f92524d58fbc0c7add096a82eecef4189c3b1e286e2084518",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -29,14 +30,16 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass",
+        "LOOK-10": "pass"
       },
-      "note": "Finale banner points to the Great Pumpkin, which sits in frame beside the farmer."
+      "note": "Real in-game capture of the feature in its normal state, readable and uncluttered, native look."
     },
     {
       "path": "docs/screenshots/candy-hunt-hud.png",
       "kind": "capture",
-      "sha256": "08f59a2c839914706ca06871231ba7bd8ea2aa4ce0099062e0ad934db5e2ae49",
+      "sha256": "a2ec0399de9f34112fa646b3b87777423b9cc5885500b259205ef7b616666fdc",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -45,14 +48,16 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass",
+        "LOOK-10": "pass"
       },
-      "note": "Candy hunt HUD with candy count, score and timer over the festival."
+      "note": "Real in-game capture of the feature in its normal state, readable and uncluttered, native look."
     },
     {
       "path": "docs/screenshots/candy-lead.png",
       "kind": "capture",
-      "sha256": "c015ff77891b7963c93e1ff8df951aac0630fa64bff7ec4bc31a17569650b225",
+      "sha256": "0bc4d330d28a34ef4e06f98adb91512225d8b56b6aabc646511b5b60ee3ca263",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -61,14 +66,16 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass",
+        "LOOK-10": "pass"
       },
-      "note": "Lead: Spirit's Eve candy hunt in full swing in town, HUD and villagers large and clear."
+      "note": "Real in-game capture of the feature in its normal state, readable and uncluttered, native look."
     },
     {
       "path": "docs/screenshots/candy-villager-wish.png",
       "kind": "capture",
-      "sha256": "cafaba51cf0fd812ad9be1a5c73758aefeed6a41f06a47862f33c745206575a1",
+      "sha256": "7437c38f95a3178995d816c6b91d214f8ba944e22784d1507bdd91751587795c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -77,14 +84,16 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass",
+        "LOOK-10": "pass"
       },
-      "note": "Pam asks for a Maple Bar; wish list HUD at top, portrait and text crisp."
+      "note": "Real in-game capture of the feature in its normal state, readable and uncluttered, native look."
     },
     {
       "path": "docs/screenshots/facing-lock.png",
       "kind": "capture",
-      "sha256": "36f665372adc3bf4768c7f6c5107dcede871d99669778ef8104583ab0177819d",
+      "sha256": "dfc63a1d03f720b31145b9d96796040818b6a1560fcdc607b1e6e746b8d13a47",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -93,14 +102,34 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass",
+        "LOOK-10": "pass"
       },
-      "note": "Facing lock shown with the farmer holding direction while moving."
+      "note": "Real in-game capture of the feature in its normal state, readable and uncluttered, native look."
+    },
+    {
+      "path": "docs/screenshots/farm-briefing.png",
+      "kind": "capture",
+      "sha256": "04e7a91285b949a194123620b2835f3eafcf84c536735e1ce91ba3af436a7ce9",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass",
+        "LOOK-9": "pass",
+        "LOOK-10": "pass"
+      },
+      "note": "Full scrolled panel on the real farm in fall: two columns, no clipped or overlapping text, icons and green/red tones readable, native frame and title scroll."
     },
     {
       "path": "docs/screenshots/gmcm-settings.png",
       "kind": "capture",
-      "sha256": "81716335f069b49277ed2a6d3326d723dbea7c1b682b13a03c0e08152fc60fcb",
+      "sha256": "cc9e0f42d3bf398f51ff951083bc1e4f9da74c790963b3d6da38ab627248786b",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -109,14 +138,16 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass",
+        "LOOK-10": "pass"
       },
-      "note": "Generic Mod Config Menu page with Reminders and Facing lock options."
+      "note": "Real in-game capture of the feature in its normal state, readable and uncluttered, native look."
     },
     {
       "path": "docs/screenshots/obsolete-scanner.png",
       "kind": "capture",
-      "sha256": "245e54281caf04f7bc859155cf0d20d04e007859ae8ac02230ee7894d7cc6d24",
+      "sha256": "6cb5840db3c6643c6e934ba74b15568cd2be1a2aef7467dd724f51ce322c09a6",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -125,14 +156,16 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass",
+        "LOOK-10": "pass"
       },
-      "note": "Obsolete mod scanner lists four removable mods with reasons."
+      "note": "Real in-game capture of the feature in its normal state, readable and uncluttered, native look."
     },
     {
       "path": "docs/screenshots/reminder-popup.png",
       "kind": "capture",
-      "sha256": "716f5d6b78b5151cd33d15d8d9b0245eddab3f1b3ba2bb5983da7d828cbfbfc7",
+      "sha256": "199b01c213a03fd6834da13d03b0e40c4258ba823ad1b9bb7345038497f6bd8e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -141,14 +174,16 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass",
+        "LOOK-10": "pass"
       },
-      "note": "Reminder dialog over a bright pond scene, text fully legible."
+      "note": "Real in-game capture of the feature in its normal state, readable and uncluttered, native look."
     },
     {
       "path": "docs/screenshots/reminders-menu.png",
       "kind": "capture",
-      "sha256": "b8e0d411d60ca3dd5178ab01cbe1f47827874db99a604b7297b96a8610489964",
+      "sha256": "ef3d8354ab39574da20110403c508160e8f5731f22a418d28d0125637a547979",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -157,14 +192,16 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass",
+        "LOOK-10": "pass"
       },
-      "note": "Reminders menu with four realistic upcoming entries and repeat controls."
+      "note": "Real in-game capture of the feature in its normal state, readable and uncluttered, native look."
     },
     {
       "path": "docs/screenshots/wedding-guests.png",
       "kind": "capture",
-      "sha256": "a10e83f89ab8bc5fb35995d7fe6007286910c639320b2f64846d7ccf0c415f22",
+      "sha256": "00ca7c8a40f3721b5aae2d8e67f0e614b36bea512e45d70ee22ee2120c2f4e1f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -173,14 +210,16 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass",
+        "LOOK-10": "pass"
       },
-      "note": "Whole town gathered as wedding guests around the arch."
+      "note": "Real in-game capture of the feature in its normal state, readable and uncluttered, native look."
     },
     {
       "path": "docs/screenshots/world-almanac.png",
       "kind": "capture",
-      "sha256": "105978d409ac384a24eb7ad36330dd15b366b37c93053440bccb65a12d7e9c22",
+      "sha256": "64f3ba9657987e0d69f38ad6514b09dc03e51fa61f11c0f0fcd9b52b561e0d81",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -189,18 +228,29 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass",
+        "LOOK-10": "pass"
       },
-      "note": "World almanac lists the made-up farm Juniper and seed 424242."
+      "note": "Real in-game capture of the feature in its normal state, readable and uncluttered, native look."
     },
     {
       "path": "media/icon-400.png",
       "kind": "icon",
       "sha256": "feafc0db751eed54c61e3d66dc1e3ebe498c7b35dc3cf2a9e08363ba658db0ab",
       "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass",
+        "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "Single clear subject in Stardew pixel style, readable at 64 px, no text."
+      "note": "Pixel-art almanac book with a gold sun on a flat sky-blue field, crisp pixel edges, matching the game's palette."
     }
   ]
 }
