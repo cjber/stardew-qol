@@ -1,6 +1,6 @@
 # AGENTS.md
 
-SMAPI mod for Stardew Valley 1.6.15 (SMAPI 4.5.2, C#, .NET 6) that bundles six features: dated reminders, a facing-direction lock, a World Almanac page with the world seed and farm options, a Spirit's Eve candy hunt, co-op wedding guests, and an obsolete mod scanner.
+SMAPI mod for Stardew Valley 1.6.15 (SMAPI 4.5.2, C#, .NET 6) that bundles seven features: dated reminders, a farm briefing page, a facing-direction lock, a World Almanac page with the world seed and farm options, a Spirit's Eve candy hunt, co-op wedding guests, and an obsolete mod scanner.
 
 ## Commands
 
@@ -9,13 +9,13 @@ SMAPI mod for Stardew Valley 1.6.15 (SMAPI 4.5.2, C#, .NET 6) that bundles six f
 - Gate (tests, mod build, `dist/stardew-qol.zip`, SMAPI smoke under Xvfb): `scripts/gate.sh`. `SKIP_SMOKE=1` skips the game launch.
 - Screenshots: `scripts/capture.sh` regenerates every image in `docs/screenshots/` in one run on Xvfb: the test-only `tests/capture/StardewQol.Capture` mod (scanner, reminders, almanac, settings, facing lock; a new game created from the title screen), `StardewQol.CandyCapture` (the `candy-*` shots, lead image included) and `StardewQol.WeddingCapture` (a two-player LAN wedding for `wedding-guests`). `docs/store.json` lists the gallery order.
 - Icon: `python3 scripts/build-icon.py` draws the World Almanac sprite into `StardewQol/assets/almanac.png` and builds `media/icon-400.png` from it.
-- Release: bump `StardewQol/manifest.json`, `StardewQol/StardewQol.csproj` and `CHANGELOG.md`, run the gate, sign and push a `vX.Y.Z` tag on `main`, then upload `dist/stardew-qol.zip` to the GitHub release.
+- Release: bump `StardewQol/manifest.json` and `CHANGELOG.md`, run the gate, sign and push a `vX.Y.Z` tag on `main`, then upload `dist/stardew-qol.zip` to the GitHub release.
 
 ## Conventions
 
 - `Core/` holds game-independent rules and is compiled into both the mod and the tests. Keep game and SMAPI types out of it.
-- `StardewQol/ModEntry.cs` owns the shared config and GMCM registration; `ReminderFeature.cs`, `FacingFeature.cs`, `AlmanacFeature.cs`, `CandyHuntFeature.cs`, `WeddingGuestsFeature.cs` and `ScannerFeature.cs` (with `ScannerMenu.cs`) own each feature's game glue. `StardewQol/manifest.json` `Version` matches the csproj `Version` and the release tag.
-- Every player-facing string lives in `StardewQol/i18n/default.json` except the core almanac line keys, which are listed in `Core/Translations.cs`. Facing keys are listed in `Core/FacingText.cs`, candy hunt keys in `Core/CandyHuntText.cs`, wedding keys in `Core/WeddingGuestsText.cs` and scanner keys in `Core/ScannerText.cs`.
+- `StardewQol/ModEntry.cs` owns the shared config and GMCM registration; `ReminderFeature.cs`, `BriefingFeature.cs` (with `BriefingMenu.cs`), `FacingFeature.cs`, `AlmanacFeature.cs`, `CandyHuntFeature.cs`, `WeddingGuestsFeature.cs` and `ScannerFeature.cs` (with `ScannerMenu.cs`) own each feature's game glue. Only `StardewQol/manifest.json` carries the version, and it matches the release tag. `scripts/package.sh` ships every file under `StardewQol/assets` and `StardewQol/i18n`, so a new asset needs no list edit.
+- Every player-facing string lives in `StardewQol/i18n/default.json` except the core almanac line keys, which are listed in `Core/Translations.cs`. Facing keys are listed in `Core/FacingText.cs`, briefing keys in `Core/BriefingText.cs`, candy hunt keys in `Core/CandyHuntText.cs`, wedding keys in `Core/WeddingGuestsText.cs` and scanner keys in `Core/ScannerText.cs`.
 - The scanner reads SMAPI's `smapi-internal/metadata.json` and the Mods folder manifests with SMAPI's bundled Newtonsoft.Json (the mod references it from the game folder; the tests use the NuGet package). It only flags what SMAPI does not already report: obsolete and replaced mods. Removals move a folder into `Mods/.obsolete-mod-scanner-removed/` with a `removed.json` journal.
 - Never use em or en dashes in any text or comment: use hyphens, commas or colons.
 - No save files live in the repo: each capture and smoke run creates a fresh invented new game (or co-op host and farmhand) from the title screen, in `.cache/` on its own Xvfb, never the user's saves or display.

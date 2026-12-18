@@ -27,6 +27,10 @@ public static class ConfigDefaults
     public const bool WeddingGuestsEnabled = true;
     public const bool WeddingGuestsCheer = true;
 
+    public const bool BriefingEnabled = true;
+    public const string BriefingOpenKey = "F5";
+    public const bool BriefingOpenEachMorning = false;
+
     public const bool ObsoleteScannerEnabled = true;
     public const string ScannerOpenMenuKey = "F10";
     public const bool ScannerLogFindingsOnLaunch = true;

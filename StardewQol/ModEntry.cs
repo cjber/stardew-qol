@@ -16,6 +16,7 @@ public sealed class ModEntry : Mod
     internal AlmanacFeature WorldAlmanac { get; private set; } = null!;
     internal CandyHuntFeature CandyHunt { get; private set; } = null!;
     internal WeddingGuestsFeature WeddingGuests { get; private set; } = null!;
+    internal BriefingFeature Briefing { get; private set; } = null!;
     internal ScannerFeature Scanner { get; private set; } = null!;
 
     internal static GameDate Today => new(Game1.year, Game1.seasonIndex, Game1.dayOfMonth);
@@ -30,6 +31,7 @@ public sealed class ModEntry : Mod
         WorldAlmanac = new AlmanacFeature(this);
         CandyHunt = new CandyHuntFeature(this);
         WeddingGuests = new WeddingGuestsFeature(this);
+        Briefing = new BriefingFeature(this);
         Scanner = new ScannerFeature(this);
 
         helper.Events.GameLoop.GameLaunched += OnGameLaunched;
@@ -45,6 +47,7 @@ public sealed class ModEntry : Mod
         WorldAlmanac.RegisterEvents();
         CandyHunt.RegisterEvents();
         WeddingGuests.RegisterEvents();
+        Briefing.RegisterEvents();
         Scanner.RegisterEvents();
 
         ApplyConfig();
@@ -67,6 +70,7 @@ public sealed class ModEntry : Mod
         WorldAlmanac.OnEnabledChanged();
         CandyHunt.OnEnabledChanged();
         WeddingGuests.OnEnabledChanged();
+        Briefing.OnEnabledChanged();
         Scanner.OnEnabledChanged();
     }
 
@@ -261,6 +265,33 @@ public sealed class ModEntry : Mod
             () => T(WeddingGuestsText.ConfigCheerName),
             () => T(WeddingGuestsText.ConfigCheerTooltip),
             "wedding-cheer");
+
+        api.AddSectionTitle(ModManifest, () => T(BriefingText.GmcmSection));
+        api.AddBoolOption(
+            ModManifest,
+            () => Config.Briefing.Enabled,
+            value =>
+            {
+                Config.Briefing.Enabled = value;
+                Briefing.OnEnabledChanged();
+            },
+            () => T("gmcm.enabled.name"),
+            () => T("gmcm.enabled.tooltip"),
+            "briefing-enabled");
+        api.AddKeybindList(
+            ModManifest,
+            () => Config.Briefing.OpenKey,
+            value => Config.Briefing.OpenKey = value,
+            () => T(BriefingText.ConfigOpenKeyName),
+            () => T(BriefingText.ConfigOpenKeyTooltip),
+            "briefing-open-key");
+        api.AddBoolOption(
+            ModManifest,
+            () => Config.Briefing.OpenEachMorning,
+            value => Config.Briefing.OpenEachMorning = value,
+            () => T(BriefingText.ConfigMorningName),
+            () => T(BriefingText.ConfigMorningTooltip),
+            "briefing-open-each-morning");
 
         api.AddSectionTitle(ModManifest, () => T("gmcm.section.scanner"));
         api.AddBoolOption(

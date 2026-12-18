@@ -29,7 +29,6 @@ jobs:
           tag_object=$(git rev-parse "refs/tags/$GITHUB_REF_NAME")
           gh api "repos/$GITHUB_REPOSITORY/git/tags/$tag_object" | jq -e '.verification.verified'
           jq -e --arg v "$version" '.Version == $v' StardewQol/manifest.json
-          grep -Fq "<Version>$version</Version>" StardewQol/StardewQol.csproj
           awk -v version="$version" '
             /^## / { if (found) exit; found = ($2 == "[" version "]"); next }
             found { print }
