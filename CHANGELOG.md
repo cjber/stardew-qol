@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The facing lock badge is drawn as a vanilla box with an arrow for the held direction and the lock message no longer shows an empty icon box.
+- The World Almanac icon is redrawn as a green book with a gold sun.
+
 ### Added
 
 - Trick-or-Treat Candy Hunt: on Spirit's Eve, find candies hidden around Pelican Town before the countdown ends, hand villagers the candy they wish for, avoid Cursed Candy and find the Great Pumpkin for a bigger prize. Works in co-op.

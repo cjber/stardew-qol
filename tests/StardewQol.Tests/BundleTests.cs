@@ -109,7 +109,7 @@ public class BundleManifestAndDocsTests
         Assert.Contains("## Usage", readme, StringComparison.Ordinal);
         Assert.Contains("CONTRIBUTING.md", readme, StringComparison.Ordinal);
         Assert.Contains("SECURITY.md", readme, StringComparison.Ordinal);
-        foreach (string shot in new[] { "reminder-popup.png", "reminders-menu.png", "facing-lock.png", "world-almanac.png", "gmcm-settings.png" })
+        foreach (string shot in new[] { "reminder-popup.png", "reminders-menu.png", "facing-lock.png", "world-almanac.png", "candy-hunt-hud.png", "candy-villager-wish.png", "candy-finale.png", "wedding-guests.png", "obsolete-scanner.png", "gmcm-settings.png" })
             Assert.Contains($"docs/screenshots/{shot}", readme, StringComparison.Ordinal);
     }
 
@@ -169,7 +169,7 @@ public class BundleManifestAndDocsTests
     public void IconAndCapturesAreRealSizedPngs()
     {
         Assert.Equal((400, 400), ReadPngSize("media/icon-400.png"));
-        foreach (string shot in new[] { "reminder-popup.png", "reminders-menu.png", "facing-lock.png", "world-almanac.png", "gmcm-settings.png" })
+        foreach (string shot in new[] { "reminder-popup.png", "reminders-menu.png", "facing-lock.png", "world-almanac.png", "candy-hunt-hud.png", "candy-villager-wish.png", "candy-finale.png", "wedding-guests.png", "obsolete-scanner.png", "gmcm-settings.png" })
         {
             (int width, int height) = ReadPngSize($"docs/screenshots/{shot}");
             Assert.True(width >= 1600 && height >= 900, $"{shot} is {width}x{height}");

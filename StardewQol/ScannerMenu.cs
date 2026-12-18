@@ -14,7 +14,7 @@ namespace StardewQol;
 /// <summary>Lists flagged mods with a Remove button for each and one for all of them.</summary>
 internal sealed class ScannerMenu : IClickableMenu
 {
-    private const int RowHeight = 104;
+    private const int RowHeight = 144;
     private const int RowsTop = 136;
     private const int ArrowColumn = 56;
     private const int Pad = 40;
@@ -45,7 +45,7 @@ internal sealed class ScannerMenu : IClickableMenu
     private void Layout()
     {
         int w = Math.Min(1200, Game1.uiViewport.Width - 64);
-        int h = Math.Min(760, Game1.uiViewport.Height - 64);
+        int h = Math.Min(840, Game1.uiViewport.Height - 64);
         this.initialize((Game1.uiViewport.Width - w) / 2, (Game1.uiViewport.Height - h) / 2, w, h, showUpperRightCloseButton: true);
         int arrowX = this.xPositionOnScreen + w - Pad - 44;
         this.upArrow = new ClickableTextureComponent(new Rectangle(arrowX, this.yPositionOnScreen + RowsTop + 8, 44, 48), Game1.mouseCursors, new Rectangle(421, 459, 11, 12), 4f);
@@ -168,7 +168,7 @@ internal sealed class ScannerMenu : IClickableMenu
         this.removeButtons.Clear();
         int rowY = y + RowsTop;
         int rowW = w - Pad * 2 - ArrowColumn;
-        int textW = rowW - 220;
+        int textW = rowW - 240;
         Finding? hovered = null;
         foreach (Finding f in this.findings.Skip(this.scroll).Take(this.VisibleRows))
         {
@@ -183,13 +183,19 @@ internal sealed class ScannerMenu : IClickableMenu
                 _ => f.KindLabel,
             };
             string tag = $"[{kindLabel}]";
-            Utility.drawTextWithShadow(b, tag, Game1.smallFont, new Vector2(x + Pad + 8, rowY + 12), KindColor(f.Kind));
+            Utility.drawTextWithShadow(b, tag, Game1.smallFont, new Vector2(x + Pad + 16, rowY + 20), KindColor(f.Kind));
             float tagW = Game1.smallFont.MeasureString(tag + " ").X;
             string title = Fit($"{f.Mod.Label}  (Mods/{f.Mod.RelativePath})", textW - (int)tagW);
-            Utility.drawTextWithShadow(b, title, Game1.smallFont, new Vector2(x + Pad + 8 + tagW, rowY + 12), Game1.textColor);
-            Utility.drawTextWithShadow(b, Fit(f.Reason, textW), Game1.smallFont, new Vector2(x + Pad + 8, rowY + 52), Game1.textColor * 0.8f);
+            Utility.drawTextWithShadow(b, title, Game1.smallFont, new Vector2(x + Pad + 16 + tagW, rowY + 20), Game1.textColor);
+            // The reason wraps onto two lines so SMAPI's full sentence stays readable; Fit only trims a third line.
+            string[] reason = Game1.parseText(f.Reason, Game1.smallFont, textW).Split('\n', StringSplitOptions.RemoveEmptyEntries);
+            for (int line = 0; line < Math.Min(2, reason.Length); line++)
+            {
+                string text = line == 1 && reason.Length > 2 ? Fit(string.Join(" ", reason.Skip(1)), textW) : reason[line];
+                Utility.drawTextWithShadow(b, text, Game1.smallFont, new Vector2(x + Pad + 16, rowY + 52 + line * 30), Game1.textColor * 0.8f);
+            }
 
-            var button = new Rectangle(x + Pad + rowW - 196, rowY + 20, 180, 60);
+            var button = new Rectangle(x + Pad + rowW - 212, rowY + 38, 180, 60);
             bool done = this.results.TryGetValue(f, out bool movedOk);
             string buttonLabel = done
                 ? this.scanner.Translate(movedOk ? ScannerText.ResultMoved : ScannerText.ResultFailed)

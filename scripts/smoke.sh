@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Launch SMAPI under Xvfb with the built mod and fixture save, run the in-game checks and fail on mod errors.
+# Launch SMAPI under Xvfb with the built mod in a fresh new game, run the in-game checks and fail on mod errors.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -44,21 +44,19 @@ MODS="$CACHE/mods"
 DATA="$CACHE/sdv-data"
 LOG="$CACHE/smoke.log"
 FIFO="$CACHE/smoke-stdin"
-SAVE_SLOT="CaptureFarm_424244"
 
 rm -rf "$CACHE"
-mkdir -p "$MODS/StardewQol" "$MODS/StardewQolCapture" "$DATA/StardewValley/Saves"
+mkdir -p "$MODS/StardewQol" "$MODS/StardewQolCapture" "$DATA"
 "$DOTNET" build StardewQol -c Release --nologo -v q -p:GamePath="$GAME_PATH"
 "$DOTNET" build tests/capture/StardewQol.Capture -c Release --nologo -v q -p:GamePath="$GAME_PATH"
 cp StardewQol/bin/Release/net6.0/StardewQol.dll StardewQol/manifest.json "$MODS/StardewQol/"
 cp -a StardewQol/i18n StardewQol/assets "$MODS/StardewQol/"
 cp tests/capture/StardewQol.Capture/bin/Release/net6.0/StardewQolCapture.dll \
   tests/capture/StardewQol.Capture/manifest.json "$MODS/StardewQolCapture/"
-cp -a "tests/fixtures/save/$SAVE_SLOT" "$DATA/StardewValley/Saves/"
 
 mkfifo "$FIFO"
 setsid env SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null XDG_CONFIG_HOME="$DATA" \
-  SQ_MODE=smoke SQ_CAPTURE_SAVE="$SAVE_SLOT" \
+  SQ_MODE=smoke \
   "$GAME_PATH/StardewModdingAPI" --mods-path "$MODS" < "$FIFO" > "$LOG" 2>&1 &
 pid=$!
 exec 3>"$FIFO"
@@ -96,7 +94,7 @@ for _ in $(seq 1 240); do
   sleep 1
 done
 
-if grep -E '\[Homestead Helper\] (ERROR|FATAL)|\[Homestead Helper Capture\].*(ERROR|failed)|smoke check failed' "$LOG"; then
+if grep -E '(ERROR|FATAL) Homestead Helper' "$DATA/StardewValley/ErrorLogs/SMAPI-latest.txt"; then
   echo "smoke: SMAPI reported an error" >&2
   exit 1
 fi

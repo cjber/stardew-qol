@@ -1,3 +1,4 @@
+using System;
 using HarmonyLib;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -5,6 +6,7 @@ using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewQol.Core;
 using StardewValley;
+using StardewValley.Menus;
 
 namespace StardewQol;
 
@@ -141,7 +143,7 @@ internal sealed class FacingFeature
         state.Toggle(Game1.player.FacingDirection);
         LogStatus();
         if (FacingHud.ShouldShowToggleMessage(Config.ShowHudMessages))
-            Game1.addHUDMessage(new HUDMessage(StatusMessage()));
+            Game1.addHUDMessage(new HUDMessage(StatusMessage()) { noIcon = true });
     }
 
     private void OnUpdateTicking(object? sender, UpdateTickingEventArgs e)
@@ -159,14 +161,29 @@ internal sealed class FacingFeature
         string text = StatusMessage();
         SpriteFont font = Game1.smallFont;
         Vector2 textSize = font.MeasureString(text);
-        Vector2 position = new(24f, 24f);
-        Rectangle background = new((int)position.X - 10, (int)position.Y - 8, (int)textSize.X + 24, (int)textSize.Y + 16);
+        Rectangle arrow = ArrowSprites[state.LockedFacing & 3];
+        const float arrowScale = 2f;
+        const int pad = 20;
+        int arrowWidth = (int)(arrow.Width * arrowScale);
+        int height = (int)Math.Max(textSize.Y, arrow.Height * arrowScale) + pad * 2;
+        int width = pad * 2 + arrowWidth + 12 + (int)textSize.X;
+        int x = 16;
+        int y = 16;
 
-        e.SpriteBatch.Draw(Game1.staminaRect, background, new Color(18, 34, 28, 200));
-        e.SpriteBatch.Draw(Game1.staminaRect, new Rectangle(background.X, background.Y, 4, background.Height), new Color(245, 196, 81));
-        e.SpriteBatch.DrawString(font, text, position + new Vector2(2f, 2f), Color.Black);
-        e.SpriteBatch.DrawString(font, text, position, new Color(250, 244, 220));
+        // The same parchment box vanilla uses for tooltips, with the held direction as a vanilla arrow.
+        IClickableMenu.drawTextureBox(e.SpriteBatch, Game1.menuTexture, new Rectangle(0, 256, 60, 60), x, y, width, height, Color.White);
+        e.SpriteBatch.Draw(Game1.mouseCursors, new Vector2(x + pad, y + (height - arrow.Height * arrowScale) / 2f), arrow, Color.White, 0f, Vector2.Zero, arrowScale, SpriteEffects.None, 1f);
+        Utility.drawTextWithShadow(e.SpriteBatch, text, font, new Vector2(x + pad + arrowWidth + 12, y + (height - textSize.Y) / 2f), Game1.textColor);
     }
+
+    /// <summary>Vanilla arrow sprites in <see cref="Game1.mouseCursors"/>, indexed by facing direction (up, right, down, left).</summary>
+    private static readonly Rectangle[] ArrowSprites =
+    {
+        new(421, 459, 11, 12),
+        new(365, 495, 12, 11),
+        new(421, 472, 11, 12),
+        new(352, 495, 12, 11)
+    };
 }
 
 internal static class FacingPatch

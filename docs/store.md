@@ -4,9 +4,9 @@ Adds dated reminders, a lock for the farmer's facing direction, a World Almanac 
 
 For Stardew Valley 1.6.15 with SMAPI 4.5.2 or later.
 
-![The World Almanac page on a farm](https://raw.githubusercontent.com/cjber/stardew-qol/main/docs/screenshots/world-almanac.png)
+![The farmer hands a villager the treat they wished for on the town square at dusk, with the candy hunt panel above](https://raw.githubusercontent.com/cjber/stardew-qol/main/docs/screenshots/candy-lead.png)
 
-The World Almanac shows the farm name, world seed, Community Center bundles, year 1 guarantee, mine rewards, farm monsters, profit margin, starting cabins, cabin layout and legacy randomization on one page.
+Trick-or-Treat Candy Hunt: find each villager the treat they wish for before the clock runs out.
 
 ## Reminders
 
@@ -26,13 +26,17 @@ The console commands are `reminder_add`, `reminder_list`, `reminder_remove` and 
 
 Press F8 to lock your current facing direction and press it again to release it. On a controller, click the left stick. Walking, tools and interaction keep the locked facing while the badge at the top left shows the held direction. The lock releases during events and resets each morning, and applies to your own player only in multiplayer.
 
-![The farmer walks right along a row of machines while facing stays locked up](https://raw.githubusercontent.com/cjber/stardew-qol/main/docs/screenshots/facing-lock.png)
+![The farmer stands in a crop aisle with facing locked up](https://raw.githubusercontent.com/cjber/stardew-qol/main/docs/screenshots/facing-lock.png)
 
-The farmer walks along a row of machines with facing locked up.
+The farmer stands in the aisle between two crop fields with facing locked up, so tools keep aiming at the row above.
 
 The console command is `lockfacing` with `on`, `off`, `toggle`, `status`, `up`, `right`, `down` or `left`.
 
 ## World Almanac
+
+![The World Almanac page on a farm](https://raw.githubusercontent.com/cjber/stardew-qol/main/docs/screenshots/world-almanac.png)
+
+The World Almanac shows the farm name, world seed, Community Center bundles, year 1 guarantee, mine rewards, farm monsters, profit margin, starting cabins, cabin layout and legacy randomization on one page.
 
 Press F6 to open the World Almanac page. The World Almanac recipe (5 Wood, 5 Fiber) is taught when a save loads; hold the book and use it to read the page. Press F9 to copy the seed to the clipboard. The seed also appears as a message when a save loads. The console command `world_info` prints the same details.
 
@@ -42,19 +46,39 @@ The game forgets the bundle type, the year 1 guarantee, starting cabins and cabi
 
 On Spirit's Eve (Fall 27), walk into Pelican Town between 9:00 AM and 11:00 PM to start a candy hunt. Ten candies are hidden around town, two of them cursed. Find 6 sweet candies within 3 minutes, hand villagers the candy they wish for, and avoid Cursed Candy, which costs points and slows you down. Reaching the goal starts the Great Pumpkin finale: find the hidden Golden Pumpkin in 45 seconds for bonus points. Your score decides the prize, from a Golden Pumpkin and 250g up to Magic Rock Candy and 650g.
 
+![The candy hunt HUD in Pelican Town](https://raw.githubusercontent.com/cjber/stardew-qol/main/docs/screenshots/candy-hunt-hud.png)
+
+The hunt HUD shows candy found, score, the countdown and the villagers' wishes.
+
+![A villager asks for a candy](https://raw.githubusercontent.com/cjber/stardew-qol/main/docs/screenshots/candy-villager-wish.png)
+
+Hand a villager the candy they wished for to earn points and friendship.
+
+![The Great Pumpkin finale](https://raw.githubusercontent.com/cjber/stardew-qol/main/docs/screenshots/candy-finale.png)
+
+The finale gives a direction hint to the Golden Pumpkin.
+
 In co-op the host runs the hunt, farmhands in town take part, and everyone still in town when the hunt is won gets the prize. With a shared wallet the gold is paid once for the team.
 
 The host can run `trick_or_treat_start` in the SMAPI console to start a hunt on any day while standing in town, `trick_or_treat_stop` to end it, and `trick_or_treat_reset` to play again the same day.
+
+## Co-op wedding guests
+
+When a player marries in a co-op game, the other online players stand with the townsfolk beside the altar instead of in a row at the bottom of the screen, and show a heart and jump when the village celebrates after the vows. Players without the mod see the normal wedding.
+
+![Online players stand beside the altar at a co-op wedding](https://raw.githubusercontent.com/cjber/stardew-qol/main/docs/screenshots/wedding-guests.png)
+
+The other player stands with the townsfolk beside the altar.
 
 ## Obsolete mod scanner
 
 Press F10 to open the scanner. It reads SMAPI's own compatibility list and your installed mods' manifests, then lists mods you no longer need: ones SMAPI marks obsolete, and old copies of mods that a newer installed mod replaced. When it finds something it opens on the title screen and lists each mod in the SMAPI console. Click Remove on a row, or Remove all, then restart the game.
 
+![The obsolete mod scanner on the title screen](https://raw.githubusercontent.com/cjber/stardew-qol/main/docs/screenshots/obsolete-scanner.png)
+
+The scanner on the title screen, listing obsolete and replaced mods with a Remove button on each row.
+
 Removed mods are moved into `Mods/.obsolete-mod-scanner-removed/`, not deleted. Run `obsolete_restore` in the SMAPI console to list them and bring one back, and `obsolete_ignore` to stop flagging a mod.
-
-## Co-op wedding guests
-
-When a player marries in a co-op game, the other online players stand with the townsfolk beside the altar instead of in a row at the bottom of the screen, and show a heart and jump when the village celebrates after the vows. Players without the mod see the normal wedding.
 
 ## Settings
 

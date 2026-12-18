@@ -9,6 +9,7 @@
     <EnableModZip>false</EnableModZip>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="..\Shared\NewWorld.cs" Link="NewWorld.cs" />
     <PackageReference Include="Pathoschild.Stardew.ModBuildConfig" Version="4.4.0" />
   </ItemGroup>
 </Project>

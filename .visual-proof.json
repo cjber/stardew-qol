@@ -1,0 +1,206 @@
+{
+  "schema": "mod-visual-proof/1",
+  "standard": "mod-look/1",
+  "input_digest": "751e32c474276167f2be8e9bfa9f480392fdfacfcfb6d5d6682b0fc8fabd8de1",
+  "source_commit": "e49565b14effe084ff04fdab85b1a46500103184",
+  "capture": {
+    "script": "scripts/capture.sh",
+    "where": "local",
+    "finished_at": "2026-12-18T02:51:01Z"
+  },
+  "review": {
+    "reviewer": "model:claude-opus-5-5",
+    "reviewed_at": "2026-12-18T02:52:18Z",
+    "coverage": {
+      "verdict": "pass",
+      "note": "Every feature has a gallery image: candy hunt, facing lock, reminders, world almanac, wedding guests, obsolete scanner, settings."
+    }
+  },
+  "images": [
+    {
+      "path": "docs/screenshots/candy-finale.png",
+      "kind": "capture",
+      "sha256": "1bc4f6901fa2463c13b2972bb3bfce9937b9f75fcf35510ddd6de92eab9ae1ff",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Finale banner points to the Great Pumpkin, which sits in frame beside the farmer."
+    },
+    {
+      "path": "docs/screenshots/candy-hunt-hud.png",
+      "kind": "capture",
+      "sha256": "08f59a2c839914706ca06871231ba7bd8ea2aa4ce0099062e0ad934db5e2ae49",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Candy hunt HUD with candy count, score and timer over the festival."
+    },
+    {
+      "path": "docs/screenshots/candy-lead.png",
+      "kind": "capture",
+      "sha256": "c015ff77891b7963c93e1ff8df951aac0630fa64bff7ec4bc31a17569650b225",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Lead: Spirit's Eve candy hunt in full swing in town, HUD and villagers large and clear."
+    },
+    {
+      "path": "docs/screenshots/candy-villager-wish.png",
+      "kind": "capture",
+      "sha256": "cafaba51cf0fd812ad9be1a5c73758aefeed6a41f06a47862f33c745206575a1",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Pam asks for a Maple Bar; wish list HUD at top, portrait and text crisp."
+    },
+    {
+      "path": "docs/screenshots/facing-lock.png",
+      "kind": "capture",
+      "sha256": "36f665372adc3bf4768c7f6c5107dcede871d99669778ef8104583ab0177819d",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Facing lock shown with the farmer holding direction while moving."
+    },
+    {
+      "path": "docs/screenshots/gmcm-settings.png",
+      "kind": "capture",
+      "sha256": "81716335f069b49277ed2a6d3326d723dbea7c1b682b13a03c0e08152fc60fcb",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Generic Mod Config Menu page with Reminders and Facing lock options."
+    },
+    {
+      "path": "docs/screenshots/obsolete-scanner.png",
+      "kind": "capture",
+      "sha256": "245e54281caf04f7bc859155cf0d20d04e007859ae8ac02230ee7894d7cc6d24",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Obsolete mod scanner lists four removable mods with reasons."
+    },
+    {
+      "path": "docs/screenshots/reminder-popup.png",
+      "kind": "capture",
+      "sha256": "716f5d6b78b5151cd33d15d8d9b0245eddab3f1b3ba2bb5983da7d828cbfbfc7",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Reminder dialog over a bright pond scene, text fully legible."
+    },
+    {
+      "path": "docs/screenshots/reminders-menu.png",
+      "kind": "capture",
+      "sha256": "b8e0d411d60ca3dd5178ab01cbe1f47827874db99a604b7297b96a8610489964",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Reminders menu with four realistic upcoming entries and repeat controls."
+    },
+    {
+      "path": "docs/screenshots/wedding-guests.png",
+      "kind": "capture",
+      "sha256": "a10e83f89ab8bc5fb35995d7fe6007286910c639320b2f64846d7ccf0c415f22",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Whole town gathered as wedding guests around the arch."
+    },
+    {
+      "path": "docs/screenshots/world-almanac.png",
+      "kind": "capture",
+      "sha256": "105978d409ac384a24eb7ad36330dd15b366b37c93053440bccb65a12d7e9c22",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "World almanac lists the made-up farm Juniper and seed 424242."
+    },
+    {
+      "path": "media/icon-400.png",
+      "kind": "icon",
+      "sha256": "feafc0db751eed54c61e3d66dc1e3ebe498c7b35dc3cf2a9e08363ba658db0ab",
+      "checks": {
+        "LOOK-10": "pass"
+      },
+      "note": "Single clear subject in Stardew pixel style, readable at 64 px, no text."
+    }
+  ]
+}

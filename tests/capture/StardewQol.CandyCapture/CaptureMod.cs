@@ -9,7 +9,9 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
+using StardewQol.CaptureShared;
 using StardewValley;
+using StardewValley.Tools;
 using StardewValley.Menus;
 
 namespace StardewQol.CandyCapture;
@@ -22,11 +24,10 @@ public sealed class CaptureMod : Mod
     private const string PlayedDateKey = "cjber.StardewQol/CandyHunt/playedDate";
     private const int Goal = 6;
 
-    private readonly string? saveSlot = Environment.GetEnvironmentVariable("SQ_CAPTURE_SAVE");
     private readonly string? outputDir = Environment.GetEnvironmentVariable("SQ_CAPTURE_OUT");
 
     private DateTime titleSeenAt;
-    private bool loadRequested;
+    private bool worldRequested;
     private bool saveLoaded;
     private bool windowPositioned;
     private bool commandQueued;
@@ -41,6 +42,8 @@ public sealed class CaptureMod : Mod
     private string? requestNpcName;
     private string? requestItemId;
     private NPC? requestNpc;
+    private readonly List<(Vector2 Tile, StardewValley.Object Candy)> liftedCandy = new();
+    private int timeBeforeLead;
 
     public override void Entry(IModHelper helper)
     {
@@ -49,40 +52,40 @@ public sealed class CaptureMod : Mod
         if (int.TryParse(Environment.GetEnvironmentVariable("SQ_CAPTURE_Y"), out int y))
             this.warpY = y;
 
-        helper.Events.GameLoop.SaveLoaded += (_, _) =>
-        {
-            this.saveLoaded = true;
-            this.step = 0;
-            this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(4);
-            this.Monitor.Log(
-                $"save loaded; location={Game1.currentLocation?.NameOrUniqueName} tile={Game1.player.TilePoint.X},{Game1.player.TilePoint.Y} date={Game1.currentSeason} {Game1.dayOfMonth} time={Game1.timeOfDay}",
-                LogLevel.Info);
-        };
         helper.Events.GameLoop.UpdateTicked += (_, _) => this.OnUpdateTicked();
     }
 
     private void OnUpdateTicked()
     {
-        if (!this.loadRequested && Game1.activeClickableMenu is TitleMenu && this.saveSlot is not null)
+        if (!this.worldRequested && Game1.activeClickableMenu is TitleMenu)
         {
             if (this.titleSeenAt == default)
                 this.titleSeenAt = DateTime.UtcNow;
             if (DateTime.UtcNow - this.titleSeenAt < TimeSpan.FromSeconds(2))
                 return;
-            this.loadRequested = true;
-            this.Monitor.Log($"loading save {this.saveSlot}", LogLevel.Info);
-            Game1.exitActiveMenu();
-            SaveGame.Load(this.saveSlot);
+            this.Monitor.Log("creating a new game", LogLevel.Info);
+            this.worldRequested = NewWorld.TryCreate(coop: false);
             return;
         }
 
         if (!this.windowPositioned && Game1.game1 is not null)
-        {
-            Game1.options.hardwareCursor = true;
             this.PositionWindow();
+
+        // A new game resets the options, so the pointer setting is applied once the world exists.
+        if (Game1.options is not null)
+            Game1.options.hardwareCursor = true;
+
+        if (!this.saveLoaded && Context.IsWorldReady && Game1.activeClickableMenu is null && Game1.player is not null)
+        {
+            this.saveLoaded = true;
+            this.step = 0;
+            this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(4);
+            this.Monitor.Log(
+                $"world ready; location={Game1.currentLocation?.NameOrUniqueName} tile={Game1.player.TilePoint.X},{Game1.player.TilePoint.Y} date={Game1.currentSeason} {Game1.dayOfMonth} time={Game1.timeOfDay}",
+                LogLevel.Info);
         }
 
-        if (!this.saveLoaded || !Context.IsWorldReady || Game1.player is null)
+        if (!this.saveLoaded)
             return;
 
         if (DateTime.UtcNow < this.stepAt)
@@ -115,13 +118,13 @@ public sealed class CaptureMod : Mod
                 this.WaitForHunt();
                 break;
             case 2:
-                this.TakeScreenshot("candy-hunt-hud");
                 this.PrepareRequestShot();
                 this.step = 3;
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(3.0);
                 break;
             case 3:
                 this.TakeScreenshot("candy-villager-wish");
+                Game1.viewportFreeze = false;
                 CloseOverlays();
                 this.DeliverRequest();
                 this.step = 4;
@@ -143,10 +146,46 @@ public sealed class CaptureMod : Mod
             case 7:
                 this.CheckSweetPickup();
                 break;
+            case 20:
+                this.StageLeadHandover();
+                this.step = 21;
+                // Wait out the item hold-up pose so nothing is raised over the player's head.
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(6.0);
+                break;
+            case 21:
+                // The thank-you dialogue would cover the scene; the handover itself is already done.
+                CloseOverlays();
+                ClearHudMessages();
+                this.step = 22;
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(0.6);
+                break;
+            case 22:
+                this.TakeScreenshot("candy-lead");
+                this.RestoreAfterLead();
+                this.step = 6;
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(0.2);
+                break;
+            case 15:
+                ClearHudMessages();
+                this.step = 16;
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(0.6);
+                break;
+            case 16:
+                // The last drawn frame is what gets captured, so the cleared toasts have gone by now.
+                this.TakeScreenshot("candy-hunt-hud");
+                this.step = 20;
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(0.2);
+                break;
             case 8:
                 this.PrepareFinaleShot();
-                this.step = 9;
+                this.step = 17;
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(1.2);
+                break;
+            case 17:
+                // The hint toast would sit on the hotbar; the HUD panel already carries the same hint.
+                ClearHudMessages();
+                this.step = 9;
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(0.6);
                 break;
             case 9:
                 this.TakeScreenshot("candy-finale");
@@ -163,7 +202,6 @@ public sealed class CaptureMod : Mod
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(0.8);
                 break;
             case 11:
-                this.TakeScreenshot("candy-win");
                 this.Monitor.Log("capture complete", LogLevel.Info);
                 this.step = 13;
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(1);
@@ -188,6 +226,11 @@ public sealed class CaptureMod : Mod
         Game1.player.modData[PlayedDateKey] = $"{Game1.currentSeason.ToLowerInvariant()} {Game1.dayOfMonth} {Game1.year}";
         for (int i = 0; i < Game1.player.Items.Count; i++)
             Game1.player.Items[i] = null;
+        // A believable starting kit; the free slots after it are where the collected candy lands.
+        Game1.player.Items[0] = new Axe();
+        Game1.player.Items[1] = new Hoe();
+        Game1.player.Items[2] = new Pickaxe();
+        Game1.player.Items[3] = new WateringCan();
         Game1.player.changeHairColor(new Color(92, 48, 30));
         Game1.player.changePantsColor(new Color(58, 40, 74));
         Game1.options.desiredBaseZoomLevel = 1f;
@@ -364,21 +407,110 @@ public sealed class CaptureMod : Mod
             Environment.Exit(1);
             return;
         }
-        StageNpc(this.requestNpc, this.warpX, this.warpY - 3, 2);
+        // Side by side in the open strip between the hunt panel and the dialogue box, so neither covers them.
+        StageNpc(this.requestNpc, this.warpX + 1, this.warpY, 3);
         int otherX = this.warpX - 7;
         foreach (NPC other in town.characters)
         {
             if (ReferenceEquals(other, this.requestNpc) || !other.IsVillager)
                 continue;
-            StageNpc(other, otherX, this.warpY - 4, 2);
+            StageNpc(other, otherX, this.warpY, 2);
             otherX += 14;
         }
-        Game1.options.desiredBaseZoomLevel = 1.25f;
-        PlacePlayer(this.warpX, this.warpY - 1, 0);
+        Game1.options.desiredBaseZoomLevel = 1f;
+        PlacePlayer(this.warpX, this.warpY, 1);
         ClearHudMessages();
         CloseOverlays();
+        Game1.viewportFreeze = true;
+        Game1.viewport.X = (int)Game1.player.Position.X - 800 + 32;
+        Game1.viewport.Y = (int)Game1.player.Position.Y - 358;
         this.requestNpc.checkAction(Game1.player, Game1.currentLocation);
         this.Monitor.Log($"opened request dialogue for {npcName} asking for {itemId}; activeMenu={Game1.activeClickableMenu?.GetType().Name ?? "none"}", LogLevel.Info);
+    }
+
+    // The lead image: with three candies in the bag at dusk, the last villager takes the treat they wished for
+    // on the open town square. Candy lying near the square is lifted off the ground until the shot is taken.
+    private void StageLeadHandover()
+    {
+        if (Game1.currentLocation is not { } town)
+            return;
+        List<(string? NpcName, string? ItemId)> requests = ReadRequests();
+        (string? npcName, string? itemId) = requests.LastOrDefault(r => r.NpcName is not null);
+        this.requestNpc = town.characters.FirstOrDefault(c => c.Name == npcName);
+        if (this.requestNpc is null || itemId is null)
+        {
+            this.Monitor.Log("no villager request for the lead shot", LogLevel.Error);
+            Environment.Exit(1);
+            return;
+        }
+        this.requestItemId = itemId;
+        this.requestNpcName = npcName;
+        this.liftedCandy.Clear();
+        foreach ((Vector2 tile, _) in this.FindCandies().Where(c => Math.Abs(c.Tile.X - this.warpX) < 9 && Math.Abs(c.Tile.Y - this.warpY) < 7))
+        {
+            this.liftedCandy.Add((tile, town.objects[tile]));
+            town.objects.Remove(tile);
+        }
+        this.timeBeforeLead = Game1.timeOfDay;
+        Game1.timeOfDay = 1840;
+        Game1.options.desiredBaseZoomLevel = 1.5f;
+        ClearHudMessages();
+        CloseOverlays();
+        PlacePlayer(this.warpX, this.warpY, 1);
+        StageNpc(this.requestNpc, this.warpX + 1, this.warpY, 3);
+        int slot = 0;
+        foreach (NPC other in town.characters.Where(c => c.IsVillager && !ReferenceEquals(c, this.requestNpc)))
+            StageNpc(other, this.warpX + (slot == 0 ? 3 : -4), this.warpY + (slot++ == 0 ? 1 : -1), 2);
+        this.DeliverRequest();
+    }
+
+    private void RestoreAfterLead()
+    {
+        if (Game1.currentLocation is not { } town)
+            return;
+        foreach ((Vector2 tile, StardewValley.Object candy) in this.liftedCandy)
+            town.objects[tile] = candy;
+        this.liftedCandy.Clear();
+        Game1.timeOfDay = this.timeBeforeLead;
+        Game1.options.desiredBaseZoomLevel = 1f;
+    }
+
+    // Puts the player on dry, empty ground a few tiles from the target, facing it along the row.
+    private void StandBeside(Vector2 target)
+    {
+        GameLocation location = Game1.currentLocation;
+        bool Free(int x, int y)
+        {
+            Vector2 tile = new(x, y);
+            return location.isTileOnMap(tile) && location.isTilePassable(tile) && !location.isWaterTile(x, y)
+                && !location.objects.ContainsKey(tile) && !location.terrainFeatures.ContainsKey(tile);
+        }
+
+        int tx = (int)target.X;
+        int ty = (int)target.Y;
+        foreach (int dy in new[] { 0, 1, -1, 2, -2 })
+        {
+            foreach (int dx in new[] { -3, -2, -4, 3, 2, 4 })
+            {
+                if (!Free(tx + dx, ty + dy))
+                    continue;
+                PlacePlayer(tx + dx, ty + dy, dx < 0 ? 1 : 3);
+                return;
+            }
+        }
+        this.Monitor.Log($"no dry tile near the candy at ({tx},{ty})", LogLevel.Error);
+        Environment.Exit(1);
+    }
+
+    private static void PlaceObject(GameLocation location, string id, int x, int y)
+    {
+        Vector2 tile = new(x, y);
+        location.objects.Remove(tile);
+        if (ItemRegistry.Create(id, 1, 0, allowNull: true) is StardewValley.Object item)
+        {
+            item.TileLocation = tile;
+            location.objects.Add(tile, item);
+        }
     }
 
     private void DeliverRequest()
@@ -437,6 +569,15 @@ public sealed class CaptureMod : Mod
         }
         this.collectedSweet++;
         this.Monitor.Log($"collected sweet candy {this.collectedSweet}/{Goal}; money={Game1.player.Money}", LogLevel.Info);
+        if (this.collectedSweet == 3)
+        {
+            // Stand a few tiles from the next candy so it is in view, with three already in the bag.
+            Vector2 next = this.sweetTiles[3];
+            this.StandBeside(next);
+            this.step = 15;
+            this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(1.5);
+            return;
+        }
         if (this.collectedSweet >= Goal)
         {
             this.step = 8;

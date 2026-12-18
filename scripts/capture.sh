@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Rebuild docs/screenshots from a real game session on Xvfb.
+# Rebuild every image in docs/screenshots from real game sessions on Xvfb: the main scenes (obsolete mod scanner,
+# reminders, World Almanac, settings, facing lock), the Spirit's Eve candy hunt and a two-player LAN wedding.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -14,11 +15,21 @@ if [ -z "${SQ_CAPTURE_XVFB:-}" ]; then
       sleep 0.1
     done
     if [ -S "/tmp/.X11-unix/X${n}" ] && kill -0 "$xvfb_pid" 2>/dev/null; then
-      trap 'kill "$xvfb_pid" 2>/dev/null || true' EXIT
-      DISPLAY=":${n}" SQ_CAPTURE_XVFB=1 "$0" "$@"
-      status=$?
-      kill "$xvfb_pid" 2>/dev/null || true
-      wait "$xvfb_pid" 2>/dev/null || true
+      # The inner run is a background child so a signal reaches this shell at once: forward it, then stop Xvfb.
+      child=""
+      cleanup_outer() {
+        if [ -n "$child" ]; then kill -TERM "$child" 2>/dev/null || true; wait "$child" 2>/dev/null || true; fi
+        kill "$xvfb_pid" 2>/dev/null || true
+        wait "$xvfb_pid" 2>/dev/null || true
+      }
+      trap cleanup_outer EXIT
+      trap 'exit 130' INT
+      trap 'exit 143' TERM
+      DISPLAY=":${n}" SQ_CAPTURE_XVFB=1 "$0" "$@" &
+      child=$!
+      status=0
+      wait "$child" || status=$?
+      child=""
       exit $status
     fi
     kill "$xvfb_pid" 2>/dev/null || true
@@ -44,12 +55,14 @@ MODS="$CACHE/mods"
 DATA="$CACHE/sdv-data"
 GMCM="$CACHE/gmcm/GenericModConfigMenu"
 SHOTS="$CACHE/capture-shots"
-LOG="$CACHE/capture.log"
-FIFO="$CACHE/capture-stdin"
-SAVE_SLOT="CaptureFarm_424244"
+SCREEN="${SQ_WEDDING_SCREEN:-1600x900x24}"
+# The gallery, in store order. Each name is written by one stage below.
+GALLERY=(candy-lead reminder-popup reminders-menu facing-lock world-almanac candy-hunt-hud candy-villager-wish candy-finale
+  wedding-guests obsolete-scanner gmcm-settings)
 
-"$DOTNET" build StardewQol -c Release --nologo -v q -p:GamePath="$GAME_PATH"
-"$DOTNET" build tests/capture/StardewQol.Capture -c Release --nologo -v q -p:GamePath="$GAME_PATH"
+for project in StardewQol tests/capture/StardewQol.Capture tests/capture/StardewQol.CandyCapture tests/capture/StardewQol.WeddingCapture; do
+  "$DOTNET" build "$project" -c Release --nologo -v q -p:GamePath="$GAME_PATH"
+done
 
 if [ -d "$GAME_PATH/Mods/GenericModConfigMenu" ] && [ -f "$GAME_PATH/Mods/GenericModConfigMenu/GenericModConfigMenu.dll" ]; then
   rm -rf "$GMCM"
@@ -73,79 +86,176 @@ elif [ ! -f "$GMCM/GenericModConfigMenu.dll" ]; then
   cp -a "$GMCM_SRC/framework/GenericModConfigMenu/i18n" "$GMCM_SRC/framework/GenericModConfigMenu/assets" "$GMCM/"
 fi
 
-rm -rf "$MODS" "$DATA" "$SHOTS"
-mkdir -p "$MODS/StardewQol" "$MODS/StardewQolCapture" "$MODS/GenericModConfigMenu" \
-  "$DATA/StardewValley/Saves" "$SHOTS"
+rm -rf "$SHOTS"
+mkdir -p "$SHOTS"
+
+game_pid=""
+farm_pid=""
+fifo=""
+stop_games() {
+  exec 3>&- 2>/dev/null || true
+  for pid in "$@"; do
+    if [ -n "$pid" ]; then kill -TERM -- "-$pid" 2>/dev/null || true; fi
+  done
+  sleep 1
+  for pid in "$@"; do
+    if [ -n "$pid" ]; then kill -KILL -- "-$pid" 2>/dev/null || true; fi
+  done
+  if [ -n "$fifo" ]; then rm -f "$fifo"; fi
+}
+trap 'stop_games "$game_pid" "$farm_pid"' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+# stage_mods <capture mod name> <capture project folder>: a clean Mods folder and an empty data folder; each capture mod makes its own new game.
+stage_mods() {
+  rm -rf "$MODS" "$DATA"
+  mkdir -p "$MODS/StardewQol" "$MODS/$1" "$DATA"
+  cp StardewQol/bin/Release/net6.0/StardewQol.dll StardewQol/manifest.json "$MODS/StardewQol/"
+  cp -a StardewQol/i18n StardewQol/assets "$MODS/StardewQol/"
+  cp "tests/capture/$2/bin/Release/net6.0/$1.dll" "tests/capture/$2/manifest.json" "$MODS/$1/"
+}
+
+# run_game <log> <error pattern> <env assignments...>: start the game, place its window, wait for "capture complete".
+run_game() {
+  local log="$1" pattern="$2"
+  shift 2
+  fifo="$CACHE/capture-stdin"
+  rm -f "$log" "$fifo"
+  mkfifo "$fifo"
+  setsid env SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null XDG_CONFIG_HOME="$DATA" "$@" \
+    "$GAME_PATH/StardewModdingAPI" --mods-path "$MODS" < "$fifo" > "$log" 2>&1 &
+  game_pid=$!
+  exec 3>"$fifo"
+
+  local win="" candidate
+  for _ in $(seq 1 60); do
+    candidate=$(xdotool search --onlyvisible --name 'Stardew Valley' 2>/dev/null | head -1 || true)
+    if [ -n "$candidate" ] \
+      && xdotool windowmove "$candidate" 0 0 2>/dev/null \
+      && xdotool windowsize "$candidate" 1600 900 2>/dev/null; then
+      win="$candidate"
+      break
+    fi
+    if ! kill -0 "$game_pid" 2>/dev/null; then break; fi
+    sleep 1
+  done
+  if [ -z "$win" ]; then
+    echo "capture: game window did not appear" >&2
+    tail -60 "$log" >&2
+    exit 1
+  fi
+  xdotool windowfocus "$win" 2>/dev/null || true
+  sleep 2
+  # Park the pointer on the empty left edge: nothing there shows a hover tooltip or the energy readout.
+  xdotool mousemove 4 450 2>/dev/null || true
+
+  for _ in $(seq 1 400); do
+    if grep -q "capture complete" "$log" 2>/dev/null; then break; fi
+    if ! kill -0 "$game_pid" 2>/dev/null; then break; fi
+    sleep 1
+  done
+  if grep -E "$pattern" "$DATA/StardewValley/ErrorLogs/SMAPI-latest.txt"; then
+    echo "capture: SMAPI reported an error" >&2
+    exit 1
+  fi
+  if ! grep -q "capture complete" "$log"; then
+    echo "capture: game did not finish the capture sequence" >&2
+    tail -80 "$log" >&2
+    exit 1
+  fi
+  stop_games "$game_pid"
+  game_pid=""
+  fifo=""
+}
+
+# fake_mod <folder> <name> <unique ID>: a stand-in install for the scanner to flag.
+fake_mod() {
+  mkdir -p "$MODS/$1"
+  printf '{ "Name": "%s", "Author": "Example", "Version": "1.0.0", "Description": "Stand-in for the scanner capture.", "UniqueID": "%s", "EntryDll": "%s.dll" }\n' "$2" "$3" "$1" > "$MODS/$1/manifest.json"
+}
+
+# Stage 1: the obsolete mod scanner on the title screen, then reminders, almanac, facing lock and settings in a new farm.
+stage_mods StardewQolCapture StardewQol.Capture
+mkdir -p "$MODS/GenericModConfigMenu"
+cp -a "$GMCM/." "$MODS/GenericModConfigMenu/"
+# SMAPI's own list marks the first four obsolete and names the second Custom Localization ID as replaced by the first.
+fake_mod AnimalMoodFix "Animal Mood Fix" GPeters-AnimalMoodFix
+fake_mod BeeHouseFix "Bee House Flower Range Fix" kirbylink.beehousefix
+fake_mod ColoredChests "Colored Chests" 4befde5c-731c-4853-8e4b-c5cdf946805f
+fake_mod CustomLocalization "Custom Localization" ZaneYork.CustomLocalization
+fake_mod OldLocalization "Custom Localization (old)" SMAPI.CustomLocalization
+run_game "$CACHE/capture.log" '(ERROR|FATAL) Homestead Helper' \
+  SQ_MODE=capture SQ_CAPTURE_OUT="$SHOTS"
+
+# Stage 2: the Spirit's Eve candy hunt in Pelican Town.
+stage_mods StardewQolCandyCapture StardewQol.CandyCapture
+run_game "$CACHE/capture-candy.log" '(ERROR|FATAL) Homestead Helper' \
+  SQ_CAPTURE_OUT="$SHOTS"
+
+# Stage 3: a two-player LAN wedding. Each game instance gets its own Xvfb so the two windows never overlap.
+WED="$CACHE/wedding"
+rm -rf "$MODS" "$DATA" "$WED"
+mkdir -p "$MODS/StardewQol" "$MODS/StardewQolWeddingCapture" "$DATA/host" "$DATA/farm" "$WED"
 cp StardewQol/bin/Release/net6.0/StardewQol.dll StardewQol/manifest.json "$MODS/StardewQol/"
 cp -a StardewQol/i18n StardewQol/assets "$MODS/StardewQol/"
-cp tests/capture/StardewQol.Capture/bin/Release/net6.0/StardewQolCapture.dll \
-  tests/capture/StardewQol.Capture/manifest.json "$MODS/StardewQolCapture/"
-cp -a "$GMCM/." "$MODS/GenericModConfigMenu/"
-cp -a "tests/fixtures/save/$SAVE_SLOT" "$DATA/StardewValley/Saves/"
-
-rm -f "$LOG" "$FIFO"
-mkfifo "$FIFO"
-
-setsid env SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null XDG_CONFIG_HOME="$DATA" \
-  SQ_MODE=capture SQ_CAPTURE_SAVE="$SAVE_SLOT" SQ_CAPTURE_OUT="$SHOTS" \
-  "$GAME_PATH/StardewModdingAPI" --mods-path "$MODS" < "$FIFO" > "$LOG" 2>&1 &
-pid=$!
-exec 3>"$FIFO"
-cleanup() {
-  exec 3>&- 2>/dev/null || true
-  if kill -0 "$pid" 2>/dev/null; then
-    kill -TERM -- "-$pid" 2>/dev/null || true
-    sleep 1
-    kill -KILL -- "-$pid" 2>/dev/null || true
-  fi
-  rm -f "$FIFO"
-}
-trap cleanup EXIT INT TERM
-
-win=""
-for _ in $(seq 1 60); do
-  candidate=$(xdotool search --onlyvisible --name 'Stardew Valley' 2>/dev/null | head -1 || true)
-  if [ -n "$candidate" ] \
-    && xdotool windowmove "$candidate" 0 0 2>/dev/null \
-    && xdotool windowsize "$candidate" 1600 900 2>/dev/null; then
-    win="$candidate"
-    break
-  fi
-  if ! kill -0 "$pid" 2>/dev/null; then break; fi
+cp tests/capture/StardewQol.WeddingCapture/bin/Release/net6.0/StardewQolWeddingCapture.dll \
+  tests/capture/StardewQol.WeddingCapture/manifest.json "$MODS/StardewQolWeddingCapture/"
+HOST_LOG="$WED/host.log"
+FARM_LOG="$WED/farm.log"
+fifo="$WED/stdin"
+mkfifo "$fifo"
+setsid xvfb-run -n $((300 + RANDOM % 600)) -a -s "-screen 0 $SCREEN" env \
+  SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null XDG_CONFIG_HOME="$DATA/host" \
+  SQ_WEDDING_ROLE=host SQ_WEDDING_OUT="$SHOTS" \
+  "$GAME_PATH/StardewModdingAPI" --mods-path "$MODS" < "$fifo" > "$HOST_LOG" 2>&1 &
+game_pid=$!
+exec 3>"$fifo"
+for _ in $(seq 1 120); do
+  if grep -q "hosted world ready" "$HOST_LOG" 2>/dev/null; then break; fi
+  if ! kill -0 "$game_pid" 2>/dev/null; then break; fi
   sleep 1
 done
-if [ -z "$win" ]; then
-  echo "capture: game window did not appear" >&2
-  tail -60 "$LOG" >&2
+if ! grep -q "hosted world ready" "$HOST_LOG" 2>/dev/null; then
+  echo "capture: wedding host did not create its world" >&2
+  tail -40 "$HOST_LOG" >&2
   exit 1
 fi
-xdotool windowfocus "$win" 2>/dev/null || true
-sleep 2
-xdotool mousemove 1580 890 2>/dev/null || true
-
-for _ in $(seq 1 300); do
-  if grep -q "capture complete" "$LOG" 2>/dev/null; then break; fi
-  if ! kill -0 "$pid" 2>/dev/null; then break; fi
+sleep 3
+setsid xvfb-run -n $((300 + RANDOM % 600)) -a -s "-screen 0 $SCREEN" env \
+  SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null XDG_CONFIG_HOME="$DATA/farm" \
+  SQ_WEDDING_ROLE=farm SQ_WEDDING_OUT="$SHOTS" \
+  "$GAME_PATH/StardewModdingAPI" --mods-path "$MODS" < "$fifo" > "$FARM_LOG" 2>&1 &
+farm_pid=$!
+for _ in $(seq 1 180); do
+  if grep -q "capture complete" "$HOST_LOG" 2>/dev/null; then break; fi
+  if grep -q "wedding ended before all captures" "$HOST_LOG" 2>/dev/null; then break; fi
+  if ! kill -0 "$game_pid" 2>/dev/null || ! kill -0 "$farm_pid" 2>/dev/null; then break; fi
   sleep 1
 done
-
-if grep -E '\[Homestead Helper\] (ERROR|FATAL)|\[Homestead Helper Capture\].*(failed|Exception|ERROR)' "$LOG"; then
-  echo "capture: SMAPI reported an error" >&2
+if grep -E '(ERROR|FATAL) Homestead Helper' "$DATA/host/StardewValley/ErrorLogs/SMAPI-latest.txt" "$DATA/farm/StardewValley/ErrorLogs/SMAPI-latest.txt"; then
+  echo "capture: wedding SMAPI reported an error" >&2
   exit 1
 fi
-if ! grep -q "capture complete" "$LOG"; then
-  echo "capture: game did not finish the capture sequence" >&2
-  tail -80 "$LOG" >&2
+if ! grep -q "capture complete" "$HOST_LOG"; then
+  echo "capture: wedding did not finish the capture sequence" >&2
+  tail -60 "$HOST_LOG" >&2
+  echo "farm log:" >&2
+  tail -20 "$FARM_LOG" >&2
   exit 1
 fi
+stop_games "$game_pid" "$farm_pid"
+game_pid=""
+farm_pid=""
+fifo=""
 
-python3 - "$SHOTS" <<'PY'
+python3 - "$SHOTS" "${GALLERY[@]}" <<'PY'
 import sys
 from pathlib import Path
 from PIL import Image, ImageStat
 
 shots = Path(sys.argv[1])
-for name in ("reminder-popup", "reminders-menu", "facing-lock", "world-almanac", "gmcm-settings"):
+for name in sys.argv[2:]:
     path = shots / f"{name}.png"
     if not path.exists():
         raise SystemExit(f"capture: missing {path.name}")
@@ -160,7 +270,7 @@ for name in ("reminder-popup", "reminders-menu", "facing-lock", "world-almanac",
 PY
 
 mkdir -p docs/screenshots
-for name in reminder-popup reminders-menu facing-lock world-almanac gmcm-settings; do
+for name in "${GALLERY[@]}"; do
   cp "$SHOTS/$name.png" "docs/screenshots/$name.png"
 done
 echo "Captured docs/screenshots"

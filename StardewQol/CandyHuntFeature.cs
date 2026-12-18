@@ -17,6 +17,9 @@ namespace StardewQol;
 /// <summary>The Trick-or-Treat Candy Hunt: hidden candy in Pelican Town on Spirit's Eve, villager wishes, a Great Pumpkin finale and co-op.</summary>
 internal sealed class CandyHuntFeature
 {
+    /// <summary>A text-only toast: the hunt's messages have no item to show, so the icon box stays out.</summary>
+    private static HUDMessage NoIconMessage(string text, float duration) => new(text, duration) { noIcon = true };
+
     private static CandyHuntFeature? instance;
 
     private readonly ModEntry mod;
@@ -201,7 +204,7 @@ internal sealed class CandyHuntFeature
             return;
         if (CandyHuntRules.IsHuntDay(Game1.currentSeason, Game1.dayOfMonth))
         {
-            Game1.addHUDMessage(new HUDMessage(mod.T(CandyHuntText.MessageDay, new
+            Game1.addHUDMessage(NoIconMessage(mod.T(CandyHuntText.MessageDay, new
             {
                 start = CandyHuntRules.FormatClock(CandyHuntRules.StartTime),
                 end = CandyHuntRules.FormatClock(CandyHuntRules.EndTime),
@@ -414,7 +417,7 @@ internal sealed class CandyHuntFeature
         Game1.player.modData[CandyHuntRules.PlayedDateKey] = CandyHuntRules.DateKey(Game1.currentSeason, Game1.dayOfMonth, Game1.year);
         BroadcastState();
         Game1.playSound("dwop");
-        Game1.addHUDMessage(new HUDMessage(mod.T(CandyHuntText.MessageStart, new
+        Game1.addHUDMessage(NoIconMessage(mod.T(CandyHuntText.MessageStart, new
         {
             goal = _session.Goal,
             time = CandyHuntRules.FormatTime(_session.TotalSeconds),
@@ -616,7 +619,7 @@ internal sealed class CandyHuntFeature
         if (collector == null || isHostCollector)
         {
             Game1.playSound("coin");
-            Game1.addHUDMessage(new HUDMessage(FormatCollectMessage(item.DisplayName, collected, _session.Goal, score), 3500f));
+            Game1.addHUDMessage(NoIconMessage(FormatCollectMessage(item.DisplayName, collected, _session.Goal, score), 3500f));
         }
 
         mod.Monitor.Log($"Collected {item.DisplayName} at ({tile.X},{tile.Y}) ({collected}/{_session.Goal}, score {score}).", LogLevel.Info);
@@ -652,7 +655,7 @@ internal sealed class CandyHuntFeature
         {
             ApplyCurse(CandyHuntRules.CurseSeconds);
             Game1.playSound("cancel");
-            Game1.addHUDMessage(new HUDMessage(FormatCursedMessage(CandyHuntRules.CursedPenalty, CandyHuntRules.CurseSeconds, score), 5000f));
+            Game1.addHUDMessage(NoIconMessage(FormatCursedMessage(CandyHuntRules.CursedPenalty, CandyHuntRules.CurseSeconds, score), 5000f));
         }
         mod.Monitor.Log($"Collected Cursed Candy at ({tile.X},{tile.Y}) (score {score}, cursed for {CandyHuntRules.CurseSeconds}s).", LogLevel.Info);
         BroadcastState();
@@ -711,7 +714,7 @@ internal sealed class CandyHuntFeature
         _finaleTile = new Vector2(spot.Value.X, spot.Value.Y);
         _session.EnterFinale(CandyHuntRules.FinaleSeconds, CandyHuntRules.TimeBonusPerSecond);
         Game1.playSound("dwop");
-        Game1.addHUDMessage(new HUDMessage(mod.T(CandyHuntText.MessageFinale, new
+        Game1.addHUDMessage(NoIconMessage(mod.T(CandyHuntText.MessageFinale, new
         {
             time = CandyHuntRules.FormatTime(CandyHuntRules.FinaleSeconds),
             bonus = CandyHuntRules.FinaleBonus,
@@ -796,7 +799,7 @@ internal sealed class CandyHuntFeature
         ResetActiveState();
         BroadcastEnded(CandyEndKinds.Win, collected, goal, score, tier, prize, foundFinale, finaleMissed);
         string message = FormatWinMessage(prizeDescription, tier, score, foundFinale, finaleMissed);
-        Game1.addHUDMessage(new HUDMessage(message, 7000f));
+        Game1.addHUDMessage(NoIconMessage(message, 7000f));
         Game1.playSound("achievement");
         mod.Monitor.Log($"Candy hunt won with {collected}/{goal} candies, score {score} ({TierName(tier)}), finale {foundFinale}. Prize: {(string.IsNullOrEmpty(prizeDescription) ? "none" : prizeDescription)}.", LogLevel.Info);
     }
@@ -848,7 +851,7 @@ internal sealed class CandyHuntFeature
         CandyTier tier = CandyHuntRules.TierForScore(score);
         ResetActiveState();
         BroadcastEnded(CandyEndKinds.Lose, collected, goal, score, tier, null, false, false);
-        Game1.addHUDMessage(new HUDMessage(FormatLoseMessage(collected, goal, score), 6000f));
+        Game1.addHUDMessage(NoIconMessage(FormatLoseMessage(collected, goal, score), 6000f));
         Game1.playSound("cancel");
         mod.Monitor.Log($"Candy hunt timed out with {collected}/{goal} candies, score {score}.", LogLevel.Info);
     }
@@ -865,7 +868,7 @@ internal sealed class CandyHuntFeature
         BroadcastEnded(notify ? CandyEndKinds.LeftTown : CandyEndKinds.Stop, collected, goal, score, tier, null, false, false);
         if (notify)
         {
-            Game1.addHUDMessage(new HUDMessage(mod.T(CandyHuntText.MessageLeftTown), 4500f));
+            Game1.addHUDMessage(NoIconMessage(mod.T(CandyHuntText.MessageLeftTown), 4500f));
             mod.Monitor.Log("Candy hunt ended because the player left Pelican Town.", LogLevel.Info);
         }
     }
@@ -1162,7 +1165,7 @@ internal sealed class CandyHuntFeature
         if (!message.Accepted)
         {
             Game1.playSound("cancel");
-            Game1.addHUDMessage(new HUDMessage(mod.T(CandyHuntText.MessageRequestDeclined, new { npc = npcName, item = itemName }), 4500f));
+            Game1.addHUDMessage(NoIconMessage(mod.T(CandyHuntText.MessageRequestDeclined, new { npc = npcName, item = itemName }), 4500f));
             return;
         }
         // The host already counted the hand-in; friendship follows only if the candy is still here to give.
@@ -1173,7 +1176,7 @@ internal sealed class CandyHuntFeature
             npc.doEmote(Character.happyEmote);
         }
         Game1.playSound("coin");
-        Game1.addHUDMessage(new HUDMessage(mod.T(CandyHuntText.MessageRequestDone, new
+        Game1.addHUDMessage(NoIconMessage(mod.T(CandyHuntText.MessageRequestDone, new
         {
             npc = npcName,
             item = itemName,
@@ -1221,7 +1224,7 @@ internal sealed class CandyHuntFeature
         {
             ApplyCurse(message.CurseSeconds);
             Game1.playSound("cancel");
-            Game1.addHUDMessage(new HUDMessage(FormatCursedMessage(CandyHuntRules.CursedPenalty, message.CurseSeconds, message.Score), 5000f));
+            Game1.addHUDMessage(NoIconMessage(FormatCursedMessage(CandyHuntRules.CursedPenalty, message.CurseSeconds, message.Score), 5000f));
             return;
         }
         if (string.IsNullOrWhiteSpace(message.ItemId))
@@ -1233,7 +1236,7 @@ internal sealed class CandyHuntFeature
         if (!added)
             Game1.createItemDebris(item, Game1.player.Position, Game1.player.FacingDirection, Game1.currentLocation);
         Game1.playSound("coin");
-        Game1.addHUDMessage(new HUDMessage(FormatCollectMessage(itemName, message.Collected, message.Goal, message.Score), 3500f));
+        Game1.addHUDMessage(NoIconMessage(FormatCollectMessage(itemName, message.Collected, message.Goal, message.Score), 3500f));
     }
 
     private void HandleEndedMessage(CandyEndedMessage message)
@@ -1253,16 +1256,16 @@ internal sealed class CandyHuntFeature
                     CandyPrize prize = new(tier, message.PrizeItemId, message.PrizeAmount, message.BonusItemId, message.BonusItemAmount, message.PrizeGold);
                     prizeDescription = AwardPrize(prize, CandyHuntRules.PaysPrizeGold(isHost: false, message.SharedWallet));
                 }
-                Game1.addHUDMessage(new HUDMessage(FormatWinMessage(prizeDescription, tier, message.Score, message.FoundFinale, message.FinaleMissed), 7000f));
+                Game1.addHUDMessage(NoIconMessage(FormatWinMessage(prizeDescription, tier, message.Score, message.FoundFinale, message.FinaleMissed), 7000f));
                 Game1.playSound("achievement");
                 break;
             }
             case CandyEndKinds.Lose:
-                Game1.addHUDMessage(new HUDMessage(FormatLoseMessage(message.Collected, message.Goal, message.Score), 6000f));
+                Game1.addHUDMessage(NoIconMessage(FormatLoseMessage(message.Collected, message.Goal, message.Score), 6000f));
                 Game1.playSound("cancel");
                 break;
             case CandyEndKinds.LeftTown:
-                Game1.addHUDMessage(new HUDMessage(mod.T(CandyHuntText.MessageLeftTown), 4500f));
+                Game1.addHUDMessage(NoIconMessage(mod.T(CandyHuntText.MessageLeftTown), 4500f));
                 break;
         }
     }
@@ -1314,7 +1317,7 @@ internal sealed class CandyHuntFeature
             BroadcastState();
             npc.doEmote(Character.happyEmote);
             Game1.playSound("coin");
-            Game1.addHUDMessage(new HUDMessage(mod.T(CandyHuntText.MessageRequestDone, new
+            Game1.addHUDMessage(NoIconMessage(mod.T(CandyHuntText.MessageRequestDone, new
             {
                 npc = request.NpcDisplayName,
                 item = itemName,

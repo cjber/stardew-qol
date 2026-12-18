@@ -203,7 +203,7 @@
 
   "scanner.menu.title": "Obsolete Mod Scanner",
   "scanner.menu.summary.empty": "No obsolete or replaced mods found. Your Mods folder is tidy.",
-  "scanner.menu.summary.count": "{{count}} installed mod{{plural}} can be removed. Remove moves a folder to Mods/{{removedFolder}}.",
+  "scanner.menu.summary.count": "{{count}} mod{{plural}} can be removed. Each moves to Mods/{{removedFolder}}.",
   "scanner.menu.button.remove": "Remove",
   "scanner.menu.button.remove-all": "Remove all",
   "scanner.menu.button.rescan": "Rescan",

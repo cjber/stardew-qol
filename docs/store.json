@@ -1,6 +1,68 @@
 {
   "name": "Homestead Helper",
   "summary": "Adds dated reminders, a facing-direction lock, a World Almanac, a Spirit's Eve candy hunt, co-op wedding guests and an obsolete mod scanner.",
-  "categories": ["Gameplay", "Utility"],
-  "game_versions": ["1.6.15"]
+  "categories": [
+    "Gameplay",
+    "Utility"
+  ],
+  "game_versions": [
+    "1.6.15"
+  ],
+  "gallery": [
+    {
+      "file": "docs/screenshots/candy-lead.png",
+      "title": "Trick-or-Treat Candy Hunt",
+      "description": "Find each villager the treat they wish for before the clock runs out."
+    },
+    {
+      "file": "docs/screenshots/reminder-popup.png",
+      "title": "A reminder pops up in Cindersap Forest",
+      "description": "A dated reminder appears as a message box at the start of its day, once you can move."
+    },
+    {
+      "file": "docs/screenshots/reminders-menu.png",
+      "title": "The reminders menu",
+      "description": "Press F7 to add a note with a date and repeat, and see every upcoming reminder in one list."
+    },
+    {
+      "file": "docs/screenshots/facing-lock.png",
+      "title": "Facing lock in a crop aisle",
+      "description": "Press F8 to hold your facing direction while you walk, so tools keep aiming at the row beside you. The badge at the top left shows the held direction."
+    },
+    {
+      "file": "docs/screenshots/world-almanac.png",
+      "title": "The World Almanac page",
+      "description": "Press F6 to read the farm name, world seed, bundle type, mine rewards, profit margin and more on one page."
+    },
+    {
+      "file": "docs/screenshots/candy-hunt-hud.png",
+      "title": "Spirit's Eve candy hunt",
+      "description": "The hunt HUD shows candy found, score, the countdown and the villagers' wishes, with more candy waiting to be picked up."
+    },
+    {
+      "file": "docs/screenshots/candy-villager-wish.png",
+      "title": "A villager asks for a candy",
+      "description": "Hand a villager the candy they wished for to earn points and friendship."
+    },
+    {
+      "file": "docs/screenshots/candy-finale.png",
+      "title": "The Great Pumpkin finale",
+      "description": "Collect enough candy to start the finale, then follow the direction hint to the Great Pumpkin before time runs out."
+    },
+    {
+      "file": "docs/screenshots/wedding-guests.png",
+      "title": "Co-op wedding guests",
+      "description": "At a co-op wedding the other players stand with the townsfolk beside the altar."
+    },
+    {
+      "file": "docs/screenshots/obsolete-scanner.png",
+      "title": "Obsolete mod scanner",
+      "description": "The scanner opens on the title screen and lists mods you no longer need, each with a Remove button."
+    },
+    {
+      "file": "docs/screenshots/gmcm-settings.png",
+      "title": "Settings in Generic Mod Config Menu",
+      "description": "Every feature has its own section and an Enabled switch."
+    }
+  ]
 }

@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using StardewModdingAPI;
+using StardewQol.CaptureShared;
 using StardewModdingAPI.Events;
 using StardewValley;
 using StardewValley.Menus;
@@ -16,9 +17,8 @@ public sealed class CaptureMod : Mod
 {
     private readonly string role = Environment.GetEnvironmentVariable("SQ_WEDDING_ROLE") ?? "host";
     private readonly string outDir = Environment.GetEnvironmentVariable("SQ_WEDDING_OUT") ?? Path.Combine(Environment.CurrentDirectory, "docs", "screenshots");
-    private readonly string save = Environment.GetEnvironmentVariable("SQ_WEDDING_SAVE") ?? "CaptureFarm_424243";
     private readonly string spouseNpc = Environment.GetEnvironmentVariable("SQ_WEDDING_SPOUSE") ?? "Abigail";
-    private readonly string farmhandName = Environment.GetEnvironmentVariable("SQ_WEDDING_FARMHAND") ?? "Juniper";
+    private const string FarmhandName = "Bo";
 
     private bool started;
     private bool windowPositioned;
@@ -30,8 +30,6 @@ public sealed class CaptureMod : Mod
     private int eventTicks;
     private int lastCommand = -1;
     private int seatedPauseTicks;
-    private int cheerTicks;
-    private bool cheerStarted;
     private bool weddingStarted;
     private bool completeLogged;
     private string? pendingCapture;
@@ -46,11 +44,16 @@ public sealed class CaptureMod : Mod
             if (e.FromModID == this.ModManifest.UniqueID && e.Type == "wed")
                 this.StartWedding(e.ReadAs<long>());
         };
-        helper.Events.GameLoop.SaveLoaded += (_, _) =>
-        {
-            this.saveLoaded = true;
-            this.Monitor.Log($"save loaded; location={Game1.currentLocation?.NameOrUniqueName} tile={Game1.player.TilePoint.X},{Game1.player.TilePoint.Y}", LogLevel.Info);
-        };
+    }
+
+    /// <summary>Fills in the new-farmhand screen with an invented character and confirms it.</summary>
+    private void CreateFarmhand(CharacterCustomization menu)
+    {
+        this.Helper.Reflection.GetField<TextBox>(menu, "nameBox").GetValue().Text = FarmhandName;
+        this.Helper.Reflection.GetField<TextBox>(menu, "favThingBox").GetValue().Text = "Tea";
+        Game1.player.farmName.Value = Game1.MasterPlayer.farmName.Value;
+        this.Monitor.Log("creating the farmhand", LogLevel.Info);
+        this.Helper.Reflection.GetMethod(menu, "optionButtonClick").Invoke("OK");
     }
 
     private void StartWedding(long who)
@@ -77,10 +80,8 @@ public sealed class CaptureMod : Mod
             this.started = true;
             if (this.role == "host")
             {
-                this.Monitor.Log($"hosting {this.save}", LogLevel.Info);
-                Game1.multiplayerMode = 2;
-                SaveGame.Load(this.save);
-                Game1.exitActiveMenu();
+                this.Monitor.Log("hosting a new co-op game", LogLevel.Info);
+                NewWorld.TryCreate(coop: true);
             }
             else
             {
@@ -94,18 +95,28 @@ public sealed class CaptureMod : Mod
         {
             if (TitleMenu.subMenu is FarmhandMenu menu && e.IsMultipleOf(60))
             {
-                var slot = menu.MenuSlots.OfType<FarmhandMenu.FarmhandSlot>().FirstOrDefault(x => x.Farmer?.Name == this.farmhandName);
+                // The host's starting cabin is the one slot with no farmer made yet.
+                var slot = menu.MenuSlots.OfType<FarmhandMenu.FarmhandSlot>().FirstOrDefault(x => x.Farmer is { isCustomized.Value: false });
                 if (slot != null)
                 {
                     this.farmhandJoined = true;
-                    this.Monitor.Log($"activating slot {slot.Farmer.Name}", LogLevel.Info);
+                    this.Monitor.Log("activating the empty cabin slot", LogLevel.Info);
                     slot.Activate();
                 }
             }
         }
 
-        if (this.role != "host" || !this.saveLoaded || !Context.IsWorldReady)
+        if (this.role != "host" && this.farmhandJoined && Game1.activeClickableMenu is CharacterCustomization creation && !Game1.player.isCustomized.Value)
+            this.CreateFarmhand(creation);
+
+        if (this.role != "host" || !Context.IsWorldReady || Game1.activeClickableMenu is not null)
             return;
+
+        if (!this.saveLoaded)
+        {
+            this.saveLoaded = true;
+            this.Monitor.Log($"hosted world ready; location={Game1.currentLocation?.NameOrUniqueName} tile={Game1.player.TilePoint.X},{Game1.player.TilePoint.Y}", LogLevel.Info);
+        }
 
         if (!this.hardwareCursorSet)
         {
@@ -213,21 +224,7 @@ public sealed class CaptureMod : Mod
             }
         }
 
-        bool guestEmoting = guestActors.Any(a => a.IsEmoting && a.CurrentEmote == 20);
-        if (!this.cheerStarted && guestEmoting)
-        {
-            this.cheerStarted = true;
-            this.cheerTicks = 0;
-            this.Monitor.Log($"guest cheer detected at t={this.eventTicks}: {this.DescribeActors(ev)}", LogLevel.Info);
-        }
-        if (this.cheerStarted && !this.captured.Contains("wedding-cheer"))
-        {
-            this.cheerTicks++;
-            if (this.cheerTicks == 12)
-                this.pendingCapture = "wedding-cheer";
-        }
-
-        if (!this.completeLogged && this.captured.Contains("wedding-guests") && this.captured.Contains("wedding-cheer"))
+        if (!this.completeLogged && this.captured.Contains("wedding-guests"))
         {
             this.completeLogged = true;
             this.Monitor.Log("capture complete", LogLevel.Info);

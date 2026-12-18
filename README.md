@@ -9,9 +9,9 @@
 <a href="https://github.com/cjber/stardew-qol/releases/latest"><img src="https://img.shields.io/github/v/release/cjber/stardew-qol" alt="Latest release"></a>
 </p>
 
-![The World Almanac page on a farm](docs/screenshots/world-almanac.png)
+![The farmer hands a villager the treat they wished for on the town square at dusk, with the candy hunt panel above](docs/screenshots/candy-lead.png)
 
-The World Almanac page in a farm with seed 424242, remixed bundles, remixed mine rewards, the year 1 completion guarantee, a 75% profit margin and one separate cabin. Press F6, read the craftable World Almanac, or check the message when a save loads.
+Trick-or-Treat Candy Hunt: find each villager the treat they wish for before the clock runs out.
 
 ## Install
 
@@ -29,9 +29,11 @@ Use F7 for the reminders menu, F8 to lock and release your facing direction, F6 
 
 Press F7 to open the reminders menu. Type a note, pick a season, day and year with the arrows, choose how often it repeats, and press Add. The list shows upcoming reminders by their next date, and the red X deletes one, which also cancels a pop-up still waiting that day.
 
+Reminders show at the start of their day, once you can move.
+
 ![A reminder appears as a message box in Cindersap Forest](docs/screenshots/reminder-popup.png)
 
-The reminder for Spring 4 appears as a message box in Cindersap Forest at 10:20 am. Reminders show at the start of their day, once you can move.
+The reminder for Spring 4 appears as a message box in Cindersap Forest at 10:20 am.
 
 ![The reminders menu lists four upcoming reminders](docs/screenshots/reminders-menu.png)
 
@@ -53,9 +55,9 @@ For example, `reminder_add fall 16 every 112 Stardew Valley Fair: bring 9 items`
 
 Press F8 while you play to lock your current facing direction, and press it again to release the lock. On a controller, click the left stick. Each press shows a HUD message, and while the lock is held a badge at the top left shows the held direction.
 
-![The farmer walks right along a row of machines while facing stays locked up](docs/screenshots/facing-lock.png)
+![The farmer stands in a crop aisle with facing locked up](docs/screenshots/facing-lock.png)
 
-The farmer walks along a row of kegs and preserves jars with facing locked up. The badge at the top left shows the held direction, and the HUD message confirms the lock.
+The farmer stands in the aisle between two crop fields with facing locked up, so the watering can keeps aiming at the row above while the farmer walks along. The badge at the top left shows the held direction.
 
 While the lock is held, walking in any direction keeps the same facing, walk animation and facing tile for tools, interaction, machine placement and trellis crops. Tools still work and objects can still be placed; tool use aimed by facing targets the locked tile. Object placement with a mouse cursor still follows the cursor; controller and other non-mouse placement uses the tile in front of the locked direction. The lock releases during events and resets at the start of a new day, and it is not saved. It applies to the local player only in multiplayer.
 
@@ -74,6 +76,10 @@ lockfacing left       lock facing left
 
 ## World Almanac
 
+![The World Almanac page on a farm](docs/screenshots/world-almanac.png)
+
+The World Almanac page, opened with F6.
+
 Press F6 while you can move to open the World Almanac page. It lists the farm name and farm type, world seed, Community Center bundles, the year 1 completion guarantee, mine rewards, farm monsters, profit margin, starting cabins, cabin layout and legacy randomization.
 
 The World Almanac recipe (5 Wood, 5 Fiber) is taught when a save loads. Hold the book and use it with the action button or right click to read the same page. Press F9 to copy the seed to the clipboard. The world seed also appears as a message when a save finishes loading, and `world_info` in the SMAPI console prints the same details.
@@ -83,6 +89,18 @@ The game forgets four choices once a farm exists: bundle type, the year 1 comple
 ## Trick-or-Treat Candy Hunt
 
 On Spirit's Eve (Fall 27), walk into Pelican Town between 9:00 AM and 11:00 PM to start a candy hunt. Ten candies are hidden on tiles you can reach on foot: eight sweet treats and two Cursed Candy. The HUD shows the goal, your score, the countdown and three villager wishes.
+
+![The candy hunt HUD in Pelican Town with three villager wishes](docs/screenshots/candy-hunt-hud.png)
+
+Three candies in, with the next one on the path ahead: the HUD lists candy found, score, countdown and the wishes of three villagers.
+
+![A villager asks for a candy](docs/screenshots/candy-villager-wish.png)
+
+A villager with a wish asks for a candy by name. Hand it over for points and friendship.
+
+![The Great Pumpkin finale with a direction hint](docs/screenshots/candy-finale.png)
+
+The Great Pumpkin finale: the HUD gives a direction hint and a short countdown.
 
 - Walk next to a sweet candy to pick it up for 10 points. It goes into your inventory, or drops at your feet if your inventory is full.
 - Talk to a villager with a wish while carrying the candy they asked for. You get 50 points and 50 friendship points.
@@ -108,11 +126,19 @@ Spawned candies and the finale pumpkin are removed when the hunt ends, when the 
 
 In a co-op game, when a player marries, every other online player stands with the townsfolk beside the altar instead of waiting in a row at the bottom of the screen. When the villagers celebrate after the vows, the guests show a heart and jump. In a wedding between two players, both are the couple and everyone else is a guest.
 
+![Online players stand with the townsfolk beside the altar at a co-op wedding](docs/screenshots/wedding-guests.png)
+
+A co-op wedding in Pelican Town: the other player stands with the townsfolk beside the altar instead of in a row at the bottom of the screen.
+
 Up to seven guests stand beside the altar, filled in player order so every game puts each player on the same spot. Any more guests stand in the back row. Each player sees their own copy of the wedding, so a player without the mod sees the normal wedding. A single-player wedding has no guests, so nothing changes.
 
 ## Obsolete mod scanner
 
 At launch the scanner reads SMAPI's own compatibility list and each installed mod's `manifest.json`, and flags mods you no longer need. When it finds something, the scanner window opens on the title screen and the SMAPI console lists each mod. Press F10 to open the window again, on the title screen or in a save.
+
+![The obsolete mod scanner on the title screen](docs/screenshots/obsolete-scanner.png)
+
+The scanner on the title screen, listing obsolete and replaced mods with a Remove button on each row.
 
 | Tag | Meaning |
 | --- | --- |
@@ -208,11 +234,9 @@ Needs the .NET 6 SDK to build the mod and the .NET 8 SDK to run the tests. The m
 ```bash
 scripts/gate.sh                  # tests, mod build, dist/stardew-qol.zip and SMAPI smoke
 SKIP_MOD_BUILD=1 scripts/gate.sh # tests only, no game needed
-scripts/smoke.sh                 # SMAPI smoke run on Xvfb with the fixture save
-scripts/capture.sh               # rebuild docs/screenshots on Xvfb
-scripts/capture-candy.sh         # rebuild the candy hunt screenshots on Xvfb
-scripts/capture-wedding.sh       # rebuild the wedding screenshots from a two-player LAN game on Xvfb
-python3 scripts/build-icon.py    # rebuild media/icon-400.png from the almanac sprite
+scripts/smoke.sh                 # SMAPI smoke run on Xvfb in a new game
+scripts/capture.sh               # rebuild every image in docs/screenshots on Xvfb, including a two-player LAN wedding
+python3 scripts/build-icon.py    # redraw the almanac sprite and rebuild media/icon-400.png
 ```
 
 The date, reminder, facing, almanac, candy hunt, wedding seating, mod scanning and interaction rules live in `Core/` and are covered by the xunit tests in `tests/`. Player-facing text lives in `StardewQol/i18n/default.json`; add `<locale>.json` next to it to translate. `tests/capture/StardewQol.Capture` is the test-only helper that stages the screenshots and runs the in-game checks under Xvfb; `StardewQol.CandyCapture` and `StardewQol.WeddingCapture` stage the candy hunt and wedding scenes.

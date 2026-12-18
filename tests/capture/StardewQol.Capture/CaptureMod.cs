@@ -6,20 +6,20 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
+using StardewQol.CaptureShared;
 using StardewValley;
 using StardewValley.Menus;
 using StardewValley.TerrainFeatures;
 
 namespace StardewQol.Capture;
 
-/// <summary>Test-only SMAPI mod that loads a fixed save, stages real game scenes, runs smoke checks and takes screenshots on Xvfb.</summary>
+/// <summary>Test-only SMAPI mod that creates a fresh new game, stages real game scenes, runs smoke checks and takes screenshots on Xvfb.</summary>
 public sealed class CaptureMod : Mod
 {
-    private readonly string? saveSlot = Environment.GetEnvironmentVariable("SQ_CAPTURE_SAVE");
     private readonly string? outputDir = Environment.GetEnvironmentVariable("SQ_CAPTURE_OUT");
     private readonly string mode = Environment.GetEnvironmentVariable("SQ_MODE") ?? "capture";
 
-    private bool loadRequested;
+    private bool worldRequested;
     private bool saveLoaded;
     private int step;
     private DateTime stepAt;
@@ -27,30 +27,42 @@ public sealed class CaptureMod : Mod
     private MethodInfo? overrideButton;
     private SButton heldButton = SButton.None;
     private bool smokeFailed;
+    private bool scannerShot;
+    private DateTime? scannerSeenAt;
+    private readonly DateTime startedAt = DateTime.UtcNow;
 
     public override void Entry(IModHelper helper)
     {
-        helper.Events.GameLoop.GameLaunched += (_, _) => this.Monitor.Log($"harness started mode={this.mode} save={this.saveSlot ?? "none"}", LogLevel.Info);
-        helper.Events.GameLoop.SaveLoaded += (_, _) =>
-        {
-            this.saveLoaded = true;
-            this.step = 0;
-            this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(5);
-            this.Monitor.Log($"save loaded; location={Game1.currentLocation?.NameOrUniqueName} tile={Game1.player.TilePoint.X},{Game1.player.TilePoint.Y}", LogLevel.Info);
-        };
+        helper.Events.GameLoop.GameLaunched += (_, _) => this.Monitor.Log($"harness started mode={this.mode}", LogLevel.Info);
         helper.Events.GameLoop.UpdateTicked += (_, _) => this.OnUpdateTicked();
         helper.Events.GameLoop.UpdateTicked += (_, _) => this.ApplyHeldInput();
     }
 
     private void OnUpdateTicked()
     {
-        if (!this.loadRequested && this.saveSlot is not null && Game1.activeClickableMenu is TitleMenu)
+        // The game's own pointer would sit in every shot; the real one is parked off the scene by the capture script.
+        if (Game1.options is not null)
+            Game1.options.hardwareCursor = true;
+
+        if (!this.worldRequested && Game1.activeClickableMenu is TitleMenu)
         {
-            this.loadRequested = true;
-            this.Monitor.Log($"loading save {this.saveSlot}", LogLevel.Info);
-            Game1.exitActiveMenu();
-            SaveGame.Load(this.saveSlot);
+            if (this.mode == "capture" && !this.scannerShot)
+            {
+                this.CaptureScanner();
+                return;
+            }
+
+            this.worldRequested = NewWorld.TryCreate(coop: false);
+            this.Monitor.Log("creating a new game", LogLevel.Info);
             return;
+        }
+
+        if (!this.saveLoaded && Context.IsWorldReady && Game1.activeClickableMenu is null)
+        {
+            this.saveLoaded = true;
+            this.step = 0;
+            this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(5);
+            this.Monitor.Log($"world ready; location={Game1.currentLocation?.NameOrUniqueName} tile={Game1.player.TilePoint.X},{Game1.player.TilePoint.Y} date={Game1.currentSeason} {Game1.dayOfMonth}", LogLevel.Info);
         }
 
         if (!this.saveLoaded || DateTime.UtcNow < this.stepAt)
@@ -68,6 +80,33 @@ public sealed class CaptureMod : Mod
             this.Monitor.Log($"harness step {this.step} failed: {ex}", LogLevel.Error);
             Environment.Exit(1);
         }
+    }
+
+    /// <summary>Waits for the obsolete mod scanner that opens over the title screen, photographs it, then dismisses it.</summary>
+    private void CaptureScanner()
+    {
+        if (TitleMenu.subMenu?.GetType().Name != "ScannerMenu")
+        {
+            if (DateTime.UtcNow - this.startedAt > TimeSpan.FromSeconds(60))
+            {
+                this.Monitor.Log("the obsolete mod scanner never opened over the title screen", LogLevel.Error);
+                Environment.Exit(1);
+            }
+            return;
+        }
+
+        if (this.scannerSeenAt is null)
+        {
+            // The intro logos hide the title menu and its scanner window until they finish.
+            this.scannerSeenAt = DateTime.UtcNow;
+            (Game1.activeClickableMenu as TitleMenu)?.skipToTitleButtons();
+        }
+        if (DateTime.UtcNow - this.scannerSeenAt < TimeSpan.FromSeconds(5))
+            return;
+
+        this.TakeScreenshot("obsolete-scanner");
+        TitleMenu.subMenu = null;
+        this.scannerShot = true;
     }
 
     private void RunCaptureStep()
@@ -107,12 +146,13 @@ public sealed class CaptureMod : Mod
                 break;
             case 5:
                 this.CloseMenu();
-                this.PrepareAlmanacScene();
+                this.PrepareCropField();
                 this.step = 6;
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(4);
                 break;
             case 6:
                 this.ClearHudMessages();
+                Game1.displayHUD = false;
                 this.Monitor.Log($"before almanac key: location={Game1.currentLocation?.NameOrUniqueName} tile={Game1.player.TilePoint.X},{Game1.player.TilePoint.Y} free={Context.IsPlayerFree} menu={Game1.activeClickableMenu?.GetType().Name ?? "none"}", LogLevel.Info);
                 this.PressButton(SButton.F6);
                 this.step = 7;
@@ -126,6 +166,7 @@ public sealed class CaptureMod : Mod
                 break;
             case 8:
                 this.CloseMenu();
+                Game1.displayHUD = true;
                 this.OpenConfigMenu();
                 this.step = 9;
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(3);
@@ -137,9 +178,8 @@ public sealed class CaptureMod : Mod
                 break;
             case 10:
                 this.CloseMenu();
-                this.PrepareMachines();
                 this.step = 11;
-                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(4);
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(1);
                 break;
             case 11:
                 this.ClearHudMessages();
@@ -151,13 +191,16 @@ public sealed class CaptureMod : Mod
                 break;
             case 12:
                 this.LogPlayer();
-                this.TakeScreenshot("facing-lock");
                 this.heldButton = SButton.None;
                 Game1.player.Halt();
+                this.WaterRowsBehind();
+                this.ClearHudMessages();
                 this.step = 13;
-                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(0.5);
                 break;
             case 13:
+                // The screenshot is the last drawn frame, so it is taken a beat after the toast is cleared.
+                this.TakeScreenshot("facing-lock");
                 this.Monitor.Log("capture complete", LogLevel.Info);
                 this.step = 14;
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
@@ -258,6 +301,8 @@ public sealed class CaptureMod : Mod
         Game1.isDebrisWeather = false;
         Game1.isLightning = false;
         Game1.currentSeason = "spring";
+        Game1.dayOfMonth = 4;
+        Game1.year = 1;
         Game1.setGraphicsForSeason();
         Game1.options.showMenuBackground = true;
         Game1.options.showClearBackgrounds = true;
@@ -271,42 +316,74 @@ public sealed class CaptureMod : Mod
         this.Monitor.Log($"prepared world at time={Game1.timeOfDay} season={Game1.currentSeason}", LogLevel.Info);
     }
 
-    private void PrepareAlmanacScene()
+    /// <summary>Plants a lived-in crop field on the farm and stands the player at the start of its middle aisle.</summary>
+    private void PrepareCropField()
     {
         CloseOverlays();
         Game1.timeOfDay = 1030;
-        Game1.warpFarmer("Farm", 36, 16, 2);
-        Game1.player.FacingDirection = 2;
-        this.Monitor.Log($"prepared almanac scene at {Game1.player.TilePoint.X},{Game1.player.TilePoint.Y}", LogLevel.Info);
-    }
-
-    private void PrepareMachines()
-    {
-        CloseOverlays();
         GameLocation farm = Game1.getFarm();
-        farm.objects.Clear();
-        farm.terrainFeatures.Clear();
-        farm.largeTerrainFeatures.Clear();
-        farm.resourceClumps.Clear();
 
-        this.origin = this.FindOpenArea(farm, 18, 10);
-        int rowY = this.origin.Y + 2;
-        int rowX = this.origin.X + 2;
-        int machineStartX = rowX + 3;
-        int machineWalkY = rowY + 1;
-
-        string keg = this.FindBigCraftable("Keg") ?? "12";
-        string jar = this.FindBigCraftable("Preserves Jar") ?? "246";
-        for (int i = 0; i < 11; i++)
+        this.origin = this.FindOpenArea(farm, 20, 11);
+        for (int dy = -1; dy <= 11; dy++)
         {
-            string id = i % 2 == 0 ? keg : jar;
-            var tile = new Vector2(rowX + i, rowY);
-            farm.objects[tile] = new StardewValley.Object(tile, id);
+            for (int dx = -1; dx <= 20; dx++)
+            {
+                var tile = new Vector2(this.origin.X + dx, this.origin.Y + dy);
+                farm.objects.Remove(tile);
+                farm.terrainFeatures.Remove(tile);
+            }
         }
 
-        Game1.warpFarmer("Farm", machineStartX, machineWalkY, 0);
+        string[] seeds = { "472", "475", "474", "477", "473", "472" };
+        int[] rows = { 1, 2, 3, 6, 7, 8 };
+        for (int r = 0; r < rows.Length; r++)
+        {
+            for (int x = 1; x < 19; x++)
+            {
+                string seed = seeds[(r / 3 * 3 + (x / 4)) % seeds.Length];
+                int tx = this.origin.X + x;
+                int ty = this.origin.Y + rows[r];
+                var crop = new Crop(seed, tx, ty, farm);
+                crop.growCompletely();
+                farm.terrainFeatures[new Vector2(tx, ty)] = new HoeDirt(0, crop);
+            }
+        }
+
+        // Scarecrow in the aisle's end, a few trees and tufts of grass around the edges.
+        farm.objects[new Vector2(this.origin.X + 19, this.origin.Y + 4)] = new StardewValley.Object(new Vector2(this.origin.X + 19, this.origin.Y + 4), "8");
+        foreach (int dx in new[] { -1, 20 })
+        {
+            foreach (int dy in new[] { 0, 5, 10 })
+                farm.terrainFeatures.TryAdd(new Vector2(this.origin.X + dx, this.origin.Y + dy), new Tree("1", 5));
+        }
+        for (int x = 0; x < 20; x += 3)
+        {
+            farm.terrainFeatures.TryAdd(new Vector2(this.origin.X + x, this.origin.Y + 10), new Grass(1, 4));
+            farm.terrainFeatures.TryAdd(new Vector2(this.origin.X + x + 1, this.origin.Y), new Grass(1, 4));
+        }
+
+        int startX = this.origin.X + 3;
+        int aisleY = this.origin.Y + 4;
+        // The watering can, so the shot shows the tool the facing lock keeps aimed at the row above.
+        Game1.player.CurrentToolIndex = 2;
+        Game1.warpFarmer("Farm", startX, aisleY, 0);
         Game1.player.FacingDirection = 0;
-        this.Monitor.Log($"prepared machine scene at Farm {machineStartX},{machineWalkY} time={Game1.timeOfDay}", LogLevel.Info);
+        this.Monitor.Log($"prepared crop field at Farm {startX},{aisleY} time={Game1.timeOfDay}", LogLevel.Info);
+    }
+
+    /// <summary>Waters the row above the aisle up to the player, as if they had been walking it.</summary>
+    private void WaterRowsBehind()
+    {
+        GameLocation farm = Game1.getFarm();
+        int playerX = Game1.player.TilePoint.X;
+        for (int x = this.origin.X + 1; x <= playerX; x++)
+        {
+            foreach (int row in new[] { 1, 2, 3 })
+            {
+                if (farm.terrainFeatures.TryGetValue(new Vector2(x, this.origin.Y + row), out TerrainFeature feature) && feature is HoeDirt dirt)
+                    dirt.state.Value = 1;
+            }
+        }
     }
 
     private Point FindOpenArea(GameLocation location, int width, int height)
@@ -340,17 +417,6 @@ public sealed class CaptureMod : Mod
         }
         this.Monitor.Log("no open farm area found; falling back to 25,15", LogLevel.Warn);
         return new Point(25, 15);
-    }
-
-    private string? FindBigCraftable(string name)
-    {
-        foreach (var entry in Game1.bigCraftableData)
-        {
-            if (entry.Value.Name == name)
-                return entry.Key;
-        }
-        this.Monitor.Log($"big craftable {name} not found", LogLevel.Warn);
-        return null;
     }
 
     private void AddUpcomingReminders()
