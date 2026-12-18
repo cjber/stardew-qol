@@ -3,15 +3,15 @@
   "standard": "mod-look/1",
   "input_digest": "94ac0ce6332cff6d4b7bf185b806a1afc732360bf610a29b68975595a7be184d",
   "digest_scheme": 3,
-  "source_commit": "c91786f397d1015b5ea75f98e4b6325a0a1dc2b6",
+  "source_commit": "6b0378369f586b3d59e20e53eefd8bb2fcd2e780",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-18T21:37:10Z"
+    "finished_at": "2026-12-18T23:30:21Z"
   },
   "review": {
     "reviewer": "model:claude-opus-5-5",
-    "reviewed_at": "2026-12-18T21:37:19Z",
+    "reviewed_at": "2026-12-18T23:30:37Z",
     "coverage": {
       "verdict": "pass",
       "note": "All 13 gallery images were viewed at full size: each shows the real game UI of a fresh capture run, the briefing is staged with real crops, kegs, weather and reminders, and no two shots repeat."
@@ -21,7 +21,7 @@
     {
       "path": "docs/screenshots/candy-finale.png",
       "kind": "capture",
-      "sha256": "21135401c8ecddc6138ac110549d4b7fbdd8af0e8e09e593ff07ed35552857ca",
+      "sha256": "4e7a3c58129fde9e63b9e4aa4f0b12a66068fcdcbffa817d9e54359efc61d74b",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -39,7 +39,7 @@
     {
       "path": "docs/screenshots/candy-hunt-hud.png",
       "kind": "capture",
-      "sha256": "e3c12dc65611eb7282652e16b6dd1c596484c9d895776e6293deaee4ba976a3b",
+      "sha256": "84411a045e9575d3544a65cc6355e3ee4001364279e44121a34ca14c74b7a303",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -57,7 +57,7 @@
     {
       "path": "docs/screenshots/candy-lead.png",
       "kind": "capture",
-      "sha256": "2b57c521c600c2b2edc4caea43216b86768876a932d647db0b39443229dc0719",
+      "sha256": "1087ad300791d7c8acb105a21838b6a5822fb74e3c275acfd87704947c3283f5",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -75,7 +75,7 @@
     {
       "path": "docs/screenshots/candy-villager-wish.png",
       "kind": "capture",
-      "sha256": "b5e70d02a2e04b26a1f4489ce734c6c29e9bcf43e7395d5c36799a6f296847d2",
+      "sha256": "ff41869431afc7bdbf410546b6d6fc37ad117f0fdf4fbb4174be1556c7bcafe5",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -93,7 +93,7 @@
     {
       "path": "docs/screenshots/facing-lock.png",
       "kind": "capture",
-      "sha256": "11a1e4a5af1c0ae9771bbf782442c23848c07a0695a8b80f54aff781818cfd27",
+      "sha256": "3bc7838c2a50c978366b809a3f884b29256eb68510eda498f55fae7383967d25",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -111,7 +111,7 @@
     {
       "path": "docs/screenshots/farm-briefing.png",
       "kind": "capture",
-      "sha256": "4085c50a6ed464c5c2e126a80fc83979e1fc4cea28ea948a305e33dbcb719a74",
+      "sha256": "692e3000954d7bf2233a17217450bff64eb8ee2629b1706c2b9e9af282d2e9e0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -129,7 +129,7 @@
     {
       "path": "docs/screenshots/gmcm-settings.png",
       "kind": "capture",
-      "sha256": "aa09232642559328f6354aa9c418d8cc0e17483e3bebb421630b7267b40f336e",
+      "sha256": "815198f255dddbbc18ebd14082a6b7bb2cc3b02a307dc6b4697418b506a60ac0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -147,7 +147,7 @@
     {
       "path": "docs/screenshots/obsolete-scanner.png",
       "kind": "capture",
-      "sha256": "0770bd873eb482a191e68b7078288628f6090b1f1493b6690eda363c556d97cc",
+      "sha256": "d1c6aaf8a3a3ba83de315dab4741edf6b8eb037c01c119427f1f5621af8ba928",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -165,7 +165,7 @@
     {
       "path": "docs/screenshots/reminder-popup.png",
       "kind": "capture",
-      "sha256": "568c543f27b2840f311867970566fa92913a47d642c933d2f1368e59933e00ca",
+      "sha256": "8a2b8467f0a2331cdb8a66dcd80f8059c1cc41b9b24412f331e2bbfed7817161",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -183,7 +183,7 @@
     {
       "path": "docs/screenshots/reminders-menu.png",
       "kind": "capture",
-      "sha256": "cda705bc01eededd581a72b2de69e160cb23c7f873574b31f0416594327b060a",
+      "sha256": "7d7635814363a0dbfbe9ea3c94cf10d03de2d311f4c6aee96fa01c11c0896eb7",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -201,7 +201,7 @@
     {
       "path": "docs/screenshots/wedding-guests.png",
       "kind": "capture",
-      "sha256": "0ad627e05cbe2b84ce802e4d6108b8596553f7bfa655b7e8200dded33e4d2ac3",
+      "sha256": "9faa273d0fc1e3d136f1bed42d02a8df622d5da60348b46e1e7bfbac59b850f0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -219,7 +219,7 @@
     {
       "path": "docs/screenshots/world-almanac.png",
       "kind": "capture",
-      "sha256": "ffd2aa3643e9891b607bfff21dc1d3ef75bcc7f55fa4bf29a9c68c1988b16704",
+      "sha256": "fa90841cc4de78f7dcef20bfd53bef18617643c77673abad76dafcd69464387c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
