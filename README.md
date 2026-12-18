@@ -31,7 +31,7 @@ Press F5 to open a one-page summary of the day ahead: today's and tomorrow's wea
 
 ![The farm briefing page on a late fall morning](docs/screenshots/farm-briefing.png)
 
-The briefing on Fall 24: rain tomorrow, birthdays and the Stardew Valley Fair coming up, ripe crops, pumpkins that will not finish before winter and three kegs ready to empty.
+The briefing on Fall 22: rain tomorrow, a birthday in two days, Spirit's Eve in five, ripe crops, pumpkins that will not finish before winter and three kegs ready to empty.
 
 The briefing counts a crop as dying unripe when it will not finish growing before the last night of the season and does not grow in the next one. Crops that need water are not listed when it rains or storms today. Console command: `briefing`.
 

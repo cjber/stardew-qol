@@ -10,7 +10,7 @@ Press F5 to open a one-page summary of the day ahead: today's and tomorrow's wea
 
 ![The farm briefing page on a late fall morning](https://raw.githubusercontent.com/cjber/stardew-qol/main/docs/screenshots/farm-briefing.png)
 
-The briefing on Fall 24: rain tomorrow, birthdays and the Stardew Valley Fair coming up, ripe crops, pumpkins that will not finish before winter and three kegs ready to empty.
+The briefing on Fall 22: rain tomorrow, a birthday in two days, Spirit's Eve in five, ripe crops, pumpkins that will not finish before winter and three kegs ready to empty.
 
 ## Reminders
 
