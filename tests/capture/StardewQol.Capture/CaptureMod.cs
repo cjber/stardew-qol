@@ -207,12 +207,15 @@ public sealed class CaptureMod : Mod
                 break;
             case 14:
                 this.heldButton = SButton.None;
+                this.TriggerCommand("lockfacing off");
                 this.PrepareBriefingScene();
                 this.step = 15;
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(3);
                 break;
             case 15:
                 this.ClearHudMessages();
+                Game1.netWorldState.Value.GetWeatherForLocation("Default").WeatherForTomorrow = "Rain";
+                this.Monitor.Log($"briefing weather today={Game1.netWorldState.Value.GetWeatherForLocation("Default").Weather} tomorrow={Game1.netWorldState.Value.GetWeatherForLocation("Default").WeatherForTomorrow}", LogLevel.Info);
                 this.PressButton(SButton.F5);
                 this.step = 16;
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
@@ -438,9 +441,9 @@ public sealed class CaptureMod : Mod
         }
         this.PlaceReadyMachines(farm);
 
-        this.TriggerCommand("reminder_add fall 27 Spirit's Eve: wear the costume and visit town");
-        this.TriggerCommand("reminder_add in 3 Sell the pumpkins before winter");
-        this.TriggerCommand("reminder_add winter 1 Buy winter seeds at Pierre's");
+        this.TriggerCommand("reminder_add fall 27 Spirit's Eve costume");
+        this.TriggerCommand("reminder_add in 3 Sell the pumpkins");
+        this.TriggerCommand("reminder_add winter 1 Buy winter seeds");
         Game1.player.CurrentToolIndex = 0;
         Game1.warpFarmer("Farm", this.origin.X + 3, this.origin.Y + 4, 0);
         Game1.player.FacingDirection = 0;

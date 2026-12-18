@@ -16,7 +16,7 @@ internal sealed class BriefingMenu : IClickableMenu
     private const int MenuWidth = 1100;
     private const int MenuHeight = 700;
     private const int Gutter = 48;
-    private const int MaxReminders = 4;
+    private const int MaxReminders = 3;
 
     private readonly ModEntry mod;
     private readonly BriefingFacts facts;
