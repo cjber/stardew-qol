@@ -28,6 +28,7 @@ public static class CandyHuntText
     public const string MessageWinFinaleMissedNoPrize = "candy.message.win_finale_missed_no_prize";
     public const string MessageLose = "candy.message.lose";
     public const string MessageLeftTown = "candy.message.left_town";
+    public const string MessageHostLeftTown = "candy.message.host_left_town";
     public const string MessageFinale = "candy.message.finale";
     public const string DialogueRequest = "candy.dialogue.request";
     public const string DialogueRequestThanks = "candy.dialogue.request_thanks";
@@ -90,6 +91,7 @@ public static class CandyHuntText
         MessageWinFinaleMissedNoPrize,
         MessageLose,
         MessageLeftTown,
+        MessageHostLeftTown,
         MessageFinale,
         DialogueRequest,
         DialogueRequestThanks,

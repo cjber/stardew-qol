@@ -164,6 +164,7 @@
   "candy.message.win_finale_missed_no_prize": "The Great Pumpkin got away. You won the candy hunt with score {{score}} ({{tier}}).",
   "candy.message.lose": "Time's up. You found {{collected}} of {{goal}} candies. Score {{score}}.",
   "candy.message.left_town": "You left Pelican Town, so the candy hunt ended.",
+  "candy.message.host_left_town": "The host left Pelican Town, so the candy hunt ended.",
   "candy.message.finale": "The Great Pumpkin is hiding in town. Find it in {{time}} for {{bonus}} points.",
   "candy.dialogue.request": "Could you find me the {{item}} I'm craving for Spirit's Eve?",
   "candy.dialogue.request_thanks": "{{item}}. Just what I was craving. Thank you.",

@@ -1,17 +1,17 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "b6b001940c3fba888dbfaadcee297be347252aeeb60507fc9cdbcd3bfe36d9b3",
+  "input_digest": "7065d50af7cf94088e5eb2b81f3c4430d7c3b6566ddb14183f6859567dfaae1c",
   "digest_scheme": 3,
-  "source_commit": "9e40375a3ab3746d6e6916f07081b0344dc4b3a6",
+  "source_commit": "8e9ee72341dbc00ea7e19451f13026f2e24b1cae",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-21T19:18:37Z"
+    "finished_at": "2026-12-21T20:27:37Z"
   },
   "review": {
     "reviewer": "model:gpt-6",
-    "reviewed_at": "2026-12-21T19:18:56Z",
+    "reviewed_at": "2026-12-21T20:27:56Z",
     "coverage": {
       "verdict": "pass",
       "note": "Reviewed twelve distinct game captures across the seven features, plus the almanac icon. Checked the scanner and two-line reminder at the corrected window size."
@@ -21,7 +21,7 @@
     {
       "path": "docs/screenshots/candy-finale.png",
       "kind": "capture",
-      "sha256": "c545ccf44ccb5fb2b977925fc0f07d3df7f40c04725b822963597adfee2c8e81",
+      "sha256": "dbf637f2c339640d580f8df7f4f9932e0455c4d96cc4a57cccf9c2b2233c9995",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -39,7 +39,7 @@
     {
       "path": "docs/screenshots/candy-hunt-hud.png",
       "kind": "capture",
-      "sha256": "31e472ccc30f44ac0dc726df960321e369ac19d3f66127ee317325405797432a",
+      "sha256": "7b73afbb2c1cce09f3caa04e4a95d74115f2a3011030891ea05e5a9c311790ed",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -57,7 +57,7 @@
     {
       "path": "docs/screenshots/candy-lead.png",
       "kind": "capture",
-      "sha256": "4164950021340f6052effd64d91d9375384a3bc6ea35e87e26a58b7999e43033",
+      "sha256": "239d2f9f270c407f4bcd9d7468b25fdc0ffccfbfd60bc4bf68e8df407057737c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -70,12 +70,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "The dusk hand-in shows Lewis beside the farmer and the completed request in the top panel."
+      "note": "At dusk the farmer stands beside Lewis and the panel confirms his Maple Bar delivery."
     },
     {
       "path": "docs/screenshots/candy-villager-wish.png",
       "kind": "capture",
-      "sha256": "e40f220147303419300619bc48884afc10a6926e66d43a6f3cf819cad1c05e59",
+      "sha256": "482000b0bb715d09b44b0090cba1a23d6d6ed1945038ec199c6d20b2a090da96",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -88,12 +88,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "Pam asks for Cranberry Candy and her wish matches the top panel."
+      "note": "Pierre asks for Chocolate Cake and the wish matches the panel."
     },
     {
       "path": "docs/screenshots/facing-lock.png",
       "kind": "capture",
-      "sha256": "efb310bea7326f09c401114c2d6a3f1ce7d05fe912aca5a92d57ed5443253fc7",
+      "sha256": "56d4cf66585bedf64cd8fd21bc2c1c836767302c10c085e81208defed0e545b6",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -111,7 +111,7 @@
     {
       "path": "docs/screenshots/farm-briefing.png",
       "kind": "capture",
-      "sha256": "c129648eb9bd195882951702ac0974f2ae5631fa451c5be409f930fb1b3af8a8",
+      "sha256": "e0b31108d711bb9594e2bb0468655f97bc524523562369d608aad8d3fa74017e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -129,7 +129,7 @@
     {
       "path": "docs/screenshots/gmcm-settings.png",
       "kind": "capture",
-      "sha256": "5658bb62d20211cf7bc10eab33989a0f5edccf335c9f9b2735367f8f34313257",
+      "sha256": "77012be6c27004c8510557f898eaa570a9989fdf3c36e95f67ad40e70d8eee7b",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -147,7 +147,7 @@
     {
       "path": "docs/screenshots/obsolete-scanner.png",
       "kind": "capture",
-      "sha256": "d2062816ec2876150ae85fc6951e6bcd8859853709fbc2dd80fae9f66916e78b",
+      "sha256": "323ad36d3de91b09de3c7265a2810514b860a032517bd33e3284f6eea97bc23d",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -165,7 +165,7 @@
     {
       "path": "docs/screenshots/reminder-popup.png",
       "kind": "capture",
-      "sha256": "287fa065f8f6589364d73b1b85aadc5708a50df5e6684f82a739fca4ee25b214",
+      "sha256": "3eb647719fb4d68bc8be8b090b1073fe3bf1e58a819380ac87a03d04192e5edd",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -183,7 +183,7 @@
     {
       "path": "docs/screenshots/reminders-menu.png",
       "kind": "capture",
-      "sha256": "2678879f54fd6da6c361ee87e70a7ea7fa2e8bae583cd56211202883bae0187f",
+      "sha256": "23faf8750c8dc6e7702b60ea8892fc880e9863291267d165eda5060466757604",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -201,7 +201,7 @@
     {
       "path": "docs/screenshots/wedding-guests.png",
       "kind": "capture",
-      "sha256": "53226c20136b41a554a0f58eaec9db32a49102168fedb633f36f4727ed5aa9ce",
+      "sha256": "b59e6bc95de6b676a6c7e894d1483e21c2d299be3560aa7b565f282b80d85841",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -219,7 +219,7 @@
     {
       "path": "docs/screenshots/world-almanac.png",
       "kind": "capture",
-      "sha256": "6d8f49d1958c9839f6727bf9a853f4b17a57a8e0b877bcb15dc45d4b02dc4f18",
+      "sha256": "49df3c6d519600c5d537891c9dcd4dc5922474c0dcb599db17c01e3569526352",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
