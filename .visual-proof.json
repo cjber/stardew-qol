@@ -1,27 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "94ac0ce6332cff6d4b7bf185b806a1afc732360bf610a29b68975595a7be184d",
+  "input_digest": "b6b001940c3fba888dbfaadcee297be347252aeeb60507fc9cdbcd3bfe36d9b3",
   "digest_scheme": 3,
-  "source_commit": "6b0378369f586b3d59e20e53eefd8bb2fcd2e780",
+  "source_commit": "9e40375a3ab3746d6e6916f07081b0344dc4b3a6",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-18T23:30:21Z"
+    "finished_at": "2026-12-21T19:18:37Z"
   },
   "review": {
-    "reviewer": "model:claude-opus-5-5",
-    "reviewed_at": "2026-12-18T23:30:37Z",
+    "reviewer": "model:gpt-6",
+    "reviewed_at": "2026-12-21T19:18:56Z",
     "coverage": {
       "verdict": "pass",
-      "note": "All 13 gallery images were viewed at full size: each shows the real game UI of a fresh capture run, the briefing is staged with real crops, kegs, weather and reminders, and no two shots repeat."
+      "note": "Reviewed twelve distinct game captures across the seven features, plus the almanac icon. Checked the scanner and two-line reminder at the corrected window size."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/candy-finale.png",
       "kind": "capture",
-      "sha256": "4e7a3c58129fde9e63b9e4aa4f0b12a66068fcdcbffa817d9e54359efc61d74b",
+      "sha256": "c545ccf44ccb5fb2b977925fc0f07d3df7f40c04725b822963597adfee2c8e81",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -34,12 +34,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "Real in-game capture of the feature in its normal state, readable and uncluttered, native look."
+      "note": "The finale panel shows the countdown and an eastward hint while the farmer searches the town square."
     },
     {
       "path": "docs/screenshots/candy-hunt-hud.png",
       "kind": "capture",
-      "sha256": "84411a045e9575d3544a65cc6355e3ee4001364279e44121a34ca14c74b7a303",
+      "sha256": "31e472ccc30f44ac0dc726df960321e369ac19d3f66127ee317325405797432a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -52,12 +52,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "Real in-game capture of the feature in its normal state, readable and uncluttered, native look."
+      "note": "The HUD shows three sweets collected, a fulfilled wish and two pending wishes without covering the farmer."
     },
     {
       "path": "docs/screenshots/candy-lead.png",
       "kind": "capture",
-      "sha256": "1087ad300791d7c8acb105a21838b6a5822fb74e3c275acfd87704947c3283f5",
+      "sha256": "4164950021340f6052effd64d91d9375384a3bc6ea35e87e26a58b7999e43033",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -70,12 +70,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "Real in-game capture of the feature in its normal state, readable and uncluttered, native look."
+      "note": "The dusk hand-in shows Lewis beside the farmer and the completed request in the top panel."
     },
     {
       "path": "docs/screenshots/candy-villager-wish.png",
       "kind": "capture",
-      "sha256": "ff41869431afc7bdbf410546b6d6fc37ad117f0fdf4fbb4174be1556c7bcafe5",
+      "sha256": "e40f220147303419300619bc48884afc10a6926e66d43a6f3cf819cad1c05e59",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -88,12 +88,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "Real in-game capture of the feature in its normal state, readable and uncluttered, native look."
+      "note": "Pam asks for Cranberry Candy and her wish matches the top panel."
     },
     {
       "path": "docs/screenshots/facing-lock.png",
       "kind": "capture",
-      "sha256": "3bc7838c2a50c978366b809a3f884b29256eb68510eda498f55fae7383967d25",
+      "sha256": "efb310bea7326f09c401114c2d6a3f1ce7d05fe912aca5a92d57ed5443253fc7",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -106,12 +106,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "Real in-game capture of the feature in its normal state, readable and uncluttered, native look."
+      "note": "The top left badge and farmer both point up. The tool bar stays clear."
     },
     {
       "path": "docs/screenshots/farm-briefing.png",
       "kind": "capture",
-      "sha256": "692e3000954d7bf2233a17217450bff64eb8ee2629b1706c2b9e9af282d2e9e0",
+      "sha256": "c129648eb9bd195882951702ac0974f2ae5631fa451c5be409f930fb1b3af8a8",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -124,12 +124,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "Full scrolled panel on the real farm in fall: two columns, no clipped or overlapping text, icons and green/red tones readable, native frame and title scroll."
+      "note": "The harvest, irrigation, reminder and weather columns are legible on the fall farm."
     },
     {
       "path": "docs/screenshots/gmcm-settings.png",
       "kind": "capture",
-      "sha256": "815198f255dddbbc18ebd14082a6b7bb2cc3b02a307dc6b4697418b506a60ac0",
+      "sha256": "5658bb62d20211cf7bc10eab33989a0f5edccf335c9f9b2735367f8f34313257",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -142,12 +142,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "Real in-game capture of the feature in its normal state, readable and uncluttered, native look."
+      "note": "Each control lines up with its label. The four footer buttons remain visible."
     },
     {
       "path": "docs/screenshots/obsolete-scanner.png",
       "kind": "capture",
-      "sha256": "d1c6aaf8a3a3ba83de315dab4741edf6b8eb037c01c119427f1f5621af8ba928",
+      "sha256": "d2062816ec2876150ae85fc6951e6bcd8859853709fbc2dd80fae9f66916e78b",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -160,12 +160,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "Real in-game capture of the feature in its normal state, readable and uncluttered, native look."
+      "note": "All four findings fit, including two lines of text and an individual Remove button per row. The action buttons fit at the bottom."
     },
     {
       "path": "docs/screenshots/reminder-popup.png",
       "kind": "capture",
-      "sha256": "8a2b8467f0a2331cdb8a66dcd80f8059c1cc41b9b24412f331e2bbfed7817161",
+      "sha256": "287fa065f8f6589364d73b1b85aadc5708a50df5e6684f82a739fca4ee25b214",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -178,12 +178,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "Real in-game capture of the feature in its normal state, readable and uncluttered, native look."
+      "note": "Both lines of the parsnip reminder and its lower edge fit on screen."
     },
     {
       "path": "docs/screenshots/reminders-menu.png",
       "kind": "capture",
-      "sha256": "7d7635814363a0dbfbe9ea3c94cf10d03de2d311f4c6aee96fa01c11c0896eb7",
+      "sha256": "2678879f54fd6da6c361ee87e70a7ea7fa2e8bae583cd56211202883bae0187f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -196,12 +196,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "Real in-game capture of the feature in its normal state, readable and uncluttered, native look."
+      "note": "Four dated reminders have separate remove buttons. The date and repetition controls fit above them."
     },
     {
       "path": "docs/screenshots/wedding-guests.png",
       "kind": "capture",
-      "sha256": "9faa273d0fc1e3d136f1bed42d02a8df622d5da60348b46e1e7bfbac59b850f0",
+      "sha256": "53226c20136b41a554a0f58eaec9db32a49102168fedb633f36f4727ed5aa9ce",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -214,12 +214,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "Real in-game capture of the feature in its normal state, readable and uncluttered, native look."
+      "note": "The two farmers and Abigail are visible under and beside the arch. The front-row guest is clear of the wedding party."
     },
     {
       "path": "docs/screenshots/world-almanac.png",
       "kind": "capture",
-      "sha256": "fa90841cc4de78f7dcef20bfd53bef18617643c77673abad76dafcd69464387c",
+      "sha256": "6d8f49d1958c9839f6727bf9a853f4b17a57a8e0b877bcb15dc45d4b02dc4f18",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -232,7 +232,7 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "Real in-game capture of the feature in its normal state, readable and uncluttered, native look."
+      "note": "All farm options and the seed fit on the parchment with the close button in view."
     },
     {
       "path": "media/icon-400.png",
@@ -250,7 +250,7 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "Pixel-art almanac book with a gold sun on a flat sky-blue field, crisp pixel edges, matching the game's palette."
+      "note": "A gold sun and bookmark on the green almanac cover remain clear at thumbnail scale."
     }
   ]
 }

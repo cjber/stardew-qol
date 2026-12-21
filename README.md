@@ -102,7 +102,7 @@ On Fall 26, the day before Spirit's Eve, walk into Pelican Town between 9:00 AM 
 
 ![The candy hunt HUD in Pelican Town with three villager wishes](docs/screenshots/candy-hunt-hud.png)
 
-Three candies in, with the next one on the path ahead: the HUD lists candy found, score, countdown and the wishes of three villagers.
+Three candies found and one wish fulfilled. The hunt panel shows your score, time left and the other villagers’ requests.
 
 ![A villager asks for a candy](docs/screenshots/candy-villager-wish.png)
 
