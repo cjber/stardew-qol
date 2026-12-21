@@ -23,6 +23,8 @@ public sealed class CaptureMod : Mod
     private const string FinaleMarker = "cjber.StardewQol/CandyHunt/finale";
     private const string PlayedDateKey = "cjber.StardewQol/CandyHunt/playedDate";
     private const int Goal = 6;
+    private const int MaxSweetRetries = 6;
+    private static readonly TimeSpan SweetPickupTimeout = TimeSpan.FromSeconds(10);
 
     private readonly string? outputDir = Environment.GetEnvironmentVariable("SQ_CAPTURE_OUT");
 
@@ -42,8 +44,11 @@ public sealed class CaptureMod : Mod
     private string? requestNpcName;
     private string? requestItemId;
     private NPC? requestNpc;
-    private readonly List<(Vector2 Tile, StardewValley.Object Candy)> liftedCandy = new();
+    private readonly List<StardewValley.Object> liftedCandy = new();
     private int timeBeforeLead;
+    private int sweetRetries;
+    private int sweetTargetIndex = -1;
+    private DateTime sweetDeadline;
 
     public override void Entry(IModHelper helper)
     {
@@ -448,8 +453,12 @@ public sealed class CaptureMod : Mod
         this.liftedCandy.Clear();
         foreach ((Vector2 tile, _) in this.FindCandies().Where(c => Math.Abs(c.Tile.X - this.warpX) < 9 && Math.Abs(c.Tile.Y - this.warpY) < 7))
         {
-            this.liftedCandy.Add((tile, town.objects[tile]));
-            town.objects.Remove(tile);
+            if (!town.objects.TryGetValue(tile, out StardewValley.Object? candy) || candy is null)
+                continue;
+            // Hide the candy instead of removing it: removal fires ObjectListChanged, the hunt counts it
+            // as collected, and restoring the object leaves a candy the hunt will never pick up.
+            candy.isTemporarilyInvisible = true;
+            this.liftedCandy.Add(candy);
         }
         this.timeBeforeLead = Game1.timeOfDay;
         Game1.timeOfDay = 1840;
@@ -466,10 +475,8 @@ public sealed class CaptureMod : Mod
 
     private void RestoreAfterLead()
     {
-        if (Game1.currentLocation is not { } town)
-            return;
-        foreach ((Vector2 tile, StardewValley.Object candy) in this.liftedCandy)
-            town.objects[tile] = candy;
+        foreach (StardewValley.Object candy in this.liftedCandy)
+            candy.isTemporarilyInvisible = false;
         this.liftedCandy.Clear();
         Game1.timeOfDay = this.timeBeforeLead;
         Game1.options.desiredBaseZoomLevel = 1f;
@@ -549,12 +556,51 @@ public sealed class CaptureMod : Mod
             Environment.Exit(1);
             return;
         }
+        if (this.sweetTargetIndex != this.collectedSweet)
+        {
+            this.sweetTargetIndex = this.collectedSweet;
+            this.sweetRetries = 0;
+            this.sweetDeadline = DateTime.UtcNow + SweetPickupTimeout;
+        }
         if (this.collectedSweet == Goal - 1)
             ClearHudMessages();
         this.currentSweet = this.sweetTiles[this.collectedSweet];
         Game1.options.desiredBaseZoomLevel = 1f;
-        PlacePlayer((int)this.currentSweet.X, (int)this.currentSweet.Y, 0);
-        this.Monitor.Log($"moving to sweet candy {this.collectedSweet} at ({this.currentSweet.X},{this.currentSweet.Y})", LogLevel.Info);
+        this.PlaceNextToCandy(this.currentSweet, this.sweetRetries);
+        this.Monitor.Log(
+            $"moving to sweet candy {this.collectedSweet} at ({this.currentSweet.X},{this.currentSweet.Y}) from ({Game1.player.TilePoint.X},{Game1.player.TilePoint.Y}) attempt {this.sweetRetries + 1}",
+            LogLevel.Info);
+    }
+
+    private void PlaceNextToCandy(Vector2 target, int attempt)
+    {
+        GameLocation location = Game1.currentLocation;
+        List<Vector2> otherCandies = this.FindCandies()
+            .Where(c => c.Tile != target)
+            .Select(c => c.Tile)
+            .ToList();
+        bool Free(int x, int y)
+        {
+            Vector2 tile = new(x, y);
+            return location.isTileOnMap(tile) && location.isTilePassable(tile) && !location.isWaterTile(x, y)
+                && !location.objects.ContainsKey(tile) && !location.terrainFeatures.ContainsKey(tile)
+                && !location.characters.Any(c => c.TilePoint.X == x && c.TilePoint.Y == y);
+        }
+        bool SafeFree(int x, int y)
+        {
+            return Free(x, y)
+                && !otherCandies.Any(c => Math.Abs(c.X - x) <= 1 && Math.Abs(c.Y - y) <= 1);
+        }
+
+        int candyX = (int)target.X;
+        int candyY = (int)target.Y;
+        (int x, int y) = CandyStaging.PickPickupTile(candyX, candyY, SafeFree, attempt);
+        if (x == candyX && y == candyY)
+            (x, y) = CandyStaging.PickPickupTile(candyX, candyY, Free, attempt);
+        int dx = candyX - x;
+        int dy = candyY - y;
+        int facing = dx < 0 ? 3 : dx > 0 ? 1 : dy < 0 ? 0 : dy > 0 ? 2 : 0;
+        PlacePlayer(x, y, facing);
     }
 
     private void CheckSweetPickup()
@@ -562,7 +608,19 @@ public sealed class CaptureMod : Mod
         bool stillThere = this.FindCandies().Any(c => c.Tile == this.currentSweet);
         if (stillThere)
         {
-            this.Monitor.Log($"sweet candy at ({this.currentSweet.X},{this.currentSweet.Y}) still present; retrying", LogLevel.Warn);
+            this.sweetRetries++;
+            if (this.sweetRetries > MaxSweetRetries || DateTime.UtcNow >= this.sweetDeadline)
+            {
+                Point playerTile = Game1.player.TilePoint;
+                this.Monitor.Log(
+                    $"sweet candy at ({this.currentSweet.X},{this.currentSweet.Y}) was not collected after {this.sweetRetries} tries (player at {playerTile.X},{playerTile.Y}, menu={Game1.activeClickableMenu?.GetType().Name ?? "none"}); stopping",
+                    LogLevel.Error);
+                Environment.Exit(1);
+                return;
+            }
+            this.Monitor.Log(
+                $"sweet candy at ({this.currentSweet.X},{this.currentSweet.Y}) still present; retrying ({this.sweetRetries}/{MaxSweetRetries})",
+                LogLevel.Warn);
             this.step = 6;
             this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(0.5);
             return;
