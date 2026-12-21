@@ -1269,7 +1269,7 @@ internal sealed class CandyHuntFeature
                 Game1.playSound("cancel");
                 break;
             case CandyEndKinds.LeftTown:
-                Game1.addHUDMessage(NoIconMessage(mod.T(CandyHuntText.MessageLeftTown), 4500f));
+                Game1.addHUDMessage(NoIconMessage(mod.T(CandyHuntText.MessageHostLeftTown), 4500f));
                 break;
         }
     }
