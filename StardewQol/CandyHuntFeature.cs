@@ -314,8 +314,8 @@ internal sealed class CandyHuntFeature
         {
             if (!_session.Active)
             {
-                // Warping into Town can start a cutscene before the villagers return.
-                if (e.IsMultipleOf(30) && Context.IsPlayerFree)
+                // IsPlayerFree is briefly true while fadeToBlack is set between chained Town events.
+                if (e.IsMultipleOf(30) && Context.IsPlayerFree && !Game1.fadeToBlack)
                     TryAutoStart(Game1.currentLocation);
                 return;
             }
