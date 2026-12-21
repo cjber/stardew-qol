@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace StardewQol.CaptureShared;
 
@@ -19,20 +20,22 @@ public static class CandyStaging
     };
 
     /// <summary>
-    /// Returns the first free tile next to the candy, rotating through the neighbors on later attempts,
+    /// Returns a free tile next to the candy, rotating through the eligible tiles on later attempts,
     /// or the candy tile itself when every neighbor is blocked.
     /// </summary>
     public static (int X, int Y) PickPickupTile(int candyX, int candyY, Func<int, int, bool> isFree, int attempt = 0)
     {
-        int start = ((attempt % PickupOffsets.Length) + PickupOffsets.Length) % PickupOffsets.Length;
-        for (int i = 0; i < PickupOffsets.Length; i++)
+        List<(int X, int Y)> free = new();
+        foreach ((int dx, int dy) in PickupOffsets)
         {
-            (int dx, int dy) = PickupOffsets[(start + i) % PickupOffsets.Length];
             int x = candyX + dx;
             int y = candyY + dy;
             if (isFree(x, y))
-                return (x, y);
+                free.Add((x, y));
         }
-        return (candyX, candyY);
+        if (free.Count == 0)
+            return (candyX, candyY);
+        int index = ((attempt % free.Count) + free.Count) % free.Count;
+        return free[index];
     }
 }
