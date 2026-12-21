@@ -71,7 +71,8 @@ public static class CandyHuntRules
     public const int RequestFriendship = 50;
 
     public const string HuntSeason = "Fall";
-    public const int HuntDay = 27;
+    // The normal town is closed on Fall 27 for Spirit's Eve, so the hunt runs the day before.
+    public const int HuntDay = 26;
     public const int StartTime = 900;
     public const int EndTime = 2300;
 

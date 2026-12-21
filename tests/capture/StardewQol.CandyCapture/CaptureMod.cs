@@ -225,7 +225,7 @@ public sealed class CaptureMod : Mod
         Game1.isDebrisWeather = false;
         Game1.isLightning = false;
         Game1.currentSeason = "fall";
-        Game1.dayOfMonth = 27;
+        Game1.dayOfMonth = 26;
         Game1.year = 1;
         Game1.setGraphicsForSeason();
         Game1.player.modData[PlayedDateKey] = $"{Game1.currentSeason.ToLowerInvariant()} {Game1.dayOfMonth} {Game1.year}";
@@ -849,6 +849,7 @@ public sealed class CaptureMod : Mod
             string dir = !string.IsNullOrEmpty(this.outputDir) ? this.outputDir : Path.Combine(Environment.CurrentDirectory, "docs", "screenshots");
             Directory.CreateDirectory(dir);
             string path = Path.Combine(dir, name + ".png");
+            CaptureDisplay.ValidateScreenshot();
             using var process = Process.Start(new ProcessStartInfo
             {
                 FileName = "import",

@@ -14,11 +14,16 @@ using StardewObject = StardewValley.Object;
 
 namespace StardewQol;
 
-/// <summary>The Trick-or-Treat Candy Hunt: hidden candy in Pelican Town on Spirit's Eve, villager wishes, a Great Pumpkin finale and co-op.</summary>
+/// <summary>The Trick-or-Treat Candy Hunt: hidden candy in Pelican Town the day before Spirit's Eve, villager wishes, a Great Pumpkin finale and co-op.</summary>
 internal sealed class CandyHuntFeature
 {
     /// <summary>A text-only toast: the hunt's messages have no item to show, so the icon box stays out.</summary>
-    private static HUDMessage NoIconMessage(string text, float duration) => new(text, duration) { noIcon = true };
+    private static HUDMessage NoIconMessage(string text, float duration)
+    {
+        HUDMessage message = HUDMessage.ForCornerTextbox(text);
+        message.timeLeft = duration;
+        return message;
+    }
 
     private static CandyHuntFeature? instance;
 
@@ -278,9 +283,7 @@ internal sealed class CandyHuntFeature
                     CancelHunt(notify: true);
                 }
             }
-            return;
         }
-        TryAutoStart(e.NewLocation);
     }
 
     private void OnUpdateTicked(object? sender, UpdateTickedEventArgs e)
@@ -311,7 +314,8 @@ internal sealed class CandyHuntFeature
         {
             if (!_session.Active)
             {
-                if (e.IsMultipleOf(30))
+                // IsPlayerFree is briefly true while fadeToBlack is set between chained Town events.
+                if (e.IsMultipleOf(30) && Context.IsPlayerFree && !Game1.fadeToBlack)
                     TryAutoStart(Game1.currentLocation);
                 return;
             }

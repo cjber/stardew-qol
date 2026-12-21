@@ -48,7 +48,7 @@ The game forgets the bundle type, the year 1 guarantee, starting cabins and cabi
 
 ## Trick-or-Treat Candy Hunt
 
-On Spirit's Eve (Fall 27), walk into Pelican Town between 9:00 AM and 11:00 PM to start a candy hunt. Ten candies are hidden around town, two of them cursed. Find 6 sweet candies within 3 minutes, hand villagers the candy they wish for, and avoid Cursed Candy, which costs points and slows you down. Reaching the goal starts the Great Pumpkin finale: find the hidden Golden Pumpkin in 45 seconds for bonus points. Your score decides the prize, from a Golden Pumpkin and 250g up to Magic Rock Candy and 650g.
+On Fall 26, the day before Spirit's Eve, walk into Pelican Town between 9:00 AM and 11:00 PM to start a candy hunt. Ten candies are hidden around town, two of them cursed. Find 6 sweet candies within 3 minutes, hand villagers the candy they wish for, and avoid Cursed Candy, which costs points and slows you down. Reaching the goal starts the Great Pumpkin finale: find the hidden Golden Pumpkin in 45 seconds for bonus points. Your score decides the prize, from a Golden Pumpkin and 250g up to Magic Rock Candy and 650g.
 
 ![The candy hunt HUD in Pelican Town](https://raw.githubusercontent.com/cjber/stardew-qol/main/docs/screenshots/candy-hunt-hud.png)
 

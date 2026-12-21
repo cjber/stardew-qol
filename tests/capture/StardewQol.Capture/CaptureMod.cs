@@ -632,6 +632,7 @@ public sealed class CaptureMod : Mod
             string dir = !string.IsNullOrEmpty(this.outputDir) ? this.outputDir : Path.Combine(Environment.CurrentDirectory, "docs", "screenshots");
             Directory.CreateDirectory(dir);
             string path = Path.Combine(dir, name + ".png");
+            CaptureDisplay.ValidateScreenshot();
             using var process = Process.Start(new ProcessStartInfo
             {
                 FileName = "import",

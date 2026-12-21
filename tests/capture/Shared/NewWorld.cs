@@ -1,8 +1,26 @@
+using System;
+using Microsoft.Xna.Framework;
 using StardewModdingAPI;
 using StardewValley;
 using StardewValley.Menus;
 
 namespace StardewQol.CaptureShared;
+
+/// <summary>Checks the scripted Xvfb capture window fills a 1600x900 display.</summary>
+internal static class CaptureDisplay
+{
+    public static void ValidateScreenshot()
+    {
+        if (Environment.GetEnvironmentVariable("SQ_CAPTURE_XVFB") != "1")
+            return;
+        var display = Game1.graphics.GraphicsDevice.PresentationParameters;
+        if (display.BackBufferWidth != 1600 || display.BackBufferHeight != 900)
+            throw new InvalidOperationException($"back buffer is {display.BackBufferWidth}x{display.BackBufferHeight}, expected 1600x900");
+        Rectangle bounds = Game1.game1.Window.ClientBounds;
+        if (bounds != new Rectangle(0, 0, 1600, 900))
+            throw new InvalidOperationException($"game window does not fill the capture display: {bounds}");
+    }
+}
 
 /// <summary>Creates a fresh single-player or co-op world from the title screen, so no save file is ever needed.</summary>
 internal static class NewWorld

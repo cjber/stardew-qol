@@ -10,7 +10,7 @@ public class CandyHuntRulesTests
     public void FixedSettingsMatchTheDocumentedHunt()
     {
         Assert.Equal("Fall", CandyHuntRules.HuntSeason);
-        Assert.Equal(27, CandyHuntRules.HuntDay);
+        Assert.Equal(26, CandyHuntRules.HuntDay);
         Assert.Equal(900, CandyHuntRules.StartTime);
         Assert.Equal(2300, CandyHuntRules.EndTime);
         Assert.Equal(10, CandyHuntRules.CandyCount);
@@ -36,12 +36,13 @@ public class CandyHuntRulesTests
     }
 
     [Theory]
-    [InlineData("fall", 27, true)]
-    [InlineData("Fall", 27, true)]
-    [InlineData("spring", 27, false)]
-    [InlineData("fall", 26, false)]
-    [InlineData("winter", 27, false)]
-    public void HuntDayIsFallTwentySeven(string season, int day, bool expected)
+    [InlineData("fall", 26, true)]
+    [InlineData("Fall", 26, true)]
+    [InlineData("spring", 26, false)]
+    [InlineData("fall", 25, false)]
+    [InlineData("fall", 27, false)]
+    [InlineData("winter", 26, false)]
+    public void HuntDayIsFallTwentySix(string season, int day, bool expected)
     {
         Assert.Equal(expected, CandyHuntRules.IsHuntDay(season, day));
     }
@@ -61,20 +62,20 @@ public class CandyHuntRulesTests
     public void CanStartOnlyInTownOnEligibleDayAndTime()
     {
         string? notPlayed = null;
-        Assert.True(CandyHuntRules.CanStartToday("fall", 27, 1, 1000, notPlayed, inTown: true, festivalActive: false));
-        Assert.False(CandyHuntRules.CanStartToday("fall", 27, 1, 1000, notPlayed, inTown: false, festivalActive: false));
-        Assert.False(CandyHuntRules.CanStartToday("fall", 27, 1, 1000, notPlayed, inTown: true, festivalActive: true));
-        Assert.False(CandyHuntRules.CanStartToday("fall", 27, 1, 500, notPlayed, inTown: true, festivalActive: false));
-        Assert.False(CandyHuntRules.CanStartToday("fall", 26, 1, 1000, notPlayed, inTown: true, festivalActive: false));
+        Assert.True(CandyHuntRules.CanStartToday("fall", 26, 1, 1000, notPlayed, inTown: true, festivalActive: false));
+        Assert.False(CandyHuntRules.CanStartToday("fall", 26, 1, 1000, notPlayed, inTown: false, festivalActive: false));
+        Assert.False(CandyHuntRules.CanStartToday("fall", 26, 1, 1000, notPlayed, inTown: true, festivalActive: true));
+        Assert.False(CandyHuntRules.CanStartToday("fall", 26, 1, 500, notPlayed, inTown: true, festivalActive: false));
+        Assert.False(CandyHuntRules.CanStartToday("fall", 27, 1, 1000, notPlayed, inTown: true, festivalActive: false));
     }
 
     [Fact]
     public void HuntRunsOncePerEligibleDay()
     {
-        string key = CandyHuntRules.DateKey("fall", 27, 1);
-        Assert.Equal("fall 27 1", key);
-        Assert.False(CandyHuntRules.CanStartToday("fall", 27, 1, 1000, key, inTown: true, festivalActive: false));
-        Assert.True(CandyHuntRules.CanStartToday("fall", 27, 2, 1000, key, inTown: true, festivalActive: false));
+        string key = CandyHuntRules.DateKey("fall", 26, 1);
+        Assert.Equal("fall 26 1", key);
+        Assert.False(CandyHuntRules.CanStartToday("fall", 26, 1, 1000, key, inTown: true, festivalActive: false));
+        Assert.True(CandyHuntRules.CanStartToday("fall", 26, 2, 1000, key, inTown: true, festivalActive: false));
     }
 
     [Theory]

@@ -107,10 +107,18 @@ trap 'stop_games "$game_pid" "$farm_pid"' EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
+prepare_profile() {
+  mkdir -p "$1/StardewValley"
+  # Use borderless mode so the game renders at the Xvfb window size instead of the 1280x720 default.
+  printf '<StartupPreferences><windowMode>1</windowMode></StartupPreferences>\n' \
+    > "$1/StardewValley/startup_preferences"
+}
+
 # stage_mods <capture mod name> <capture project folder>: a clean Mods folder and an empty data folder; each capture mod makes its own new game.
 stage_mods() {
   rm -rf "$MODS" "$DATA"
-  mkdir -p "$MODS/StardewQol" "$MODS/$1" "$DATA"
+  mkdir -p "$MODS/StardewQol" "$MODS/$1"
+  prepare_profile "$DATA"
   cp StardewQol/bin/Release/net6.0/StardewQol.dll StardewQol/manifest.json "$MODS/StardewQol/"
   cp -a StardewQol/i18n StardewQol/assets "$MODS/StardewQol/"
   cp "tests/capture/$2/bin/Release/net6.0/$1.dll" "tests/capture/$2/manifest.json" "$MODS/$1/"
@@ -123,7 +131,7 @@ run_game() {
   fifo="$CACHE/capture-stdin"
   rm -f "$log" "$fifo"
   mkfifo "$fifo"
-  setsid env SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null XDG_CONFIG_HOME="$DATA" "$@" \
+  setsid env HOME="$DATA" SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null XDG_CONFIG_HOME="$DATA" "$@" \
     "$GAME_PATH/StardewModdingAPI" --mods-path "$MODS" < "$fifo" > "$log" 2>&1 &
   game_pid=$!
   exec 3>"$fifo"
@@ -196,7 +204,9 @@ run_game "$CACHE/capture-candy.log" '(ERROR|FATAL) Homestead Helper' \
 # Stage 3: a two-player LAN wedding. Each game instance gets its own Xvfb so the two windows never overlap.
 WED="$CACHE/wedding"
 rm -rf "$MODS" "$DATA" "$WED"
-mkdir -p "$MODS/StardewQol" "$MODS/StardewQolWeddingCapture" "$DATA/host" "$DATA/farm" "$WED"
+mkdir -p "$MODS/StardewQol" "$MODS/StardewQolWeddingCapture" "$WED"
+prepare_profile "$DATA/host"
+prepare_profile "$DATA/farm"
 cp StardewQol/bin/Release/net6.0/StardewQol.dll StardewQol/manifest.json "$MODS/StardewQol/"
 cp -a StardewQol/i18n StardewQol/assets "$MODS/StardewQol/"
 cp tests/capture/StardewQol.WeddingCapture/bin/Release/net6.0/StardewQolWeddingCapture.dll \
@@ -206,7 +216,7 @@ FARM_LOG="$WED/farm.log"
 fifo="$WED/stdin"
 mkfifo "$fifo"
 setsid xvfb-run -n $((300 + RANDOM % 600)) -a -s "-screen 0 $SCREEN" env \
-  SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null XDG_CONFIG_HOME="$DATA/host" \
+  HOME="$DATA/host" SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null XDG_CONFIG_HOME="$DATA/host" \
   SQ_WEDDING_ROLE=host SQ_WEDDING_OUT="$SHOTS" \
   "$GAME_PATH/StardewModdingAPI" --mods-path "$MODS" < "$fifo" > "$HOST_LOG" 2>&1 &
 game_pid=$!
@@ -223,7 +233,7 @@ if ! grep -q "hosted world ready" "$HOST_LOG" 2>/dev/null; then
 fi
 sleep 3
 setsid xvfb-run -n $((300 + RANDOM % 600)) -a -s "-screen 0 $SCREEN" env \
-  SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null XDG_CONFIG_HOME="$DATA/farm" \
+  HOME="$DATA/farm" SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null XDG_CONFIG_HOME="$DATA/farm" \
   SQ_WEDDING_ROLE=farm SQ_WEDDING_OUT="$SHOTS" \
   "$GAME_PATH/StardewModdingAPI" --mods-path "$MODS" < "$fifo" > "$FARM_LOG" 2>&1 &
 farm_pid=$!

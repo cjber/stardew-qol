@@ -55,7 +55,7 @@ cp tests/capture/StardewQol.Capture/bin/Release/net6.0/StardewQolCapture.dll \
   tests/capture/StardewQol.Capture/manifest.json "$MODS/StardewQolCapture/"
 
 mkfifo "$FIFO"
-setsid env SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null XDG_CONFIG_HOME="$DATA" \
+setsid env SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null HOME="$DATA" XDG_CONFIG_HOME="$DATA" \
   SQ_MODE=smoke \
   "$GAME_PATH/StardewModdingAPI" --mods-path "$MODS" < "$FIFO" > "$LOG" 2>&1 &
 pid=$!
