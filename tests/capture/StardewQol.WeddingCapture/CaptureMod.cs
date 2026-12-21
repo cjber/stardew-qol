@@ -300,6 +300,7 @@ public sealed class CaptureMod : Mod
         {
             Directory.CreateDirectory(this.outDir);
             string path = Path.Combine(this.outDir, name + ".png");
+            CaptureDisplay.ValidateScreenshot();
             using var process = Process.Start(new ProcessStartInfo
             {
                 FileName = "import",
