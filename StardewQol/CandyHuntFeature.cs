@@ -14,7 +14,7 @@ using StardewObject = StardewValley.Object;
 
 namespace StardewQol;
 
-/// <summary>The Trick-or-Treat Candy Hunt: hidden candy in Pelican Town on Spirit's Eve, villager wishes, a Great Pumpkin finale and co-op.</summary>
+/// <summary>The Trick-or-Treat Candy Hunt: hidden candy in Pelican Town the day before Spirit's Eve, villager wishes, a Great Pumpkin finale and co-op.</summary>
 internal sealed class CandyHuntFeature
 {
     /// <summary>A text-only toast: the hunt's messages have no item to show, so the icon box stays out.</summary>

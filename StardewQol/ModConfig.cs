@@ -105,7 +105,7 @@ public sealed class WorldAlmanacConfig
 
 public sealed class CandyHuntConfig
 {
-    /// <summary>Whether the Trick-or-Treat Candy Hunt runs on Spirit's Eve.</summary>
+    /// <summary>Whether the Trick-or-Treat Candy Hunt runs the day before Spirit's Eve.</summary>
     public bool Enabled { get; set; } = ConfigDefaults.CandyHuntEnabled;
 
     /// <summary>Seconds you have to find the candies, from 15 to 900.</summary>

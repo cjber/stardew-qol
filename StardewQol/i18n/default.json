@@ -151,7 +151,7 @@
   "candy.hud.hint": "The Great Pumpkin is {{direction}}.",
   "candy.hud.cursed": "Cursed for {{time}}, walk slowed",
   "candy.message.day": "Candy hunt today. Visit Pelican Town between {{start}} and {{end}}.",
-  "candy.message.start": "Trick-or-Treat Candy Hunt. Find {{goal}} candies in {{time}}. Bring villagers the candy they wish for and watch out for cursed candy.",
+  "candy.message.start": "Find {{goal}} sweets in {{time}}. Avoid cursed candy.",
   "candy.message.collect": "Found {{item}}. Candy {{collected}}/{{goal}}, score {{score}}.",
   "candy.message.cursed": "Cursed candy. -{{penalty}} points and slowed for {{seconds}}s. Score {{score}}.",
   "candy.message.request_declined": "{{npc}}'s wish was already handed in. You keep your {{item}}.",

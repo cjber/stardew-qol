@@ -23,7 +23,7 @@ Generic Mod Config Menu is optional. When it is installed, all settings for the 
 
 ## Usage
 
-Use F5 for the farm briefing, F7 for the reminders menu, F8 to lock and release your facing direction, F6 for the World Almanac page and F10 for the obsolete mod scanner, which also opens by itself on the title screen when it finds a mod to remove. The candy hunt starts by itself on Spirit's Eve in Pelican Town, and wedding guests are seated by themselves at a co-op wedding. Each feature can be switched off in its own section of the mod's settings. The sections below give the full controls and console commands for each one.
+Use F5 for the farm briefing, F7 for the reminders menu, F8 to lock and release your facing direction, F6 for the World Almanac page and F10 for the obsolete mod scanner, which also opens by itself on the title screen when it finds a mod to remove. The candy hunt starts by itself on the day before Spirit's Eve in Pelican Town, and wedding guests are seated by themselves at a co-op wedding. Each feature can be switched off in its own section of the mod's settings. The sections below give the full controls and console commands for each one.
 
 ## Farm briefing
 
@@ -98,7 +98,7 @@ The game forgets four choices once a farm exists: bundle type, the year 1 comple
 
 ## Trick-or-Treat Candy Hunt
 
-On Spirit's Eve (Fall 27), walk into Pelican Town between 9:00 AM and 11:00 PM to start a candy hunt. Ten candies are hidden on tiles you can reach on foot: eight sweet treats and two Cursed Candy. The HUD shows the goal, your score, the countdown and three villager wishes.
+On Fall 26, the day before Spirit's Eve, walk into Pelican Town between 9:00 AM and 11:00 PM to start a candy hunt. Ten candies are hidden on tiles you can reach on foot: eight sweet treats and two Cursed Candy. The HUD shows the goal, your score, the countdown and up to three villager wishes.
 
 ![The candy hunt HUD in Pelican Town with three villager wishes](docs/screenshots/candy-hunt-hud.png)
 

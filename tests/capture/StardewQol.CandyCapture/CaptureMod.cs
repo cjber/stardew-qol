@@ -225,7 +225,7 @@ public sealed class CaptureMod : Mod
         Game1.isDebrisWeather = false;
         Game1.isLightning = false;
         Game1.currentSeason = "fall";
-        Game1.dayOfMonth = 27;
+        Game1.dayOfMonth = 26;
         Game1.year = 1;
         Game1.setGraphicsForSeason();
         Game1.player.modData[PlayedDateKey] = $"{Game1.currentSeason.ToLowerInvariant()} {Game1.dayOfMonth} {Game1.year}";
