@@ -10,6 +10,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\Shared\NewWorld.cs" Link="NewWorld.cs" />
+    <Compile Include="..\Shared\CandyStaging.cs" Link="CandyStaging.cs" />
     <PackageReference Include="Pathoschild.Stardew.ModBuildConfig" Version="4.4.0" />
   </ItemGroup>
 </Project>
