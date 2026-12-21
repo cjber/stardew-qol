@@ -179,6 +179,8 @@ public sealed class CaptureMod : Mod
         Game1.timeOfDay = 1000;
         Game1.isRaining = false;
         Game1.isSnowing = false;
+        // The default house lacks the marriage map, so use the upgraded house.
+        Game1.player.HouseUpgradeLevel = 1;
         Game1.player.spouse = this.spouseNpc;
         Game1.player.friendshipData[this.spouseNpc] = new Friendship(2500)
         {
