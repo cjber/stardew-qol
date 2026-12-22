@@ -2,7 +2,7 @@
 
 Homestead Helper ships no borrowed code or data. The World Almanac sprite, the Cursed Candy sprite, the icon, screenshots and text were made for this project. The icon is built from the mod's own World Almanac sprite. The candy hunt's sweet candies and prizes are existing Stardew Valley items drawn with the game's own sprites at runtime; no game files are redistributed. Screenshots are captures of the game running the mod.
 
-The World Almanac came from peon.gg request 354 (https://peon.gg/requests/354). The obsolete mod scanner was folded in from the author's own Obsolete Mod Scanner mod (https://github.com/cjber/obsolete-mod-scanner), MIT; at run time it reads SMAPI's `smapi-internal/metadata.json` from the player's own install and ships no copy of it.
+The World Almanac came from peon.gg request 354 (https://peon.gg/requests/354). The obsolete mod scanner was folded in from the author's own Obsolete Mod Scanner mod, MIT; at run time it reads SMAPI's `smapi-internal/metadata.json` from the player's own install and ships no copy of it.
 
 It builds against and runs on:
 
