@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Adding a reminder for today now says it pops up when the menu closes.
+
 ## [1.1.0] - 2026-12-18
 
 ### Changed
