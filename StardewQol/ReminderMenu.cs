@@ -132,8 +132,9 @@ internal sealed class ReminderMenu : IClickableMenu
 
     private void TryAdd()
     {
-        bool added = mod.Reminders.Add(textBox.Text, new GameDate(year, season, day), RepeatOptions.Steps[repeatIndex], out string message);
-        SetStatus(added ? mod.T("menu.status.added") : message, !added);
+        GameDate date = new(year, season, day);
+        bool added = mod.Reminders.Add(textBox.Text, date, RepeatOptions.Steps[repeatIndex], out string message);
+        SetStatus(added ? mod.T(date == ModEntry.Today ? "menu.status.added_today" : "menu.status.added") : message, !added);
         if (added)
         {
             Game1.playSound("coin");

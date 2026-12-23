@@ -26,6 +26,7 @@
   "menu.empty": "No reminders yet. Type some text, pick a date and press Add.",
   "menu.row.repeating": "{{date}}, {{repeat}}",
   "menu.status.added": "Reminder added.",
+  "menu.status.added_today": "Added for today. It pops up when you close this.",
   "menu.status.deleted": "Deleted reminder #{{id}}.",
   "date.format": "{{season}} {{day}}, Year {{year}}",
   "season.spring": "Spring",
