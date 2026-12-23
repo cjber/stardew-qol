@@ -78,7 +78,7 @@ public class BundleManifestAndDocsTests
         JsonElement root = manifest.RootElement;
         Assert.Equal("Homestead Helper", root.GetProperty("Name").GetString());
         Assert.Equal("cjber", root.GetProperty("Author").GetString());
-        Assert.Equal("1.1.0", root.GetProperty("Version").GetString());
+        Assert.Equal("1.1.1", root.GetProperty("Version").GetString());
         Assert.Equal("cjber.StardewQol", root.GetProperty("UniqueID").GetString());
         Assert.Equal("StardewQol.dll", root.GetProperty("EntryDll").GetString());
         Assert.Equal("4.5.2", root.GetProperty("MinimumApiVersion").GetString());

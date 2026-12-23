@@ -6,9 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-23
+
 ### Fixed
 
 - Adding a reminder for today now says it pops up when the menu closes.
+- The candy hunt now runs on Fall 26, the day before Spirit's Eve, because the town is closed on the festival day.
+- The candy hunt waits for cutscenes and screen transitions to finish before it starts.
+- The candy hunt's goal, hand-in instructions and results appear in a wrapped corner box, so none of the text starts off screen.
+- When the host leaves town and ends the candy hunt, farmhands are told that the host left instead of that they did.
 
 ## [1.1.0] - 2026-12-18
 

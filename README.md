@@ -17,7 +17,7 @@ Trick-or-Treat Candy Hunt: find each villager the treat they wish for before the
 
 1. Install [SMAPI](https://smapi.io) 4.5.2 or later for Stardew Valley 1.6.15.
 2. Download the zip from the [releases page](https://github.com/cjber/stardew-qol/releases) and unzip it into your `Stardew Valley/Mods` folder, so you have `Mods/StardewQol/manifest.json`.
-3. Launch the game through SMAPI. The console lists `Homestead Helper 1.0.0 by cjber`.
+3. Launch the game through SMAPI. The console lists `Homestead Helper 1.1.1 by cjber`.
 
 Generic Mod Config Menu is optional. When it is installed, all settings for the seven features appear together in its menu for this mod.
 
