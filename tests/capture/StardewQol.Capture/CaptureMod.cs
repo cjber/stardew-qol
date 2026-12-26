@@ -286,14 +286,13 @@ public sealed class CaptureMod : Mod
                 this.TriggerCommand("reminder_list");
                 this.TriggerCommand("reminder_remove 1");
                 this.TriggerCommand("world_info");
+                this.Check("wild spring onion is ripe", this.GrowWildSpringOnion().readyForHarvest());
                 this.TriggerCommand("briefing");
                 this.step = 6;
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
                 break;
             case 6:
                 this.Check("farm briefing opens", Game1.activeClickableMenu?.GetType().Name == "BriefingMenu", Game1.activeClickableMenu?.GetType().Name ?? "none");
-                int forage = CountReadyForageCrops();
-                this.Check("fresh world has ready forage crops", forage > 0, $"forage={forage}");
                 int ripe = this.BriefingFact("CropsRipe");
                 int withering = this.BriefingFact("CropsWithering");
                 int thirsty = this.BriefingFact("CropsToWater");
@@ -330,19 +329,14 @@ public sealed class CaptureMod : Mod
         }
     }
 
-    private static int CountReadyForageCrops()
+    /// <summary>Grows a wild spring onion as Stardew spawns them, since a new world may have none.</summary>
+    private HoeDirt GrowWildSpringOnion()
     {
-        int count = 0;
-        Utility.ForEachLocation(location =>
-        {
-            foreach (HoeDirt dirt in location.terrainFeatures.Values.OfType<HoeDirt>())
-            {
-                if (dirt.crop is { } crop && !crop.dead.Value && crop.forageCrop.Value && dirt.readyForHarvest())
-                    count++;
-            }
-            return true;
-        });
-        return count;
+        GameLocation forest = Game1.getLocationFromName("Forest");
+        Vector2 tile = this.FindOpenArea(forest, 1, 1).ToVector2();
+        var dirt = new HoeDirt(0, new Crop(true, Crop.forageCrop_springOnionID, (int)tile.X, (int)tile.Y, forest));
+        forest.terrainFeatures[tile] = dirt;
+        return dirt;
     }
 
     /// <summary>Plants a ripe parsnip in farm soil, a garden pot and the greenhouse, and dry wild seeds on the farm.</summary>
