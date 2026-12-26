@@ -1,17 +1,17 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "6b6f8ce550306fbbaadb3e9df6c279ab17df083c5adcfad4c715b4b1d0595400",
+  "input_digest": "e3ce53a2f700f1ec3abb23e11733e477d90d292c9196acc64bedd00c108f36ae",
   "digest_scheme": 4,
-  "source_commit": "91e5aa443cfa7cece4fafeb1dc96758abefad19c",
+  "source_commit": "fe0e054b7b8ddbd174ceabb761140387f4d504db",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-26T08:06:20Z"
+    "finished_at": "2026-12-26T16:35:50Z"
   },
   "review": {
     "reviewer": "model:claude-opus-5-6",
-    "reviewed_at": "2026-12-26T08:07:01Z",
+    "reviewed_at": "2026-12-26T16:36:54Z",
     "coverage": {
       "verdict": "pass",
       "note": "Opened all twelve captures at full size plus the icon. They cover the seven features and the settings page with no near-duplicates."
@@ -21,7 +21,7 @@
     {
       "path": "docs/screenshots/candy-finale.png",
       "kind": "capture",
-      "sha256": "f132d8b5beaec50ed5f5f8d123de60cfe663962a27db68a7eee9a6e744e147b0",
+      "sha256": "b47b9ba1296324cddf922d6dff2028016e94a5c939974e1da04a6ab98573b74e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -39,7 +39,7 @@
     {
       "path": "docs/screenshots/candy-hunt-hud.png",
       "kind": "capture",
-      "sha256": "f2d275bd25622ee6a4c6d49a2cc6c2ed594ba1e58154fb4c701486ef00993116",
+      "sha256": "d27ca8d4e0e835f13257c1adf5ce6093e12ddbec21acb36850ea5d54ced5fe4c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -52,12 +52,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "The panel shows 3 of 6 candies, the countdown and three wishes, with candy on the ground beside the farmer."
+      "note": "The panel shows 3 of 6 candies, the countdown and three wishes, with a chocolate cake on the ground beside the farmer."
     },
     {
       "path": "docs/screenshots/candy-lead.png",
       "kind": "capture",
-      "sha256": "1830416de921bb2bade011ad25affefcd74e370add72e379783d94bc04c93e18",
+      "sha256": "d11520f790a3efa71e463daa272287724c770bdeaafa59fabcbfb35f47ce33ee",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -70,12 +70,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "At dusk the farmer hands Lewis his treat between two pumpkins, and the panel marks the Pierre and Lewis wishes done."
+      "note": "At dusk the farmer stands with Pierre between two pumpkins, and the panel marks the Lewis and Pierre wishes done."
     },
     {
       "path": "docs/screenshots/candy-villager-wish.png",
       "kind": "capture",
-      "sha256": "f865e66e075702ce280785bd32317928284db8a1f098bd428bdcc8c967ae7ca8",
+      "sha256": "3beb74a89430b6614f3f4f0c7077299b598078dcda754942f96bbbb7ef017d28",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -88,12 +88,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "Pierre asks for the Cranberry Candy listed under his name in the panel."
+      "note": "Lewis asks for the Plum Pudding listed under his name in the panel."
     },
     {
       "path": "docs/screenshots/facing-lock.png",
       "kind": "capture",
-      "sha256": "54cd7aaec236c85267c134ed4dd2f207619dac732537d9f0a6e115bf94281e3d",
+      "sha256": "4c8d9cabdcaab169ef72466c1bbe80e7dee616f1b9204c7799a069085fa5e15e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -111,7 +111,7 @@
     {
       "path": "docs/screenshots/farm-briefing.png",
       "kind": "capture",
-      "sha256": "235e04738943bad7df018fdbdef9561062566c860e0698c1b4a3d4d3e1aebc79",
+      "sha256": "f4f921ee9b66146b14d4346ed3b31c57e2986b6714000c93f634de12da1caa0f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -124,12 +124,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "Weather, town, farm and reminder sections are readable; harvest, season and water counts show planted crops only."
+      "note": "Weather, town, farm and reminder sections are readable and stay inside the panel, with the two-line season warning wrapped cleanly."
     },
     {
       "path": "docs/screenshots/gmcm-settings.png",
       "kind": "capture",
-      "sha256": "8b0bc2e51767f2fef17aea13c394ee62b53de2274061b4c81ffef4a87a4d6b47",
+      "sha256": "c8dcdf275f3284f3463d905e0f29e220358244f53fea19796fe1d92392dd589e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -147,7 +147,7 @@
     {
       "path": "docs/screenshots/obsolete-scanner.png",
       "kind": "capture",
-      "sha256": "be15e39f44ed4b8630b7a254f085b859ac0209cd692e882793ccb02e2627138c",
+      "sha256": "09bd334c25af1d0e0cc265a4a7280e673b9288086b589cb9e0ed39f6e2853934",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -165,7 +165,7 @@
     {
       "path": "docs/screenshots/reminder-popup.png",
       "kind": "capture",
-      "sha256": "d0fc2b67ffbce410bc891106a5c04802558d20e183557ecc5a90ad421f4109bd",
+      "sha256": "1ed16e60bb3d52dc180f918aa43587eeea66ebb658c51b83841f7187555cd4f6",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -183,7 +183,7 @@
     {
       "path": "docs/screenshots/reminders-menu.png",
       "kind": "capture",
-      "sha256": "e1e06a604d29e0bb30e9f149c4e834f6c11734d6c228d9a4a7ffe70a5c468873",
+      "sha256": "51ed00881d5c0390a89587f9d7fba1410212d0670c1ddd74afa7645bd44846ef",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -201,7 +201,7 @@
     {
       "path": "docs/screenshots/wedding-guests.png",
       "kind": "capture",
-      "sha256": "ef21d938307262633ee2f76582329ec2a46fef4a419849de7acff9ccf35eaa6f",
+      "sha256": "a18607a3020576b5eff7be53870f38bdaf22df365b0f2794ff01e42e809a8b6a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -219,7 +219,7 @@
     {
       "path": "docs/screenshots/world-almanac.png",
       "kind": "capture",
-      "sha256": "15976427f5aa9584a133b2d3a05e9e2590f922e7d81aa20be813245e71b547a0",
+      "sha256": "a940a209ca3ab387c967762d1f0677411690126c08069fb96e2738f6f34406e1",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
