@@ -187,6 +187,15 @@ public class FacingHudTests
         Assert.True(FacingHud.ShouldShowToggleMessage(true));
         Assert.False(FacingHud.ShouldShowToggleMessage(false));
     }
+
+    [Theory]
+    [InlineData(280, 1280, true, 112)]
+    [InlineData(280, 1280, false, 16)]
+    [InlineData(280, 1920, true, 16)]
+    [InlineData(600, 1920, true, 112)]
+    [InlineData(600, 1920, false, 16)]
+    public void BadgeSitsBelowATopToolbarOnlyWhenItWouldBeCovered(int badgeWidth, int screenWidth, bool toolbarAtTop, int expected) =>
+        Assert.Equal(expected, FacingHud.BadgeY(badgeWidth, screenWidth, toolbarAtTop, toolbarTop: 8));
 }
 
 public class FacingTextTests

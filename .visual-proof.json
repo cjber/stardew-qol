@@ -1,27 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "270c84963bca258307ea8e861beb008169e1f76bd10adba6dd11cd66ea32dbf3",
-  "digest_scheme": 3,
-  "source_commit": "12bdc8a8c011e836c8adc427e1f3f1f18ea6b78d",
+  "input_digest": "6b6f8ce550306fbbaadb3e9df6c279ab17df083c5adcfad4c715b4b1d0595400",
+  "digest_scheme": 4,
+  "source_commit": "91e5aa443cfa7cece4fafeb1dc96758abefad19c",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-23T01:42:04Z"
+    "finished_at": "2026-12-26T08:06:20Z"
   },
   "review": {
-    "reviewer": "model:claude-sonnet-5-6",
-    "reviewed_at": "2026-12-23T01:42:20Z",
+    "reviewer": "model:claude-opus-5-6",
+    "reviewed_at": "2026-12-26T08:07:01Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Reviewed twelve distinct game captures across the seven features, plus the almanac icon. Checked the scanner and two-line reminder at the corrected window size."
+      "note": "Opened all twelve captures at full size plus the icon. They cover the seven features and the settings page with no near-duplicates."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/candy-finale.png",
       "kind": "capture",
-      "sha256": "2b6ac08ee8ea8cfb5165c21bcab54d1e1345cbd8cc83f121c7cee63bfa3541a7",
+      "sha256": "f132d8b5beaec50ed5f5f8d123de60cfe663962a27db68a7eee9a6e744e147b0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -34,12 +34,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "The finale panel shows the countdown and an eastward hint while the farmer searches the town square."
+      "note": "The finale panel gives the countdown and an eastward hint, and the golden pumpkin is just east of the farmer."
     },
     {
       "path": "docs/screenshots/candy-hunt-hud.png",
       "kind": "capture",
-      "sha256": "8d4fe3abcde97b750dbb5786fd00198d558913d5935ef25a78452f7a69894db2",
+      "sha256": "f2d275bd25622ee6a4c6d49a2cc6c2ed594ba1e58154fb4c701486ef00993116",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -52,12 +52,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "The HUD shows three sweets collected, a fulfilled wish and two pending wishes without covering the farmer."
+      "note": "The panel shows 3 of 6 candies, the countdown and three wishes, with candy on the ground beside the farmer."
     },
     {
       "path": "docs/screenshots/candy-lead.png",
       "kind": "capture",
-      "sha256": "ea159c5054cae5e79bb2f00467fdb74df7b080d274df89e3f564d5fae23ab4cd",
+      "sha256": "1830416de921bb2bade011ad25affefcd74e370add72e379783d94bc04c93e18",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -70,12 +70,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "At dusk the farmer stands beside Lewis and the panel marks Lewis's wish done."
+      "note": "At dusk the farmer hands Lewis his treat between two pumpkins, and the panel marks the Pierre and Lewis wishes done."
     },
     {
       "path": "docs/screenshots/candy-villager-wish.png",
       "kind": "capture",
-      "sha256": "344fa2ea0a805b0a1e41f28d55976de21524187e00956d1e0c288ec21c32a21d",
+      "sha256": "f865e66e075702ce280785bd32317928284db8a1f098bd428bdcc8c967ae7ca8",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -88,12 +88,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "Pam asks for Chocolate Cake and the wish matches the panel."
+      "note": "Pierre asks for the Cranberry Candy listed under his name in the panel."
     },
     {
       "path": "docs/screenshots/facing-lock.png",
       "kind": "capture",
-      "sha256": "a2f3e9944186c95e96534eb0f30dbc253be965ef40370a50041584f03a60b8ee",
+      "sha256": "54cd7aaec236c85267c134ed4dd2f207619dac732537d9f0a6e115bf94281e3d",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -106,12 +106,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "The top left badge and farmer both point up. The tool bar stays clear."
+      "note": "The badge at the top left reads up in full, matches the farmer in the crop aisle, and is clear of the toolbar."
     },
     {
       "path": "docs/screenshots/farm-briefing.png",
       "kind": "capture",
-      "sha256": "2b725215f4a649d3d91b67478b64205fb992af4e10b6acbbccf078467baa2e7c",
+      "sha256": "235e04738943bad7df018fdbdef9561062566c860e0698c1b4a3d4d3e1aebc79",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -124,12 +124,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "The harvest, irrigation, reminder and weather columns are legible on the fall farm."
+      "note": "Weather, town, farm and reminder sections are readable; harvest, season and water counts show planted crops only."
     },
     {
       "path": "docs/screenshots/gmcm-settings.png",
       "kind": "capture",
-      "sha256": "2d11031c3dcacf75eeae68e874f8149f542b3b18982361e92d54ba2433554d0c",
+      "sha256": "8b0bc2e51767f2fef17aea13c394ee62b53de2274061b4c81ffef4a87a4d6b47",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -142,12 +142,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "Each control lines up with its label. The four footer buttons remain visible."
+      "note": "The Reminders and Facing lock settings line up with their controls and the footer buttons are complete."
     },
     {
       "path": "docs/screenshots/obsolete-scanner.png",
       "kind": "capture",
-      "sha256": "0c15bb492a724e0cf21ec4cd47d1f26264f0d896e947d5b8fd04434207a3758d",
+      "sha256": "be15e39f44ed4b8630b7a254f085b859ac0209cd692e882793ccb02e2627138c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -160,12 +160,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "All four findings fit, including two lines of text and an individual Remove button per row. The action buttons fit at the bottom."
+      "note": "Four flagged mods each show a reason and a Remove button, with Rescan and Remove all inside the panel."
     },
     {
       "path": "docs/screenshots/reminder-popup.png",
       "kind": "capture",
-      "sha256": "7ae6ce905ac6b42c8793b711b81469571051fe9c1ec7a07cb2f6ad49cf645368",
+      "sha256": "d0fc2b67ffbce410bc891106a5c04802558d20e183557ecc5a90ad421f4109bd",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -178,12 +178,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "Both lines of the parsnip reminder and its lower edge fit on screen."
+      "note": "The two-line parsnip reminder fits its box beside the forest pond, with the farmer in view."
     },
     {
       "path": "docs/screenshots/reminders-menu.png",
       "kind": "capture",
-      "sha256": "401755ead59a158b370735fd0c0de23bf7a63b6393cc28e458d838acc4b48a91",
+      "sha256": "e1e06a604d29e0bb30e9f149c4e834f6c11734d6c228d9a4a7ffe70a5c468873",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -196,12 +196,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "Four dated reminders have separate remove buttons. The date and repetition controls fit above them."
+      "note": "Four upcoming reminders with dates, repeats and remove buttons sit under the add form, all inside the panel."
     },
     {
       "path": "docs/screenshots/wedding-guests.png",
       "kind": "capture",
-      "sha256": "e331cc6b87f456403e034ef7477a2576c9a00d5a22ebab0e33416f2e71f92bf0",
+      "sha256": "ef21d938307262633ee2f76582329ec2a46fef4a419849de7acff9ccf35eaa6f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -214,12 +214,12 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "The two farmers and Abigail are visible under and beside the arch. The front-row guest is clear of the wedding party."
+      "note": "The second farmer stands beside the couple under the arch, in front of the rows of townsfolk."
     },
     {
       "path": "docs/screenshots/world-almanac.png",
       "kind": "capture",
-      "sha256": "fd244e7d9484acabe1a6a8b2fb32318a5adcdd887c25abe9b9b9a95c267abd5e",
+      "sha256": "15976427f5aa9584a133b2d3a05e9e2590f922e7d81aa20be813245e71b547a0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -232,7 +232,7 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "All farm options and the seed fit on the parchment with the close button in view."
+      "note": "All eleven almanac lines fit the parchment and the close button is in view."
     },
     {
       "path": "media/icon-400.png",
@@ -250,7 +250,7 @@
         "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "A gold sun and bookmark on the green almanac cover remain clear at thumbnail scale."
+      "note": "The green almanac with a gold sun has a clear outline and reads at thumbnail size."
     }
   ]
 }
