@@ -167,14 +167,22 @@ internal sealed class FacingFeature
         int arrowWidth = (int)(arrow.Width * arrowScale);
         int height = (int)Math.Max(textSize.Y, arrow.Height * arrowScale) + pad * 2;
         int width = pad * 2 + arrowWidth + 12 + (int)textSize.X;
-        int x = 16;
-        int y = 16;
+        int x = FacingHud.BadgeMargin;
+        int y = FacingHud.BadgeY(width, Game1.uiViewport.Width, ToolbarIsAtTop(), Utility.makeSafeMarginY(8));
 
         // The same parchment box vanilla uses for tooltips, with the held direction as a vanilla arrow.
         IClickableMenu.drawTextureBox(e.SpriteBatch, Game1.menuTexture, new Rectangle(0, 256, 60, 60), x, y, width, height, Color.White);
         e.SpriteBatch.Draw(Game1.mouseCursors, new Vector2(x + pad, y + (height - arrow.Height * arrowScale) / 2f), arrow, Color.White, 0f, Vector2.Zero, arrowScale, SpriteEffects.None, 1f);
         Utility.drawTextWithShadow(e.SpriteBatch, text, font, new Vector2(x + pad + arrowWidth + 12, y + (height - textSize.Y) / 2f), Game1.textColor);
     }
+
+    /// <summary>
+    /// Whether vanilla's Toolbar.draw puts the toolbar at the top this frame. The toolbar only stores its position while
+    /// drawing, after this badge, so reading it back would lag a frame behind each time it changes sides.
+    /// </summary>
+    private static bool ToolbarIsAtTop() =>
+        !Game1.options.pinToolbarToggle
+        && Game1.GlobalToLocal(Game1.viewport, Game1.player.StandingPixel.ToVector2()).Y > Game1.viewport.Height / 2 + 64;
 
     /// <summary>Vanilla arrow sprites in <see cref="Game1.mouseCursors"/>, indexed by facing direction (up, right, down, left).</summary>
     private static readonly Rectangle[] ArrowSprites =

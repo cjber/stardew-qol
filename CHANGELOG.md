@@ -9,6 +9,7 @@ All notable changes to this project are documented here. The format follows
 ### Fixed
 
 - The farm briefing no longer counts wild spring onions and ginger as crops, so a new farm shows none ready to harvest.
+- The facing lock badge moves below the toolbar when the toolbar is at the top of the screen and would cover the held direction.
 
 ## [1.1.1] - 2026-12-23
 
