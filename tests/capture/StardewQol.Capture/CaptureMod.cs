@@ -286,7 +286,7 @@ public sealed class CaptureMod : Mod
                 this.TriggerCommand("reminder_list");
                 this.TriggerCommand("reminder_remove 1");
                 this.TriggerCommand("world_info");
-                this.Check("wild spring onion is ripe", this.GrowWildSpringOnion().readyForHarvest());
+                this.Check("wild spring onion is ripe", this.GrowWildForage().readyForHarvest());
                 this.TriggerCommand("briefing");
                 this.step = 6;
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
@@ -329,14 +329,19 @@ public sealed class CaptureMod : Mod
         }
     }
 
-    /// <summary>Grows a wild spring onion as Stardew spawns them, since a new world may have none.</summary>
-    private HoeDirt GrowWildSpringOnion()
+    /// <summary>
+    /// Grows a ripe spring onion and a dry ginger root as Stardew spawns them, since a new world may have none.
+    /// Returns the onion's soil.
+    /// </summary>
+    private HoeDirt GrowWildForage()
     {
         GameLocation forest = Game1.getLocationFromName("Forest");
-        Vector2 tile = this.FindOpenArea(forest, 1, 1).ToVector2();
-        var dirt = new HoeDirt(0, new Crop(true, Crop.forageCrop_springOnionID, (int)tile.X, (int)tile.Y, forest));
-        forest.terrainFeatures[tile] = dirt;
-        return dirt;
+        Vector2 tile = this.FindOpenArea(forest, 2, 1).ToVector2();
+        Vector2 next = tile + new Vector2(1, 0);
+        var onion = new HoeDirt(0, new Crop(true, Crop.forageCrop_springOnionID, (int)tile.X, (int)tile.Y, forest));
+        forest.terrainFeatures[tile] = onion;
+        forest.terrainFeatures[next] = new HoeDirt(0, new Crop(true, Crop.forageCrop_gingerID, (int)next.X, (int)next.Y, forest));
+        return onion;
     }
 
     /// <summary>Plants a ripe parsnip in farm soil, a garden pot and the greenhouse, and dry wild seeds on the farm.</summary>
