@@ -195,7 +195,21 @@ public class FacingHudTests
     [InlineData(600, 1920, true, 112)]
     [InlineData(600, 1920, false, 16)]
     public void BadgeSitsBelowATopToolbarOnlyWhenItWouldBeCovered(int badgeWidth, int screenWidth, bool toolbarAtTop, int expected) =>
-        Assert.Equal(expected, FacingHud.BadgeY(badgeWidth, screenWidth, toolbarAtTop, toolbarTop: 8));
+        Assert.Equal(expected, FacingHud.BadgeY(badgeWidth, screenWidth, toolbarAtTop, toolbarTop: 8, floorNumberShown: false, worldToUiScale: 1f));
+
+    [Theory]
+    [InlineData(280, 1280, false, 1f, 90)]
+    [InlineData(280, 1280, true, 1f, 112)]
+    [InlineData(280, 1920, true, 1f, 90)]
+    [InlineData(280, 1280, true, 1.5f, 131)]
+    [InlineData(280, 1280, false, 0.625f, 60)]
+    public void BadgeSitsBelowAFloorNumberAndToolbarWhicheverIsLower(
+        int badgeWidth,
+        int screenWidth,
+        bool toolbarAtTop,
+        float worldToUiScale,
+        int expected) =>
+        Assert.Equal(expected, FacingHud.BadgeY(badgeWidth, screenWidth, toolbarAtTop, toolbarTop: 8, floorNumberShown: true, worldToUiScale));
 }
 
 public class FacingTextTests
