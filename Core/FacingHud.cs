@@ -10,33 +10,39 @@ public static class FacingHud
 
     public static bool ShouldShowToggleMessage(bool showHudMessages) => showHudMessages;
 
-    /// <summary>The badge's left margin and default top margin in UI pixels.</summary>
-    public const int BadgeMargin = 16;
+    // The badge's default distance from the top left corner, in UI pixels.
+    private const int BadgeMargin = 16;
+    private const int BadgeGap = 8;
 
     // The box vanilla's Toolbar.draw paints: 800x96, centred on the screen.
     private const int ToolbarWidth = 800;
     private const int ToolbarHeight = 96;
-    private const int BadgeGap = 8;
 
-    // Vanilla's floor number box spans y=4..72 in world pixels, with up to 10 px more for language fonts.
+    // Vanilla's floor number box in world pixels. It ends 32 px right of the text's own width, and at y=72 with up to
+    // 10 px more for language fonts.
+    private const int FloorNumberPadding = 32;
     private const int FloorNumberBottom = 82;
 
     /// <summary>
-    /// The badge's top edge in UI pixels: the screen margin, or just below a toolbar at the top of the screen that
-    /// would cover it, or just below a floor number when one is drawn, whichever is lower.
+    /// The badge's top left corner in UI pixels: the screen corner, or beside the floor number when one is drawn there.
+    /// When a toolbar at the top of the screen would cover that, it is below the toolbar and the floor number instead.
     /// </summary>
-    public static int BadgeY(
+    /// <param name="floorNumberWidth">The floor number's text width in world pixels, or null when none is drawn.</param>
+    public static (int X, int Y) BadgePosition(
         int badgeWidth,
         int screenWidth,
         bool toolbarAtTop,
         int toolbarTop,
-        bool floorNumberShown,
+        int? floorNumberWidth,
         float worldToUiScale)
     {
-        bool covered = toolbarAtTop && BadgeMargin + badgeWidth > (screenWidth - ToolbarWidth) / 2;
-        int y = covered ? toolbarTop + ToolbarHeight + BadgeGap : BadgeMargin;
-        if (floorNumberShown)
-            y = Math.Max(y, (int)Math.Ceiling(FloorNumberBottom * worldToUiScale) + BadgeGap);
-        return y;
+        int ClearOf(int worldPixels) => (int)Math.Ceiling(worldPixels * worldToUiScale) + BadgeGap;
+
+        int x = floorNumberWidth is int width ? Math.Max(BadgeMargin, ClearOf(width + FloorNumberPadding)) : BadgeMargin;
+        if (!toolbarAtTop || x + badgeWidth <= (screenWidth - ToolbarWidth) / 2)
+            return (x, BadgeMargin);
+
+        int y = toolbarTop + ToolbarHeight + BadgeGap;
+        return (BadgeMargin, floorNumberWidth is null ? y : Math.Max(y, ClearOf(FloorNumberBottom)));
     }
 }

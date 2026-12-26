@@ -194,22 +194,22 @@ public class FacingHudTests
     [InlineData(280, 1920, true, 16)]
     [InlineData(600, 1920, true, 112)]
     [InlineData(600, 1920, false, 16)]
-    public void BadgeSitsBelowATopToolbarOnlyWhenItWouldBeCovered(int badgeWidth, int screenWidth, bool toolbarAtTop, int expected) =>
-        Assert.Equal(expected, FacingHud.BadgeY(badgeWidth, screenWidth, toolbarAtTop, toolbarTop: 8, floorNumberShown: false, worldToUiScale: 1f));
+    public void BadgeSitsBelowATopToolbarOnlyWhenItWouldBeCovered(int badgeWidth, int screenWidth, bool toolbarAtTop, int expectedY) =>
+        Assert.Equal((16, expectedY), FacingHud.BadgePosition(badgeWidth, screenWidth, toolbarAtTop, toolbarTop: 8, floorNumberWidth: null, worldToUiScale: 1f));
 
     [Theory]
-    [InlineData(280, 1280, false, 1f, 90)]
-    [InlineData(280, 1280, true, 1f, 112)]
-    [InlineData(280, 1920, true, 1f, 90)]
-    [InlineData(280, 1280, true, 1.5f, 131)]
-    [InlineData(280, 1280, false, 0.625f, 60)]
-    public void BadgeSitsBelowAFloorNumberAndToolbarWhicheverIsLower(
-        int badgeWidth,
+    [InlineData(1280, false, 1f, 80, 16)]
+    [InlineData(1280, false, 2f, 152, 16)]
+    [InlineData(1920, true, 1f, 80, 16)]
+    [InlineData(1280, true, 1f, 16, 112)]
+    [InlineData(1280, true, 1.5f, 16, 131)]
+    public void BadgeSitsBesideAFloorNumberOrBelowItAndACoveringToolbar(
         int screenWidth,
         bool toolbarAtTop,
         float worldToUiScale,
-        int expected) =>
-        Assert.Equal(expected, FacingHud.BadgeY(badgeWidth, screenWidth, toolbarAtTop, toolbarTop: 8, floorNumberShown: true, worldToUiScale));
+        int expectedX,
+        int expectedY) =>
+        Assert.Equal((expectedX, expectedY), FacingHud.BadgePosition(280, screenWidth, toolbarAtTop, toolbarTop: 8, floorNumberWidth: 40, worldToUiScale));
 }
 
 public class FacingTextTests
