@@ -174,7 +174,7 @@ internal sealed class FacingFeature
             Game1.uiViewport.Width,
             ToolbarIsAtTop(),
             Utility.makeSafeMarginY(8),
-            FloorNumber() is int floor ? SpriteText.getWidthOfString(floor.ToString()) : null,
+            FloorNumberRight(),
             Game1.options.zoomLevel / Game1.options.uiScale);
 
         // The same parchment box vanilla uses for tooltips, with the held direction as a vanilla arrow.
@@ -191,13 +191,17 @@ internal sealed class FacingFeature
         !Game1.options.pinToolbarToggle
         && Game1.GlobalToLocal(Game1.viewport, Game1.player.StandingPixel.ToVector2()).Y > Game1.viewport.Height / 2 + 64;
 
-    /// <summary>The floor number vanilla draws at the top left of the current location, or null when it draws none.</summary>
-    private static int? FloorNumber() =>
+    /// <summary>
+    /// The right edge, in world pixels, of the floor number vanilla draws at the top left, or null when it draws none.
+    /// The number's box ends 32 px past its text width; on infested floors a pulsing monster icon ends 36 px further.
+    /// </summary>
+    private static int? FloorNumberRight() =>
         Game1.currentLocation switch
         {
             MineShaft mine when !mine.isSideBranch() =>
-                mine.getMineArea() == MineShaft.desertArea ? mine.mineLevel - MineShaft.bottomOfMineLevel : mine.mineLevel,
-            VolcanoDungeon volcano when volcano.level.Value > 0 => volcano.level.Value,
+                SpriteText.getWidthOfString((mine.getMineArea() == MineShaft.desertArea ? mine.mineLevel - MineShaft.bottomOfMineLevel : mine.mineLevel).ToString())
+                + (mine.mustKillAllMonstersToAdvance() ? 68 : 32),
+            VolcanoDungeon volcano when volcano.level.Value > 0 => SpriteText.getWidthOfString(volcano.level.Value.ToString()) + 32,
             _ => null
         };
 
