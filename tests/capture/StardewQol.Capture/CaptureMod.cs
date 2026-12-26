@@ -10,6 +10,7 @@ using StardewModdingAPI.Events;
 using StardewQol.CaptureShared;
 using StardewValley;
 using StardewValley.Menus;
+using StardewValley.Objects;
 using StardewValley.TerrainFeatures;
 
 namespace StardewQol.Capture;
@@ -291,24 +292,92 @@ public sealed class CaptureMod : Mod
                 break;
             case 6:
                 this.Check("farm briefing opens", Game1.activeClickableMenu?.GetType().Name == "BriefingMenu", Game1.activeClickableMenu?.GetType().Name ?? "none");
+                int forage = CountReadyForageCrops();
+                this.Check("fresh world has ready forage crops", forage > 0, $"forage={forage}");
+                int ripe = this.BriefingFact("CropsRipe");
+                int withering = this.BriefingFact("CropsWithering");
+                int thirsty = this.BriefingFact("CropsToWater");
+                this.Check("briefing ignores forage crops", ripe == 0 && withering == 0 && thirsty == 0, $"ripe={ripe} withering={withering} thirsty={thirsty}");
                 this.CloseMenu();
+                this.PlantBriefingCrops();
+                this.TriggerCommand("briefing");
                 this.step = 7;
-                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(1);
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
                 break;
             case 7:
+                this.Check("farm briefing reopens after planting", Game1.activeClickableMenu?.GetType().Name == "BriefingMenu", Game1.activeClickableMenu?.GetType().Name ?? "none");
+                int planted = this.BriefingFact("CropsRipe");
+                this.Check("briefing counts farm, pot and greenhouse crops", planted == 3, $"ripe={planted}");
+                int growing = this.BriefingFact("CropsToWater");
+                this.Check("briefing counts planted wild seeds", growing == 1, $"thirsty={growing}");
+                this.CloseMenu();
+                this.step = 8;
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(1);
+                break;
+            case 8:
                 if (this.smokeFailed)
                 {
                     this.Monitor.Log("smoke failed", LogLevel.Error);
                     Environment.Exit(1);
                 }
                 this.Monitor.Log("smoke complete", LogLevel.Info);
-                this.step = 8;
+                this.step = 9;
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(2);
                 break;
-            case 8:
+            case 9:
                 Environment.Exit(0);
                 break;
         }
+    }
+
+    private static int CountReadyForageCrops()
+    {
+        int count = 0;
+        Utility.ForEachLocation(location =>
+        {
+            foreach (HoeDirt dirt in location.terrainFeatures.Values.OfType<HoeDirt>())
+            {
+                if (dirt.crop is { } crop && !crop.dead.Value && crop.forageCrop.Value && dirt.readyForHarvest())
+                    count++;
+            }
+            return true;
+        });
+        return count;
+    }
+
+    /// <summary>Plants a ripe parsnip in farm soil, a garden pot and the greenhouse, and dry wild seeds on the farm.</summary>
+    private void PlantBriefingCrops()
+    {
+        GameLocation farm = Game1.getFarm();
+        GameLocation greenhouse = Game1.getLocationFromName("Greenhouse");
+        Vector2 soil = this.FindOpenArea(farm, 3, 1).ToVector2();
+        farm.terrainFeatures[soil] = new HoeDirt(0, RipeParsnip(farm, soil));
+
+        Vector2 potTile = soil + new Vector2(1, 0);
+        var pot = new IndoorPot(potTile);
+        pot.hoeDirt.Value.crop = RipeParsnip(farm, potTile);
+        farm.objects[potTile] = pot;
+
+        Vector2 wild = soil + new Vector2(2, 0);
+        farm.terrainFeatures[wild] = new HoeDirt(0, new Crop("495", (int)wild.X, (int)wild.Y, farm));
+
+        var bed = new Vector2(8, 12);
+        greenhouse.terrainFeatures[bed] = new HoeDirt(0, RipeParsnip(greenhouse, bed));
+    }
+
+    private static Crop RipeParsnip(GameLocation location, Vector2 tile)
+    {
+        var crop = new Crop("472", (int)tile.X, (int)tile.Y, location);
+        crop.growCompletely();
+        return crop;
+    }
+
+    private int BriefingFact(string property)
+    {
+        FieldInfo? field = Game1.activeClickableMenu?.GetType().GetField("facts", BindingFlags.Instance | BindingFlags.NonPublic);
+        object? facts = field?.GetValue(Game1.activeClickableMenu);
+        PropertyInfo? prop = facts?.GetType().GetProperty(property, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+        return prop?.GetValue(facts) is int value ? value : -1;
     }
 
     private void Check(string name, bool condition, string? detail = null)

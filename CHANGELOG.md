@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- The farm briefing no longer counts wild spring onions and ginger as crops, so a new farm shows none ready to harvest.
+
 ## [1.1.1] - 2026-12-23
 
 ### Fixed

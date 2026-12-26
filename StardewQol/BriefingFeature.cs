@@ -100,7 +100,7 @@ internal sealed class BriefingFeature
                 .Concat(location.objects.Values.OfType<IndoorPot>().Select(pot => pot.hoeDirt.Value));
             foreach (HoeDirt dirt in dirts)
             {
-                if (dirt.crop is not { } crop || crop.dead.Value)
+                if (dirt.crop is not { } crop || crop.dead.Value || crop.forageCrop.Value)
                     continue;
                 bool isRipe = dirt.readyForHarvest();
                 var data = crop.GetData();
