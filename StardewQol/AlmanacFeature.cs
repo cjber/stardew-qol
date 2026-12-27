@@ -215,9 +215,11 @@ internal sealed class AlmanacFeature
         {
             if (upperRightCloseButton is null)
                 return;
+            // The native 12px sprite grows from 4x to 4.5x on hover. Leave one game pixel on each side.
+            const int margin = Game1.pixelZoom;
             var bounds = upperRightCloseButton.bounds;
-            bounds.X = Math.Clamp(xPositionOnScreen + width - 36, 0, Math.Max(0, Game1.uiViewport.Width - bounds.Width));
-            bounds.Y = Math.Clamp(yPositionOnScreen - 8, 0, Math.Max(0, Game1.uiViewport.Height - bounds.Height));
+            bounds.X = Math.Clamp(xPositionOnScreen + width - 36, margin, Math.Max(margin, Game1.uiViewport.Width - bounds.Width - margin));
+            bounds.Y = Math.Clamp(yPositionOnScreen - 8, margin, Math.Max(margin, Game1.uiViewport.Height - bounds.Height - margin));
             upperRightCloseButton.bounds = bounds;
         }
     }
