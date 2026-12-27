@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using HarmonyLib;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
@@ -192,7 +193,33 @@ internal sealed class AlmanacFeature
         if (!Config.Enabled || CurrentPlayer() is null)
             return;
         Game1.playSound("bigSelect");
-        Game1.activeClickableMenu = new LetterViewerMenu(WorldInfo.LetterText(CurrentFacts(), Strings()));
+        Game1.activeClickableMenu = new AlmanacLetterMenu(WorldInfo.LetterText(CurrentFacts(), Strings()));
+    }
+
+    /// <summary>The vanilla letter page with its close button kept inside the UI viewport.</summary>
+    private sealed class AlmanacLetterMenu : LetterViewerMenu
+    {
+        public AlmanacLetterMenu(string text)
+            : base(text)
+        {
+            this.FitCloseButton();
+        }
+
+        public override void gameWindowSizeChanged(Rectangle oldBounds, Rectangle newBounds)
+        {
+            base.gameWindowSizeChanged(oldBounds, newBounds);
+            this.FitCloseButton();
+        }
+
+        private void FitCloseButton()
+        {
+            if (upperRightCloseButton is null)
+                return;
+            var bounds = upperRightCloseButton.bounds;
+            bounds.X = Math.Clamp(xPositionOnScreen + width - 36, 0, Math.Max(0, Game1.uiViewport.Width - bounds.Width));
+            bounds.Y = Math.Clamp(yPositionOnScreen - 8, 0, Math.Max(0, Game1.uiViewport.Height - bounds.Height));
+            upperRightCloseButton.bounds = bounds;
+        }
     }
 
     private void CopySeed()

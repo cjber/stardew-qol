@@ -8,6 +8,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- The World Almanac page's close button stays fully visible at 1280 pixels wide and after resizing the window.
 - The farm briefing no longer counts wild spring onions and ginger as crops, so a new farm shows none ready to harvest.
 - The facing lock badge moves below the toolbar when the toolbar is at the top of the screen and would cover the held direction.
 - The facing lock badge no longer covers the floor number in the mines and the volcano.
