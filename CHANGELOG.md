@@ -12,6 +12,7 @@ All notable changes to this project are documented here. The format follows
 - The farm briefing no longer counts wild spring onions and ginger as crops, so a new farm shows none ready to harvest.
 - The facing lock badge moves below the toolbar when the toolbar is at the top of the screen and would cover the held direction.
 - The facing lock badge no longer covers the floor number in the mines and the volcano.
+- The facing lock badge moves beside the movement tutorial while the tutorial is on screen.
 
 ## [1.1.1] - 2026-12-23
 
