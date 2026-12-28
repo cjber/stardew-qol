@@ -171,11 +171,13 @@ internal sealed class FacingFeature
         int width = pad * 2 + arrowWidth + 12 + (int)textSize.X;
         (int x, int y) = FacingHud.BadgePosition(
             width,
+            height,
             Game1.uiViewport.Width,
             ToolbarIsAtTop(),
             Utility.makeSafeMarginY(8),
             FloorNumberRight(),
-            Game1.options.zoomLevel / Game1.options.uiScale);
+            Game1.options.zoomLevel / Game1.options.uiScale,
+            TutorialBounds());
 
         // The same parchment box vanilla uses for tooltips, with the held direction as a vanilla arrow.
         IClickableMenu.drawTextureBox(e.SpriteBatch, Game1.menuTexture, new Rectangle(0, 256, 60, 60), x, y, width, height, Color.White);
@@ -190,6 +192,20 @@ internal sealed class FacingFeature
     private static bool ToolbarIsAtTop() =>
         !Game1.options.pinToolbarToggle
         && Game1.GlobalToLocal(Game1.viewport, Game1.player.StandingPixel.ToVector2()).Y > Game1.viewport.Height / 2 + 64;
+
+    /// <summary>
+    /// The bounds in UI pixels of the active movement tutorial, or null when none is drawn. The bounds come from the
+    /// base menu fields because ButtonTutorialMenu hides width and height with the unscaled sprite constants.
+    /// </summary>
+    private static (int X, int Y, int Width, int Height)? TutorialBounds()
+    {
+        foreach (IClickableMenu menu in Game1.onScreenMenus)
+        {
+            if (menu is ButtonTutorialMenu && !menu.destroy)
+                return (menu.xPositionOnScreen, menu.yPositionOnScreen, menu.width, menu.height);
+        }
+        return null;
+    }
 
     /// <summary>
     /// The right edge, in world pixels, of the floor number vanilla draws at the top left, or null when it draws none.

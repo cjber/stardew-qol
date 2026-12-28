@@ -195,7 +195,7 @@ public class FacingHudTests
     [InlineData(600, 1920, true, 112)]
     [InlineData(600, 1920, false, 16)]
     public void BadgeSitsBelowATopToolbarOnlyWhenItWouldBeCovered(int badgeWidth, int screenWidth, bool toolbarAtTop, int expectedY) =>
-        Assert.Equal((16, expectedY), FacingHud.BadgePosition(badgeWidth, screenWidth, toolbarAtTop, toolbarTop: 8, floorNumberRight: null, worldToUiScale: 1f));
+        Assert.Equal((16, expectedY), FacingHud.BadgePosition(badgeWidth, 80, screenWidth, toolbarAtTop, toolbarTop: 8, floorNumberRight: null, worldToUiScale: 1f));
 
     [Theory]
     [InlineData(1280, false, 1f, 80, 16)]
@@ -209,7 +209,41 @@ public class FacingHudTests
         float worldToUiScale,
         int expectedX,
         int expectedY) =>
-        Assert.Equal((expectedX, expectedY), FacingHud.BadgePosition(280, screenWidth, toolbarAtTop, toolbarTop: 8, floorNumberRight: 72, worldToUiScale));
+        Assert.Equal((expectedX, expectedY), FacingHud.BadgePosition(280, 80, screenWidth, toolbarAtTop, toolbarTop: 8, floorNumberRight: 72, worldToUiScale));
+
+    [Theory]
+    [InlineData(1280, 142)]
+    [InlineData(1440, 70)] // Moving right on the top row would put the badge under the toolbar.
+    public void BadgeClearsBothTheMovementTutorialAndTheToolbar(int screenWidth, int tutorialTop)
+    {
+        Assert.Equal(
+            (176, 112),
+            FacingHud.BadgePosition(280, 80, screenWidth, toolbarAtTop: true, toolbarTop: 8, floorNumberRight: null, worldToUiScale: 1f,
+                tutorialBounds: (0, tutorialTop, 168, 436)));
+    }
+
+    [Theory]
+    [InlineData(-168, 16)]
+    [InlineData(-152, 16)]
+    [InlineData(-151, 25)]
+    [InlineData(-100, 76)]
+    [InlineData(0, 176)]
+    public void BadgeClearsTheTutorialAcrossItsFullWidthWhileSliding(int tutorialX, int expectedX)
+    {
+        Assert.Equal(
+            (expectedX, 112),
+            FacingHud.BadgePosition(280, 80, 1280, toolbarAtTop: true, toolbarTop: 8, floorNumberRight: null, worldToUiScale: 1f,
+                tutorialBounds: (tutorialX, 142, 168, 436)));
+    }
+
+    [Fact]
+    public void BadgePlacementIsUnchangedWithoutATutorialCollision()
+    {
+        Assert.Equal(
+            (16, 16),
+            FacingHud.BadgePosition(280, 80, 1280, toolbarAtTop: false, toolbarTop: 8, floorNumberRight: null, worldToUiScale: 1f,
+                tutorialBounds: (0, 142, 168, 436)));
+    }
 }
 
 public class FacingTextTests
