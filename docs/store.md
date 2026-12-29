@@ -2,7 +2,7 @@
 
 Seven small helpers for Stardew Valley 1.6.15 in one mod: a farm briefing page, dated reminders, a facing lock, a World Almanac, a Spirit's Eve candy hunt, co-op wedding guests and a scanner for obsolete mods. Each has its own key and its own off switch.
 
-![The farmer stands beside Pam after giving her a treat in the town square at dusk](https://raw.githubusercontent.com/cjber/stardew-qol/main/docs/screenshots/candy-lead.png)
+![The farmer stands beside a villager after delivering a treat in the town square at dusk](https://raw.githubusercontent.com/cjber/stardew-qol/main/docs/screenshots/candy-lead.png)
 
 ## Farm briefing
 
