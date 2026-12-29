@@ -9,7 +9,7 @@
 <a href="https://github.com/cjber/stardew-qol/releases/latest"><img src="https://img.shields.io/github/v/release/cjber/stardew-qol" alt="Latest release"></a>
 </p>
 
-![The farmer hands a villager the treat they wished for on the town square at dusk, with the candy hunt panel above](docs/screenshots/candy-lead.png)
+![The farmer stands beside Pam after giving her a treat in the town square at dusk](docs/screenshots/candy-lead.png)
 
 Trick-or-Treat Candy Hunt: find each villager the treat they wish for before the clock runs out.
 

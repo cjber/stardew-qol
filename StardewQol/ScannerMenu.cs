@@ -168,34 +168,41 @@ internal sealed class ScannerMenu : IClickableMenu
 
         this.removeButtons.Clear();
         int rowY = y + RowsTop;
+        int rowLeft = x + Pad;
         int rowW = w - Pad * 2 - ArrowColumn;
-        int textW = rowW - 240;
+        string removeLabel = this.scanner.Translate(ScannerText.ButtonRemove);
+        string movedLabel = this.scanner.Translate(ScannerText.ResultMoved);
+        string failedLabel = this.scanner.Translate(ScannerText.ResultFailed);
+        int buttonW = MenuLayout.ScannerRowButtonWidth(
+            Game1.smallFont.MeasureString(removeLabel).X,
+            Game1.smallFont.MeasureString(movedLabel).X,
+            Game1.smallFont.MeasureString(failedLabel).X);
+        int buttonX = MenuLayout.ScannerRowButtonX(rowLeft, rowW, buttonW);
+        int textW = MenuLayout.ScannerRowTextWidth(rowW, buttonW);
         Finding? hovered = null;
         foreach (Finding f in this.findings.Skip(this.scroll).Take(this.VisibleRows))
         {
-            if (new Rectangle(x + Pad, rowY, textW, RowHeight - 8).Contains(Game1.getMouseX(), Game1.getMouseY()))
+            if (new Rectangle(rowLeft, rowY, textW, RowHeight - 8).Contains(Game1.getMouseX(), Game1.getMouseY()))
                 hovered = f;
-            drawTextureBox(b, Game1.mouseCursors, new Rectangle(384, 373, 18, 18), x + Pad - 12, rowY, rowW + 12, RowHeight - 8, Color.White, 4f, drawShadow: false);
+            drawTextureBox(b, Game1.mouseCursors, new Rectangle(384, 373, 18, 18), rowLeft - 12, rowY, rowW + 12, RowHeight - 8, Color.White, 4f, drawShadow: false);
 
             string kindLabel = this.scanner.KindLabel(f.Kind);
             string tag = $"[{kindLabel}]";
-            Utility.drawTextWithShadow(b, tag, Game1.smallFont, new Vector2(x + Pad + 16, rowY + 20), KindColor(f.Kind));
+            Utility.drawTextWithShadow(b, tag, Game1.smallFont, new Vector2(rowLeft + 16, rowY + 20), KindColor(f.Kind));
             float tagW = Game1.smallFont.MeasureString(tag + " ").X;
             string title = Fit($"{f.Mod.Label}  (Mods/{f.Mod.RelativePath})", textW - (int)tagW);
-            Utility.drawTextWithShadow(b, title, Game1.smallFont, new Vector2(x + Pad + 16 + tagW, rowY + 20), Game1.textColor);
+            Utility.drawTextWithShadow(b, title, Game1.smallFont, new Vector2(rowLeft + 16 + tagW, rowY + 20), Game1.textColor);
             // The reason wraps onto two lines so SMAPI's full sentence stays readable; Fit only trims a third line.
             string[] reason = Game1.parseText(f.Reason, Game1.smallFont, textW).Split('\n', StringSplitOptions.RemoveEmptyEntries);
             for (int line = 0; line < Math.Min(2, reason.Length); line++)
             {
                 string text = line == 1 && reason.Length > 2 ? Fit(string.Join(" ", reason.Skip(1)), textW) : reason[line];
-                Utility.drawTextWithShadow(b, text, Game1.smallFont, new Vector2(x + Pad + 16, rowY + 52 + line * 30), Game1.textColor * 0.8f);
+                Utility.drawTextWithShadow(b, text, Game1.smallFont, new Vector2(rowLeft + 16, rowY + 52 + line * 30), Game1.textColor * 0.8f);
             }
 
-            var button = new Rectangle(x + Pad + rowW - 212, rowY + 38, 180, 60);
+            var button = new Rectangle(buttonX, rowY + 38, buttonW, 60);
             bool done = this.results.TryGetValue(f, out bool movedOk);
-            string buttonLabel = done
-                ? this.scanner.Translate(movedOk ? ScannerText.ResultMoved : ScannerText.ResultFailed)
-                : this.scanner.Translate(ScannerText.ButtonRemove);
+            string buttonLabel = done ? (movedOk ? movedLabel : failedLabel) : removeLabel;
             DrawButton(b, button, buttonLabel, enabled: !done);
             if (!done)
                 this.removeButtons.Add((button, f));

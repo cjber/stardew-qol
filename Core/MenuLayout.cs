@@ -18,5 +18,18 @@ public static class MenuLayout
         buttonX - (int)Math.Ceiling(labelWidth) - 5;
 
     public static int RescanWidth(float labelWidth) =>
+        ScannerButtonWidth(labelWidth);
+
+    // Row action and result buttons share one width across Remove, Moved and Failed so states stay aligned.
+    public static int ScannerRowButtonWidth(float removeWidth, float movedWidth, float failedWidth) =>
+        ScannerButtonWidth(Math.Max(removeWidth, Math.Max(movedWidth, failedWidth)));
+
+    public static int ScannerRowButtonX(int rowLeft, int rowWidth, int buttonWidth) =>
+        rowLeft + rowWidth - buttonWidth - 32;
+
+    public static int ScannerRowTextWidth(int rowWidth, int buttonWidth) =>
+        Math.Max(0, rowWidth - buttonWidth - 60);
+
+    private static int ScannerButtonWidth(float labelWidth) =>
         Math.Max(180, (int)Math.Ceiling(labelWidth) + 40);
 }
