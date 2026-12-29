@@ -137,7 +137,7 @@ run_game() {
   exec 3>"$fifo"
 
   local win="" candidate
-  for _ in $(seq 1 60); do
+  for _ in $(seq 1 240); do
     candidate=$(xdotool search --onlyvisible --name 'Stardew Valley' 2>/dev/null | head -1 || true)
     if [ -n "$candidate" ] \
       && xdotool windowmove "$candidate" 0 0 2>/dev/null \
@@ -158,7 +158,7 @@ run_game() {
   # Park the pointer on the empty left edge: nothing there shows a hover tooltip or the energy readout.
   xdotool mousemove 4 450 2>/dev/null || true
 
-  for _ in $(seq 1 400); do
+  for _ in $(seq 1 900); do
     if grep -q "capture complete" "$log" 2>/dev/null; then break; fi
     if ! kill -0 "$game_pid" 2>/dev/null; then break; fi
     sleep 1
@@ -221,7 +221,7 @@ setsid xvfb-run -n $((300 + RANDOM % 600)) -a -s "-screen 0 $SCREEN" env \
   "$GAME_PATH/StardewModdingAPI" --mods-path "$MODS" < "$fifo" > "$HOST_LOG" 2>&1 &
 game_pid=$!
 exec 3>"$fifo"
-for _ in $(seq 1 120); do
+for _ in $(seq 1 600); do
   if grep -q "hosted world ready" "$HOST_LOG" 2>/dev/null; then break; fi
   if ! kill -0 "$game_pid" 2>/dev/null; then break; fi
   sleep 1
@@ -237,7 +237,7 @@ setsid xvfb-run -n $((300 + RANDOM % 600)) -a -s "-screen 0 $SCREEN" env \
   SQ_WEDDING_ROLE=farm SQ_WEDDING_OUT="$SHOTS" \
   "$GAME_PATH/StardewModdingAPI" --mods-path "$MODS" < "$fifo" > "$FARM_LOG" 2>&1 &
 farm_pid=$!
-for _ in $(seq 1 180); do
+for _ in $(seq 1 600); do
   if grep -q "capture complete" "$HOST_LOG" 2>/dev/null; then break; fi
   if grep -q "wedding ended before all captures" "$HOST_LOG" 2>/dev/null; then break; fi
   if ! kill -0 "$game_pid" 2>/dev/null || ! kill -0 "$farm_pid" 2>/dev/null; then break; fi
