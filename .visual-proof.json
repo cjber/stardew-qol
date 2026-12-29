@@ -1,27 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "cc6b9d197dc8ecd4e767f73aedd05cc8d686fc7e449445055543a320619586ee",
+  "input_digest": "5f93d2fe199650ee81ab1c95d861ca7714f6f6775297cce6410624b7e170192e",
   "digest_scheme": 4,
-  "source_commit": "2c4283940a53e508be893bf8b0153169c459263b",
+  "source_commit": "0e21d5c70d2867c7b120af9da4c2df4c47715d45",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-28T01:50:39Z"
+    "finished_at": "2026-12-29T23:07:40Z"
   },
   "review": {
     "reviewer": "model:gpt-6",
-    "reviewed_at": "2026-12-28T01:52:48Z",
+    "reviewed_at": "2026-12-29T23:10:53Z",
     "coverage": {
       "verdict": "pass",
-      "note": "The gallery shows all seven features, including the hunt stages, both reminder views and the co-op ceremony, plus configuration."
+      "note": "All seven features covered from the hunt through configuration."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/candy-finale.png",
       "kind": "capture",
-      "sha256": "a8ad5d514fc28e54cadefb9e80cb98bf90ff29e4069a694cb26c014be3109ce1",
+      "sha256": "9722523b094122604f5f8757e7394ad96245fc6fd4358959c875fdb4fe0f7ee3",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -32,12 +32,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The east arrow points to the Great Pumpkin in the junkyard with 0:40 left."
+      "note": "Pumpkin visible east of the farmer."
     },
     {
       "path": "docs/screenshots/candy-hunt-hud.png",
       "kind": "capture",
-      "sha256": "ab2dcf05f8ff2375cb11a04f96b780bf562de4f9c668f54524ef8be82b3fcad4",
+      "sha256": "3a07ffe49fa1d7707842d0bf564f0f5b0a2bb58f087bbffb03963c974a182aa2",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -48,12 +48,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The river view shows 3/6 and the completed Pierre wish."
+      "note": "Three of six candies and three wishes read clearly."
     },
     {
       "path": "docs/screenshots/candy-lead.png",
       "kind": "capture",
-      "sha256": "5361bc5b35f1434a65002e207a1618dde44edfcf9245ffd498cddafaeaf835e5",
+      "sha256": "33ee5890884a7d442deebf438e8ba6b8e5abae19ef4801c0d6d8d8a302830221",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -64,12 +64,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The lit pumpkin stands out near Lewis and the dusk HUD reads 3/6."
+      "note": "Dusk frames Lewis beside the farmer with a completed wish, stronger than the daytime counter."
     },
     {
       "path": "docs/screenshots/candy-villager-wish.png",
       "kind": "capture",
-      "sha256": "87f642fec0e11865bf7db44b78c9fdaf717c9b5e1a03bca724b389333c29646b",
+      "sha256": "46935176bfc58e29e3d2f4e90e98bf8f19a5a17a4c92d3cf3df32223ef3e0cb2",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -80,12 +80,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Pierre and the Pink Cake request are legible together."
+      "note": "Pierre asks for Pumpkin Pie in the dialogue."
     },
     {
       "path": "docs/screenshots/facing-lock.png",
       "kind": "capture",
-      "sha256": "98d0231a3972fd822677f28c12b86d8f3bdce8c1af10779365f94a63c7e3bf36",
+      "sha256": "1c176cbcea7caf8c17c53018dea05ee68e19f227a74a8ecf225f349b592acb27",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -96,12 +96,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The upward arrow clears the watering player and bottom toolbar."
+      "note": "Upward facing badge visible."
     },
     {
       "path": "docs/screenshots/farm-briefing.png",
       "kind": "capture",
-      "sha256": "d88d272a3cdb1376173eb04e073b81adae0c2b5e33f3b0f402838268cff52808",
+      "sha256": "a475c884722ba2b20f0b8c176c9fa7d3101fac987a09a4fb057cbbf4ba15545c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -112,12 +112,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Fall 22 weather, town news, crops and reminders fit in two columns."
+      "note": "Both columns fit with a wrapped crop warning."
     },
     {
       "path": "docs/screenshots/gmcm-settings.png",
       "kind": "capture",
-      "sha256": "be72ba2fa6fff8149fb83103a1e93d2f2fea371e6332f00e44ddbe9983c5349f",
+      "sha256": "516f19fc94dfc688e439f414c4dfb06d96bc3b0fe6616a4ad46e782067c0cde8",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -128,12 +128,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The F7, F8 and LeftStick bindings and toggles have separate rows."
+      "note": "F7, F8 and LeftStick legible."
     },
     {
       "path": "docs/screenshots/obsolete-scanner.png",
       "kind": "capture",
-      "sha256": "d1168f3b5928b2c50b7ea1354fac2e98dd7ffc35397bbbda0a9701be579e7690",
+      "sha256": "03e0e1cda865ca326265366bb758cdc6b547be3a0b80f8f084205885a36f586e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -144,12 +144,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "All four mod names, removal reasons and buttons fit."
+      "note": "All four entries readable. Back sits over the frame, clear of content."
     },
     {
       "path": "docs/screenshots/reminder-popup.png",
       "kind": "capture",
-      "sha256": "af6728ee7ebf8a749bdacce301544fda5df65d8ddde1bac6062ef2d8a41b8c71",
+      "sha256": "6d108a4b6d17ad89ed4231887457e8880694870e868f26dd37cfbe960e597409",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -160,12 +160,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Both lines of the harvest reminder are readable by the river."
+      "note": "Time and message agree at 10:20 am."
     },
     {
       "path": "docs/screenshots/reminders-menu.png",
       "kind": "capture",
-      "sha256": "d3d8bedb9387fb701572c60aaf02d825bbd1459ad9e58fd99eba5c81406429cc",
+      "sha256": "7626f035509620693a6488c7919e686a6da6205e5ff0ade7b3d9c466648b7cd3",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -176,12 +176,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The repeat picker and four dated entries have room."
+      "note": "Four dated reminders fit."
     },
     {
       "path": "docs/screenshots/wedding-guests.png",
       "kind": "capture",
-      "sha256": "cf74b4f99386603ada845fc1afe8a6f62b4ced1afdb06a67ff31c0b60825d86a",
+      "sha256": "ce58ca39e5d7552e4a7a47778788074ba52548e667681da3d418d07731c00bcd",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -192,12 +192,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Ada and Bo are framed by the guests and pink arch in the LAN ceremony."
+      "note": "Altar and guests in frame."
     },
     {
       "path": "docs/screenshots/world-almanac.png",
       "kind": "capture",
-      "sha256": "76be7bdc0966e6b8a9f12432cda9f116fcb360cbe01739eb8628dece80084759",
+      "sha256": "8f98273b618766ce0fb3b912aa2001ec05cababc66988241258e4135c52956a7",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -208,7 +208,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Juniper farm, seed 424242 and the options clear the close button."
+      "note": "Seed and options readable."
     },
     {
       "path": "media/icon-400.png",
@@ -217,7 +217,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "The green book and gold star stand out against pale blue."
+      "note": "Book and star distinct at thumbnail size."
     }
   ]
 }
