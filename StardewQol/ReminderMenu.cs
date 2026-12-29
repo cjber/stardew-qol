@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -44,7 +45,9 @@ internal sealed class ReminderMenu : IClickableMenu
     private List<(Reminder Reminder, GameDate Next)> upcoming = new();
 
     private const int StepperSpan = 200;
-    private const int RepeatSpan = 330;
+    private const int LabelInset = 60;
+    private readonly int repeatX;
+    private readonly int repeatSpan;
     private int SeasonX => xPositionOnScreen + 200;
     private int DayX => xPositionOnScreen + 480;
     private int YearX => xPositionOnScreen + 760;
@@ -81,7 +84,10 @@ internal sealed class ReminderMenu : IClickableMenu
         AddStepper(SeasonX, DateRowY, d => season = (season + d + 4) % 4);
         AddStepper(DayX, DateRowY, d => day = (day - 1 + d + GameDate.DaysPerSeason) % GameDate.DaysPerSeason + 1);
         AddStepper(YearX, DateRowY, d => year = Math.Max(today.Year, year + d));
-        AddStepper(SeasonX, RepeatRowY, d => repeatIndex = Math.Clamp(repeatIndex + d, 0, RepeatOptions.Steps.Count - 1), RepeatSpan);
+        float repeatWidth = Game1.dialogueFont.MeasureString(mod.T("menu.repeat")).X;
+        repeatX = MenuLayout.RepeatArrowX(xPositionOnScreen + LabelInset, repeatWidth, SeasonX);
+        repeatSpan = MenuLayout.RepeatSpan(RepeatOptions.Steps.Max(days => Game1.dialogueFont.MeasureString(mod.Reminders.FormatRepeatLabel(days)).X));
+        AddStepper(repeatX, RepeatRowY, d => repeatIndex = Math.Clamp(repeatIndex + d, 0, RepeatOptions.Steps.Count - 1), repeatSpan);
 
         // Sit the close button on the box corner rather than above the title scroll.
         upperRightCloseButton.bounds.Y = yPositionOnScreen + 72;
@@ -100,14 +106,14 @@ internal sealed class ReminderMenu : IClickableMenu
     /// <summary>Adds a left and right arrow pair starting at <paramref name="x"/>; the value is drawn between them by <see cref="DrawStepperValue"/>.</summary>
     private void AddStepper(int x, int y, Action<int> step, int span = StepperSpan)
     {
-        steppers.Add((new ClickableTextureComponent(new Rectangle(x, y, 48, 44), Game1.mouseCursors, LeftArrowSource, 4f), () => step(-1)));
-        steppers.Add((new ClickableTextureComponent(new Rectangle(x + span, y, 48, 44), Game1.mouseCursors, RightArrowSource, 4f), () => step(1)));
+        steppers.Add((new ClickableTextureComponent(new Rectangle(x, y, MenuLayout.ArrowWidth, 44), Game1.mouseCursors, LeftArrowSource, 4f), () => step(-1)));
+        steppers.Add((new ClickableTextureComponent(new Rectangle(x + span, y, MenuLayout.ArrowWidth, 44), Game1.mouseCursors, RightArrowSource, 4f), () => step(1)));
     }
 
     private static void DrawStepperValue(SpriteBatch b, string text, int x, int y, int span = StepperSpan)
     {
         Vector2 size = Game1.dialogueFont.MeasureString(text);
-        float centerX = x + (span + 48) / 2f;
+        float centerX = x + (span + MenuLayout.ArrowWidth) / 2f;
         Utility.drawTextWithShadow(b, text, Game1.dialogueFont, new Vector2(centerX - size.X / 2, y - 4), Game1.textColor);
     }
 
@@ -229,7 +235,7 @@ internal sealed class ReminderMenu : IClickableMenu
         Game1.drawDialogueBox(xPositionOnScreen, yPositionOnScreen, width, height, false, true);
         SpriteText.drawStringWithScrollCenteredAt(b, mod.T("menu.title"), xPositionOnScreen + width / 2, yPositionOnScreen + 16);
 
-        int labelX = xPositionOnScreen + 60;
+        int labelX = xPositionOnScreen + LabelInset;
         DrawLabel(b, mod.T("menu.text"), labelX, textBox.Y + 8);
         textBox.Draw(b);
 
@@ -239,12 +245,14 @@ internal sealed class ReminderMenu : IClickableMenu
         DrawStepperValue(b, mod.T("menu.year", new { year }), YearX, DateRowY);
 
         DrawLabel(b, mod.T("menu.repeat"), labelX, RepeatRowY + 4);
-        DrawStepperValue(b, mod.Reminders.FormatRepeatLabel(RepeatOptions.Steps[repeatIndex]), SeasonX, RepeatRowY, RepeatSpan);
+        DrawStepperValue(b, mod.Reminders.FormatRepeatLabel(RepeatOptions.Steps[repeatIndex]), repeatX, RepeatRowY, repeatSpan);
 
         foreach (var (button, _) in steppers)
             button.draw(b);
         addButton.draw(b);
-        DrawLabel(b, mod.T("menu.add"), addButton.bounds.X - 70, addButton.bounds.Y + 12);
+        string add = mod.T("menu.add");
+        int addX = MenuLayout.AddLabelX(addButton.bounds.X, Game1.dialogueFont.MeasureString(add).X);
+        DrawLabel(b, add, addX, addButton.bounds.Y + 12);
 
         string header = mod.T("menu.upcoming", new { count = upcoming.Count });
         DrawLabel(b, header, labelX, ListTop - 40);

@@ -10,7 +10,7 @@ internal sealed class TestStrings : IWorldStrings
 
     private TestStrings(IReadOnlyDictionary<string, string> values) => this.values = values;
 
-    public static IReadOnlyDictionary<string, string> DefaultValues { get; } = LoadValues();
+    public static IReadOnlyDictionary<string, string> DefaultValues { get; } = LoadValues("default");
 
     public static TestStrings Default { get; } = new(DefaultValues);
 
@@ -24,11 +24,11 @@ internal sealed class TestStrings : IWorldStrings
 
     public string Get(string key) => values.TryGetValue(key, out var value) ? value : $"({key})";
 
-    private static IReadOnlyDictionary<string, string> LoadValues()
+    public static IReadOnlyDictionary<string, string> LoadValues(string locale)
     {
-        var path = Path.Combine(AppContext.BaseDirectory, "i18n", "default.json");
+        var path = Path.Combine(AppContext.BaseDirectory, "i18n", locale + ".json");
         using var stream = File.OpenRead(path);
         return JsonSerializer.Deserialize<Dictionary<string, string>>(stream)
-            ?? throw new InvalidOperationException("default.json is empty");
+            ?? throw new InvalidOperationException($"{locale}.json is empty");
     }
 }

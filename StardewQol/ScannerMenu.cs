@@ -53,7 +53,8 @@ internal sealed class ScannerMenu : IClickableMenu
 
         // Buttons sit bottom left: on the title screen the game draws its Back button bottom right.
         int by = this.yPositionOnScreen + h - 92;
-        this.rescanButton = new Rectangle(this.xPositionOnScreen + Pad, by, 180, 64);
+        float labelWidth = Game1.smallFont.MeasureString(this.scanner.Translate(ScannerText.ButtonRescan)).X;
+        this.rescanButton = new Rectangle(this.xPositionOnScreen + Pad, by, MenuLayout.RescanWidth(labelWidth), 64);
         this.removeAllButton = new Rectangle(this.rescanButton.Right + 20, by, 240, 64);
     }
 

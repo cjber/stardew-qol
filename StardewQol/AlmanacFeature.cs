@@ -273,6 +273,19 @@ internal sealed class AlmanacFeature
     private string FarmTypeDisplayName()
     {
         var key = Game1.GetFarmTypeKey();
+        if (FarmTypeName.BuiltInTooltipKey(Game1.whichFarm) is string tooltipKey)
+        {
+            // The English almanac uses the short name, e.g. "Standard" instead of "Standard Farm".
+            if (LocalizedContentManager.CurrentLanguageCode == LocalizedContentManager.LanguageCode.en)
+                return key;
+
+            string path = $@"Strings\UI:{tooltipKey}";
+            string? tooltip = Game1.content.LoadStringReturnNullIfNotFound(path, localeFallback: false);
+            if (string.IsNullOrWhiteSpace(tooltip))
+                mod.Monitor.Log($"Missing farm type translation '{path}' for '{LocalizedContentManager.CurrentLanguageString}'.", LogLevel.Warn);
+            return FarmTypeName.FromTooltip(tooltip, key);
+        }
+
         try
         {
             var farmType = DataLoader.AdditionalFarms(Game1.content)?.FirstOrDefault(t => t.Id == key);
