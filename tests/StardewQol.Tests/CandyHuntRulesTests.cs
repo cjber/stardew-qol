@@ -125,17 +125,6 @@ public class CandyHuntRulesTests
         Assert.Contains(CandyHuntRules.HideAreas, area => area.Contains(x, y));
     }
 
-    [Theory]
-    [InlineData(900, "9:00 AM")]
-    [InlineData(1200, "12:00 PM")]
-    [InlineData(1350, "1:50 PM")]
-    [InlineData(2300, "11:00 PM")]
-    [InlineData(2400, "12:00 AM")]
-    public void FormatsClockTimes(int time, string expected)
-    {
-        Assert.Equal(expected, CandyHuntRules.FormatClock(time));
-    }
-
     [Fact]
     public void EveryCandyTextKeyIsInDefaultJson()
     {

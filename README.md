@@ -9,7 +9,7 @@
 <a href="https://github.com/cjber/stardew-qol/releases/latest"><img src="https://img.shields.io/github/v/release/cjber/stardew-qol" alt="Latest release"></a>
 </p>
 
-![The farmer hands a villager the treat they wished for on the town square at dusk, with the candy hunt panel above](docs/screenshots/candy-lead.png)
+![The farmer stands beside a villager after delivering a treat in the town square at dusk](docs/screenshots/candy-lead.png)
 
 Trick-or-Treat Candy Hunt: find each villager the treat they wish for before the clock runs out.
 
@@ -232,6 +232,10 @@ The file has one section per feature:
 - `ObsoleteScanner.Enabled` switches the scanner window, launch log and commands off. `OpenMenuKey` opens the window, `LogFindingsOnLaunch` lists flagged mods in the SMAPI console at launch, and `OpenOnTitleWhenFound` opens the window once per launch on the title screen when something is flagged. `IgnoredMods` holds the unique IDs or Mods-relative folder paths to leave alone; change it with `obsolete_ignore` and `obsolete_unignore`, or edit the list by hand.
 
 Each feature has its own default keys, so they do not clash: F5 for the briefing, F7 for reminders, F8 for the facing lock, F6 and F9 for the World Almanac, and F10 for the scanner. Restart the game after changing an `Enabled` switch or editing the file by hand.
+
+## Languages
+
+The mod is available in English, French, German, Hungarian, Italian, Japanese, Korean, Brazilian Portuguese, Russian, Simplified Chinese, Spanish and Turkish. All languages except English are machine translated. Corrections are welcome.
 
 ## Compatibility
 

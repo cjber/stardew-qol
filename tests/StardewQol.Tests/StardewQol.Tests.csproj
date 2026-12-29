@@ -15,7 +15,7 @@
   <ItemGroup>
     <Compile Include="../../Core/*.cs" Link="Core/%(Filename)%(Extension)" />
     <Compile Include="../capture/Shared/CandyStaging.cs" Link="CaptureShared/CandyStaging.cs" />
-    <None Include="../../StardewQol/i18n/default.json" Link="i18n/default.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../StardewQol/i18n/default.json;../../StardewQol/i18n/de.json" Link="i18n/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="fixtures/**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

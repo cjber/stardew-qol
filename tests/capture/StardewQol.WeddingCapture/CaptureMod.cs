@@ -115,6 +115,7 @@ public sealed class CaptureMod : Mod
         if (!this.saveLoaded)
         {
             this.saveLoaded = true;
+            CaptureDisplay.Fill();
             this.Monitor.Log($"hosted world ready; location={Game1.currentLocation?.NameOrUniqueName} tile={Game1.player.TilePoint.X},{Game1.player.TilePoint.Y}", LogLevel.Info);
         }
 

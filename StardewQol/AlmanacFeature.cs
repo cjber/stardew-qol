@@ -52,7 +52,7 @@ internal sealed class AlmanacFeature
         helper.Events.GameLoop.ReturnedToTitle += (_, _) => pendingNewGame = null;
         helper.Events.Input.ButtonsChanged += OnButtonsChanged;
         helper.Events.Input.ButtonPressed += OnButtonPressed;
-        helper.ConsoleCommands.Add("world_info", "Print the world seed and advanced game options of the loaded save.", OnWorldInfoCommand);
+        helper.ConsoleCommands.Add("world_info", mod.T(TranslationKeys.CommandDescription), OnWorldInfoCommand);
     }
 
     internal void OnEnabledChanged()
@@ -234,7 +234,7 @@ internal sealed class AlmanacFeature
         }
         catch (Exception ex)
         {
-            mod.Monitor.Log($"Could not copy the world seed to the clipboard: {ex.Message}", LogLevel.Warn);
+            mod.Monitor.Log(mod.T(TranslationKeys.LogCopyFailed, new { error = ex.Message }), LogLevel.Warn);
         }
         Game1.addHUDMessage(new HUDMessage(WorldInfo.CopyMessage(copied, seed, Strings())) { noIcon = true });
         if (copied)
@@ -273,6 +273,19 @@ internal sealed class AlmanacFeature
     private string FarmTypeDisplayName()
     {
         var key = Game1.GetFarmTypeKey();
+        if (FarmTypeName.BuiltInTooltipKey(Game1.whichFarm) is string tooltipKey)
+        {
+            // The English almanac uses the short name, e.g. "Standard" instead of "Standard Farm".
+            if (LocalizedContentManager.CurrentLanguageCode == LocalizedContentManager.LanguageCode.en)
+                return key;
+
+            string path = $@"Strings\UI:{tooltipKey}";
+            string? tooltip = Game1.content.LoadStringReturnNullIfNotFound(path, localeFallback: false);
+            if (string.IsNullOrWhiteSpace(tooltip))
+                mod.Monitor.Log($"Missing farm type translation '{path}' for '{LocalizedContentManager.CurrentLanguageString}'.", LogLevel.Warn);
+            return FarmTypeName.FromTooltip(tooltip, key);
+        }
+
         try
         {
             var farmType = DataLoader.AdditionalFarms(Game1.content)?.FirstOrDefault(t => t.Id == key);

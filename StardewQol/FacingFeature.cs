@@ -58,7 +58,7 @@ internal sealed class FacingFeature
         helper.Events.Display.RenderingHud += OnRenderingHud;
         helper.ConsoleCommands.Add(
             "lockfacing",
-            "Toggle or set the facing-direction lock. Usage: lockfacing [on|off|toggle|status|up|right|down|left]",
+            mod.T(FacingText.CommandDescription),
             OnCommand);
     }
 

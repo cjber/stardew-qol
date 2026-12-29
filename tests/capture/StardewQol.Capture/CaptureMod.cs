@@ -62,6 +62,7 @@ public sealed class CaptureMod : Mod
         if (!this.saveLoaded && Context.IsWorldReady && Game1.activeClickableMenu is null)
         {
             this.saveLoaded = true;
+            CaptureDisplay.Fill();
             this.step = 0;
             this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(5);
             this.Monitor.Log($"world ready; location={Game1.currentLocation?.NameOrUniqueName} tile={Game1.player.TilePoint.X},{Game1.player.TilePoint.Y} date={Game1.currentSeason} {Game1.dayOfMonth}", LogLevel.Info);
@@ -101,6 +102,7 @@ public sealed class CaptureMod : Mod
         {
             // The intro logos hide the title menu and its scanner window until they finish.
             this.scannerSeenAt = DateTime.UtcNow;
+            CaptureDisplay.Fill();
             (Game1.activeClickableMenu as TitleMenu)?.skipToTitleButtons();
         }
         if (DateTime.UtcNow - this.scannerSeenAt < TimeSpan.FromSeconds(5))

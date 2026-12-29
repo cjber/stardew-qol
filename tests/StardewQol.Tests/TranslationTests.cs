@@ -6,6 +6,14 @@ using Xunit;
 public class TranslationTests
 {
     [Fact]
+    public void GermanRemixedValuesUseTheSameTerm()
+    {
+        var german = TestStrings.LoadValues("de");
+        Assert.Equal("Neu gemischt", german[TranslationKeys.ValueRemixed]);
+        Assert.Equal("Neu gemischt (erkannt)", german[TranslationKeys.ValueRemixedDetected]);
+    }
+
+    [Fact]
     public void DefaultFileDefinesEveryWorldTranslationKey()
     {
         foreach (var key in TranslationKeys.All)

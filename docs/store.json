@@ -17,7 +17,7 @@
     {
       "file": "docs/screenshots/reminder-popup.png",
       "title": "A reminder pops up in Cindersap Forest",
-      "description": "A dated reminder appears as a message box at the start of its day, once you can move."
+      "description": "A reminder appears in Cindersap Forest at 10:20 am."
     },
     {
       "file": "docs/screenshots/reminders-menu.png",
@@ -47,7 +47,7 @@
     {
       "file": "docs/screenshots/candy-villager-wish.png",
       "title": "A villager asks for a candy",
-      "description": "Hand a villager the candy they wished for to earn points and friendship."
+      "description": "A villager names the treat they want during the candy hunt."
     },
     {
       "file": "docs/screenshots/candy-finale.png",

@@ -3,6 +3,19 @@ namespace StardewQol.Core;
 /// <summary>Resolves farm type display names, including custom farm types from other mods.</summary>
 public static class FarmTypeName
 {
+    // CharacterCustomization.LoadFarmTypeData pairs these UI tooltips with Game1.whichFarm.
+    public static string? BuiltInTooltipKey(int farm) => farm switch
+    {
+        0 => "Character_FarmStandard",
+        1 => "Character_FarmFishing",
+        2 => "Character_FarmForaging",
+        3 => "Character_FarmMining",
+        4 => "Character_FarmCombat",
+        5 => "Character_FarmFourCorners",
+        6 => "Character_FarmBeach",
+        _ => null,
+    };
+
     /// <summary>Split a farm type tooltip path in the form <c>{asset name}:{key}</c>.</summary>
     public static bool TryParseTooltipPath(string? path, out string assetName, out string entryKey)
     {

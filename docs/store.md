@@ -2,7 +2,7 @@
 
 Seven small helpers for Stardew Valley 1.6.15 in one mod: a farm briefing page, dated reminders, a facing lock, a World Almanac, a Spirit's Eve candy hunt, co-op wedding guests and a scanner for obsolete mods. Each has its own key and its own off switch.
 
-![The farmer hands a villager the treat they wished for on the town square at dusk, with the candy hunt panel above](https://raw.githubusercontent.com/cjber/stardew-qol/main/docs/screenshots/candy-lead.png)
+![The farmer stands beside a villager after delivering a treat in the town square at dusk](https://raw.githubusercontent.com/cjber/stardew-qol/main/docs/screenshots/candy-lead.png)
 
 ## Farm briefing
 
@@ -101,6 +101,10 @@ The top of the settings page in Generic Mod Config Menu, showing the Reminders a
 - `ObsoleteScanner`: `Enabled`, `OpenMenuKey` (default `F10`), `LogFindingsOnLaunch` (default `true`), `OpenOnTitleWhenFound` (default `true`) and `IgnoredMods` (default empty).
 
 Restart the game after changing an `Enabled` switch or editing the file by hand.
+
+## Languages
+
+The mod is available in English, French, German, Hungarian, Italian, Japanese, Korean, Brazilian Portuguese, Russian, Simplified Chinese, Spanish and Turkish. All languages except English are machine translated. Corrections are welcome.
 
 ## Compatibility
 

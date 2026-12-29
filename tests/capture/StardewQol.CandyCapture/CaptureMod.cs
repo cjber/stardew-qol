@@ -83,6 +83,7 @@ public sealed class CaptureMod : Mod
         if (!this.saveLoaded && Context.IsWorldReady && Game1.activeClickableMenu is null && Game1.player is not null)
         {
             this.saveLoaded = true;
+            CaptureDisplay.Fill();
             this.step = 0;
             this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(4);
             this.Monitor.Log(

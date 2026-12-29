@@ -164,7 +164,16 @@ public class DetectorTests
     }
     """);
 
-    private static List<Finding> Detect(TempMods mods) => ObsoleteDetector.Detect(ModsFolderScanner.Scan(mods.Root), Db);
+    private static string Translate(string key, object? tokens)
+    {
+        string text = TestStrings.Default.Get(key);
+        if (tokens != null)
+            foreach (var field in tokens.GetType().GetProperties())
+                text = text.Replace("{{" + field.Name + "}}", field.GetValue(tokens)?.ToString());
+        return text;
+    }
+
+    private static List<Finding> Detect(TempMods mods) => ObsoleteDetector.Detect(ModsFolderScanner.Scan(mods.Root), Db, Translate);
 
     [Fact]
     public void Flags_obsolete_with_smapi_reason()
@@ -228,7 +237,7 @@ public class DetectorTests
         File.WriteAllText(Path.Combine(mods.Root, "Bad", "manifest.json"), "{ not json");
         List<InstalledMod> scanned = ModsFolderScanner.Scan(mods.Root);
         Assert.NotNull(Assert.Single(scanned).ManifestError);
-        Assert.Empty(ObsoleteDetector.Detect(scanned, Db));
+        Assert.Empty(ObsoleteDetector.Detect(scanned, Db, Translate));
     }
 
     [Fact]
@@ -239,7 +248,7 @@ public class DetectorTests
         File.WriteAllText(Path.Combine(mods.Root, "NoId", "manifest.json"), "{\"Name\": \"NoId\", \"Version\": \"1.0.0\"}");
         List<InstalledMod> scanned = ModsFolderScanner.Scan(mods.Root);
         Assert.Null(Assert.Single(scanned).ManifestError);
-        Assert.Empty(ObsoleteDetector.Detect(scanned, Db));
+        Assert.Empty(ObsoleteDetector.Detect(scanned, Db, Translate));
     }
 
     [Fact]
@@ -261,6 +270,7 @@ public class DetectorTests
         List<Finding> found = ObsoleteDetector.Detect(
             ModsFolderScanner.Scan(mods.Root),
             Db,
+            Translate,
             new[] { target });
         Assert.Empty(found);
     }
@@ -544,7 +554,7 @@ public class ScannerTextTests
     [Fact]
     public void PlaceholdersUseKnownTokens()
     {
-        var allowed = new HashSet<string> { "count", "plural", "removedFolder", "name" };
+        var allowed = new HashSet<string> { "count", "error", "key", "moved", "name", "path", "plural", "removedFolder", "target" };
         foreach (string key in ScannerText.TranslationKeys)
         {
             string text = TestStrings.DefaultValues[key];
