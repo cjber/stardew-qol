@@ -11,6 +11,7 @@ public static class FacingText
     public const string DirectionRight = "facing.direction.right";
     public const string DirectionDown = "facing.direction.down";
     public const string DirectionLeft = "facing.direction.left";
+    public const string CommandDescription = "facing.command.description";
     public const string CommandLoadFirst = "facing.command.load-first";
     public const string CommandUsage = "facing.command.usage";
     public const string CommandStatus = "facing.command.status";
@@ -31,6 +32,7 @@ public static class FacingText
         DirectionRight,
         DirectionDown,
         DirectionLeft,
+        CommandDescription,
         CommandLoadFirst,
         CommandUsage,
         CommandStatus,

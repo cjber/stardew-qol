@@ -175,17 +175,6 @@ public static class CandyHuntRules
         return $"{clamped / 60}:{clamped % 60:D2}";
     }
 
-    public static string FormatClock(int time)
-    {
-        int hours = time / 100;
-        int minutes = time % 100;
-        string suffix = hours >= 12 && hours < 24 ? "PM" : "AM";
-        int displayHours = hours % 12;
-        if (displayHours == 0)
-            displayHours = 12;
-        return $"{displayHours}:{minutes:D2} {suffix}";
-    }
-
     /// <summary>Walkable tiles reachable from start within bounds in four directions.</summary>
     public static HashSet<CandyTile> ReachableTiles(CandyTile start, CandyArea bounds, Func<CandyTile, bool> isWalkable)
     {

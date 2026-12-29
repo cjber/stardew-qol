@@ -211,8 +211,8 @@ internal sealed class CandyHuntFeature
         {
             Game1.addHUDMessage(NoIconMessage(mod.T(CandyHuntText.MessageDay, new
             {
-                start = CandyHuntRules.FormatClock(CandyHuntRules.StartTime),
-                end = CandyHuntRules.FormatClock(CandyHuntRules.EndTime),
+                start = Game1.getTimeOfDayString(CandyHuntRules.StartTime),
+                end = Game1.getTimeOfDayString(CandyHuntRules.EndTime),
             }), 6000f));
         }
     }
@@ -381,7 +381,7 @@ internal sealed class CandyHuntFeature
         IReadOnlyList<CandyTile> spots = CandyHuntRules.PickSpots(candidates, CandyHuntRules.HiddenCandyCount(Config.CandyGoal), rng);
         if (spots.Count < Config.CandyGoal)
         {
-            mod.Monitor.Log($"Only found {spots.Count} hide spots in Pelican Town, need at least {Config.CandyGoal}; the candy hunt was not started.", LogLevel.Error);
+            mod.Monitor.Log(mod.T(CandyHuntText.ConsoleTooFewSpots, new { count = spots.Count, goal = Config.CandyGoal }), LogLevel.Error);
             return;
         }
 
@@ -403,7 +403,7 @@ internal sealed class CandyHuntFeature
         {
             int placed = _spawned.Count;
             ResetActiveState();
-            mod.Monitor.Log($"Only placed {placed} candies in Pelican Town, need at least {Config.CandyGoal}; the candy hunt was not started.", LogLevel.Error);
+            mod.Monitor.Log(mod.T(CandyHuntText.ConsoleTooFewCandies, new { count = placed, goal = Config.CandyGoal }), LogLevel.Error);
             return;
         }
 
@@ -1204,6 +1204,12 @@ internal sealed class CandyHuntFeature
             message.FinaleTotalSeconds,
             message.FinaleRemainingSeconds,
             message.Requests);
+        // The host may play in another language. Resolve names once per update, outside the HUD draw loop.
+        foreach (CandyRequest request in _session.Requests)
+        {
+            if (Game1.getCharacterFromName(request.NpcName) is NPC npc)
+                request.NpcDisplayName = npc.displayName;
+        }
         if (!message.Active)
         {
             _pendingPickup = null;

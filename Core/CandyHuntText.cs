@@ -54,6 +54,8 @@ public static class CandyHuntText
     public const string CommandStartDescription = "candy.command.start.description";
     public const string CommandStopDescription = "candy.command.stop.description";
     public const string CommandResetDescription = "candy.command.reset.description";
+    public const string ConsoleTooFewSpots = "candy.console.too_few_spots";
+    public const string ConsoleTooFewCandies = "candy.console.too_few_candies";
     public const string ConsoleNeedSave = "candy.console.need_save";
     public const string ConsoleHostOnly = "candy.console.host_only";
     public const string ConsoleTravelToTown = "candy.console.travel_to_town";
@@ -117,6 +119,8 @@ public static class CandyHuntText
         CommandStartDescription,
         CommandStopDescription,
         CommandResetDescription,
+        ConsoleTooFewSpots,
+        ConsoleTooFewCandies,
         ConsoleNeedSave,
         ConsoleHostOnly,
         ConsoleTravelToTown,

@@ -39,29 +39,29 @@ internal sealed class ScannerFeature
         helper.Events.GameLoop.UpdateTicked += OnUpdateTicked;
         helper.Events.Input.ButtonsChanged += OnButtonsChanged;
 
-        helper.ConsoleCommands.Add("obsolete_scan", "Scan the Mods folder and list mods that can be removed.", (_, _) =>
+        helper.ConsoleCommands.Add("obsolete_scan", mod.T(ScannerText.CommandScanDescription), (_, _) =>
         {
             if (!RequireEnabled())
                 return;
             Rescan();
             LogFindings(LogLevel.Info);
         });
-        helper.ConsoleCommands.Add("obsolete_remove", "Move flagged mods out of the Mods folder.\n\nUsage: obsolete_remove <folder|unique ID|all>", (_, args) =>
+        helper.ConsoleCommands.Add("obsolete_remove", mod.T(ScannerText.CommandRemoveDescription), (_, args) =>
         {
             if (RequireEnabled())
                 RemoveCommand(args);
         });
-        helper.ConsoleCommands.Add("obsolete_restore", "Move removed mods back into the Mods folder.\n\nUsage: obsolete_restore [folder|unique ID|name|all]  (no argument lists removed mods)", (_, args) =>
+        helper.ConsoleCommands.Add("obsolete_restore", mod.T(ScannerText.CommandRestoreDescription), (_, args) =>
         {
             if (RequireEnabled())
                 RestoreCommand(args);
         });
-        helper.ConsoleCommands.Add("obsolete_ignore", "Stop flagging a mod.\n\nUsage: obsolete_ignore <folder|unique ID>  (no argument lists ignored mods)", (_, args) =>
+        helper.ConsoleCommands.Add("obsolete_ignore", mod.T(ScannerText.CommandIgnoreDescription), (_, args) =>
         {
             if (RequireEnabled())
                 IgnoreCommand(args);
         });
-        helper.ConsoleCommands.Add("obsolete_unignore", "Flag an ignored mod again.\n\nUsage: obsolete_unignore <folder|unique ID>", (_, args) =>
+        helper.ConsoleCommands.Add("obsolete_unignore", mod.T(ScannerText.CommandUnignoreDescription), (_, args) =>
         {
             if (RequireEnabled())
                 UnignoreCommand(args);
@@ -132,7 +132,7 @@ internal sealed class ScannerFeature
             return path;
 
         string fallback = Path.GetDirectoryName(helper.DirectoryPath)!;
-        mod.Monitor.Log($"Could not read SMAPI's Mods folder path; scanning {fallback}.", LogLevel.Warn);
+        mod.Monitor.Log(mod.T(ScannerText.PathUnavailable, new { path = fallback }), LogLevel.Warn);
         return fallback;
     }
 
@@ -146,12 +146,12 @@ internal sealed class ScannerFeature
         }
         catch (Exception ex)
         {
-            mod.Monitor.Log($"Could not read SMAPI's metadata at {metadataPath}, so the obsolete checks are off: {ex.Message}", LogLevel.Warn);
+            mod.Monitor.Log(mod.T(ScannerText.MetadataUnavailable, new { path = metadataPath, error = ex.Message }), LogLevel.Warn);
             database = new ModDatabase(Array.Empty<ModRecord>());
         }
 
         List<InstalledMod> mods = ModsFolderScanner.Scan(modsPath);
-        findings = ObsoleteDetector.Detect(mods, database, Config.IgnoredMods ?? Array.Empty<string>());
+        findings = ObsoleteDetector.Detect(mods, database, Translate, Config.IgnoredMods ?? Array.Empty<string>());
         scanned = true;
         mod.Monitor.Log($"Scanned {mods.Count} mod folders against {database.Records.Count} SMAPI metadata records: {findings.Count} can be removed.");
     }
@@ -162,12 +162,12 @@ internal sealed class ScannerFeature
         try
         {
             string target = remover.Remove(finding.Mod, finding);
-            mod.Monitor.Log($"Moved {finding.Mod.Label} from Mods/{finding.Mod.RelativePath} to {target}.", LogLevel.Info);
+            mod.Monitor.Log(mod.T(ScannerText.CommandMove, new { name = finding.Mod.Label, path = finding.Mod.RelativePath, target }), LogLevel.Info);
             return null;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
         {
-            mod.Monitor.Log($"Could not move {finding.Mod.RelativePath}: {ex.Message} Close the game and delete the folder by hand.", LogLevel.Error);
+            mod.Monitor.Log(mod.T(ScannerText.CommandFailed, new { path = finding.Mod.RelativePath, error = ex.Message }), LogLevel.Error);
             return ex.Message;
         }
     }
@@ -176,20 +176,20 @@ internal sealed class ScannerFeature
     {
         if (findings.Count == 0)
         {
-            mod.Monitor.Log("No obsolete or replaced mods found.", LogLevel.Info);
+            mod.Monitor.Log(mod.T(ScannerText.CommandEmpty), LogLevel.Info);
             return;
         }
 
-        mod.Monitor.Log($"{findings.Count} installed mods can be removed (press {Config.OpenMenuKey} or run obsolete_remove):", level);
+        mod.Monitor.Log(mod.T(ScannerText.CommandCount, new { count = findings.Count, key = Config.OpenMenuKey }), level);
         foreach (Finding f in findings)
-            mod.Monitor.Log($"  [{f.KindLabel}] {f.Mod.Label} (Mods/{f.Mod.RelativePath}): {f.Reason}", level);
+            mod.Monitor.Log($"  [{KindLabel(f.Kind)}] {f.Mod.Label} (Mods/{f.Mod.RelativePath}): {f.Reason}", level);
     }
 
     private void RemoveCommand(string[] args)
     {
         if (args.Length == 0)
         {
-            mod.Monitor.Log("Usage: obsolete_remove <folder|unique ID|all>", LogLevel.Info);
+            mod.Monitor.Log(mod.T(ScannerText.CommandUsage), LogLevel.Info);
             return;
         }
 
@@ -199,13 +199,13 @@ internal sealed class ScannerFeature
 
         if (chosen.Count == 0)
         {
-            mod.Monitor.Log($"No flagged mod matches '{target}'. Run obsolete_scan to list them.", LogLevel.Info);
+            mod.Monitor.Log(mod.T(ScannerText.CommandUnmatched, new { target }), LogLevel.Info);
             return;
         }
 
         int moved = chosen.Count(f => Remove(f) is null);
         Rescan();
-        mod.Monitor.Log($"Moved {moved} of {chosen.Count} mods to Mods/{ModRemover.RemovedFolderName}. Restart the game to finish.", LogLevel.Info);
+        mod.Monitor.Log(mod.T(ScannerText.CommandMoved, new { moved, count = chosen.Count, removedFolder = ModRemover.RemovedFolderName }), LogLevel.Info);
     }
 
     private void RestoreCommand(string[] args)
@@ -214,8 +214,8 @@ internal sealed class ScannerFeature
         if (args.Length == 0)
         {
             mod.Monitor.Log(removed.Count == 0
-                ? "No removed mods."
-                : "Removed mods (restore with obsolete_restore <name|unique ID|all>):\n  " + string.Join("\n  ", removed.Select(FormatRemoved)), LogLevel.Info);
+                ? mod.T(ScannerText.CommandNoRemoved)
+                : mod.T(ScannerText.CommandRemoved) + "\n  " + string.Join("\n  ", removed.Select(FormatRemoved)), LogLevel.Info);
             return;
         }
 
@@ -223,7 +223,7 @@ internal sealed class ScannerFeature
         IReadOnlyList<RemovedMod> matches = remover.FindRemoved(target);
         if (matches.Count == 0)
         {
-            mod.Monitor.Log($"No removed mod matches '{target}'. Run obsolete_restore to list them.", LogLevel.Info);
+            mod.Monitor.Log(mod.T(ScannerText.CommandNoMatch, new { target }), LogLevel.Info);
             return;
         }
 
@@ -234,11 +234,11 @@ internal sealed class ScannerFeature
             {
                 string path = remover.Restore(entry);
                 restored++;
-                mod.Monitor.Log($"Restored {entry.Label} to {path}. Restart the game to load it.", LogLevel.Info);
+                mod.Monitor.Log(mod.T(ScannerText.CommandRestored, new { name = entry.Label, path }), LogLevel.Info);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
             {
-                mod.Monitor.Log($"Could not restore {entry.Label}: {ex.Message}", LogLevel.Error);
+                mod.Monitor.Log(mod.T(ScannerText.CommandRestoreFailed, new { name = entry.Label, error = ex.Message }), LogLevel.Error);
             }
         }
 
@@ -246,10 +246,13 @@ internal sealed class ScannerFeature
             Rescan();
     }
 
-    private static string FormatRemoved(RemovedMod removed)
+    internal string KindLabel(FindingKind kind) =>
+        mod.T(kind == FindingKind.Obsolete ? ScannerText.KindObsolete : ScannerText.KindReplaced);
+
+    private string FormatRemoved(RemovedMod removed)
     {
         string id = string.IsNullOrEmpty(removed.UniqueId) ? removed.FolderName : removed.UniqueId;
-        string kind = string.IsNullOrEmpty(removed.Kind) ? "" : $" [{removed.Kind}]";
+        string kind = Enum.TryParse(removed.Kind, out FindingKind parsed) ? $" [{KindLabel(parsed)}]" : "";
         return $"{removed.Label} ({id}){kind}";
     }
 
@@ -259,8 +262,8 @@ internal sealed class ScannerFeature
         if (args.Length == 0)
         {
             mod.Monitor.Log(current.Length == 0
-                ? "Usage: obsolete_ignore <folder|unique ID> (nothing is ignored yet)"
-                : "Ignored mods (flag again with obsolete_unignore <folder|unique ID>):\n  " + string.Join("\n  ", current), LogLevel.Info);
+                ? mod.T(ScannerText.CommandIgnoreUsage)
+                : mod.T(ScannerText.CommandIgnoredList) + "\n  " + string.Join("\n  ", current), LogLevel.Info);
             return;
         }
 
@@ -268,7 +271,7 @@ internal sealed class ScannerFeature
         InstalledMod? match = FindInstalledMod(raw);
         if (match is null)
         {
-            mod.Monitor.Log($"No installed mod matches '{raw}'. Run obsolete_scan or use its unique ID from manifest.json.", LogLevel.Info);
+            mod.Monitor.Log(mod.T(ScannerText.CommandNotInstalled, new { target = raw }), LogLevel.Info);
             return;
         }
 
@@ -276,14 +279,14 @@ internal sealed class ScannerFeature
         Config.IgnoredMods = IgnoredMods.With(current, target).ToArray();
         mod.Helper.WriteConfig(mod.Config);
         Rescan();
-        mod.Monitor.Log($"Ignoring {target}. {findings.Count} mods can still be removed.", LogLevel.Info);
+        mod.Monitor.Log(mod.T(ScannerText.CommandIgnoring, new { target, count = findings.Count }), LogLevel.Info);
     }
 
     private void UnignoreCommand(string[] args)
     {
         if (args.Length == 0)
         {
-            mod.Monitor.Log("Usage: obsolete_unignore <folder|unique ID>", LogLevel.Info);
+            mod.Monitor.Log(mod.T(ScannerText.CommandUnignoreUsage), LogLevel.Info);
             return;
         }
 
@@ -300,14 +303,14 @@ internal sealed class ScannerFeature
 
         if (!current.Any(Matches))
         {
-            mod.Monitor.Log($"'{raw}' is not in the ignore list. Run obsolete_ignore with no arguments to list ignored mods.", LogLevel.Info);
+            mod.Monitor.Log(mod.T(ScannerText.CommandNotIgnored, new { target = raw }), LogLevel.Info);
             return;
         }
 
         Config.IgnoredMods = current.Where(e => !Matches(e)).ToArray();
         mod.Helper.WriteConfig(mod.Config);
         Rescan();
-        mod.Monitor.Log($"Stopped ignoring {canonical ?? raw}.", LogLevel.Info);
+        mod.Monitor.Log(mod.T(ScannerText.CommandUnignored, new { target = canonical ?? raw }), LogLevel.Info);
     }
 
     private InstalledMod? FindInstalledMod(string target)

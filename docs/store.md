@@ -102,6 +102,10 @@ The top of the settings page in Generic Mod Config Menu, showing the Reminders a
 
 Restart the game after changing an `Enabled` switch or editing the file by hand.
 
+## Languages
+
+The mod is available in English, French, German, Hungarian, Italian, Japanese, Korean, Brazilian Portuguese, Russian, Simplified Chinese, Spanish and Turkish. All languages except English are machine translated. Corrections are welcome.
+
 ## Compatibility
 
 Stardew Valley 1.6.15 with SMAPI 4.5.2 or later. Works in single player and multiplayer. In multiplayer each player keeps their own reminders and facing lock, and the host's farm details fill the World Almanac; install the mod on every player who wants to read it. New-game options are recorded when the host creates the farm with the mod installed. Uninstalling is safe and leaves saves loadable.

@@ -233,6 +233,10 @@ The file has one section per feature:
 
 Each feature has its own default keys, so they do not clash: F5 for the briefing, F7 for reminders, F8 for the facing lock, F6 and F9 for the World Almanac, and F10 for the scanner. Restart the game after changing an `Enabled` switch or editing the file by hand.
 
+## Languages
+
+The mod is available in English, French, German, Hungarian, Italian, Japanese, Korean, Brazilian Portuguese, Russian, Simplified Chinese, Spanish and Turkish. All languages except English are machine translated. Corrections are welcome.
+
 ## Compatibility
 
 Works in single player and multiplayer. In multiplayer each player keeps their own reminders and facing lock, and the host's farm details fill the World Almanac; install the mod on every player who wants to read it. New-game options are recorded when the host creates the farm with the mod installed. Uninstalling is safe and leaves saves loadable.

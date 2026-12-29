@@ -52,7 +52,7 @@ internal sealed class AlmanacFeature
         helper.Events.GameLoop.ReturnedToTitle += (_, _) => pendingNewGame = null;
         helper.Events.Input.ButtonsChanged += OnButtonsChanged;
         helper.Events.Input.ButtonPressed += OnButtonPressed;
-        helper.ConsoleCommands.Add("world_info", "Print the world seed and advanced game options of the loaded save.", OnWorldInfoCommand);
+        helper.ConsoleCommands.Add("world_info", mod.T(TranslationKeys.CommandDescription), OnWorldInfoCommand);
     }
 
     internal void OnEnabledChanged()
@@ -234,7 +234,7 @@ internal sealed class AlmanacFeature
         }
         catch (Exception ex)
         {
-            mod.Monitor.Log($"Could not copy the world seed to the clipboard: {ex.Message}", LogLevel.Warn);
+            mod.Monitor.Log(mod.T(TranslationKeys.LogCopyFailed, new { error = ex.Message }), LogLevel.Warn);
         }
         Game1.addHUDMessage(new HUDMessage(WorldInfo.CopyMessage(copied, seed, Strings())) { noIcon = true });
         if (copied)

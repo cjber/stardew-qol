@@ -22,7 +22,7 @@ public sealed record Finding(InstalledMod Mod, FindingKind Kind, string Reason)
 public static class ObsoleteDetector
 {
     /// <param name="ignoredMods">Unique IDs or Mods-relative folder paths to never flag.</param>
-    public static List<Finding> Detect(IReadOnlyList<InstalledMod> mods, ModDatabase database, IReadOnlyCollection<string>? ignoredMods = null)
+    public static List<Finding> Detect(IReadOnlyList<InstalledMod> mods, ModDatabase database, Func<string, object?, string> translate, IReadOnlyCollection<string>? ignoredMods = null)
     {
         ignoredMods ??= Array.Empty<string>();
         var findings = new List<Finding>();
@@ -42,7 +42,7 @@ public static class ObsoleteDetector
         {
             var (status, reason) = database.GetStatus(mod.UniqueId!, mod.Version);
             if (status == ModStatus.Obsolete)
-                Add(mod, FindingKind.Obsolete, Sentence(reason) ?? "SMAPI marks this mod obsolete and will not load it.");
+                Add(mod, FindingKind.Obsolete, Sentence(reason) ?? translate(ScannerText.ReasonObsolete, null));
         }
 
         // Replaced: this ID is a former ID of a mod whose current ID is also installed.
@@ -56,7 +56,7 @@ public static class ObsoleteDetector
             if (successor is not null)
             {
                 InstalledMod current = valid.First(m => string.Equals(m.UniqueId, successor.Id, StringComparison.OrdinalIgnoreCase));
-                Add(mod, FindingKind.Replaced, $"Replaced by {current.Label} in {current.RelativePath}, which is also installed.");
+                Add(mod, FindingKind.Replaced, translate(ScannerText.ReasonReplaced, new { name = current.Label, path = current.RelativePath }));
             }
         }
 

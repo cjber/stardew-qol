@@ -50,9 +50,11 @@ public static class TranslationKeys
     public const string MessageCopied = "message.copied";
     public const string MessageCopyFailed = "message.copy-failed";
 
+    public const string CommandDescription = "command.description";
     public const string CommandLoadFirst = "command.load-first";
     public const string CommandNoPlayer = "command.no-player";
 
+    public const string LogCopyFailed = "log.copy-failed";
     public const string LogRecorded = "log.recorded";
 
     public const string ConfigOpenKeyName = "config.open-key.name";
@@ -92,8 +94,10 @@ public static class TranslationKeys
         MessageSeed,
         MessageCopied,
         MessageCopyFailed,
+        CommandDescription,
         CommandLoadFirst,
         CommandNoPlayer,
+        LogCopyFailed,
         LogRecorded,
         ConfigOpenKeyName,
         ConfigOpenKeyTooltip,

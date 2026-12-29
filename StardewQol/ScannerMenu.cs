@@ -160,7 +160,7 @@ internal sealed class ScannerMenu : IClickableMenu
                 new
                 {
                     count = this.findings.Count,
-                    plural = this.findings.Count == 1 ? "" : "s",
+                    plural = this.findings.Count == 1 ? "" : this.scanner.Translate(ScannerText.MenuPlural),
                     removedFolder = ModRemover.RemovedFolderName,
                 });
         Utility.drawTextWithShadow(b, Fit(summary, w - Pad * 2), Game1.smallFont, new Vector2(x + Pad, y + 92), Game1.textColor);
@@ -176,12 +176,7 @@ internal sealed class ScannerMenu : IClickableMenu
                 hovered = f;
             drawTextureBox(b, Game1.mouseCursors, new Rectangle(384, 373, 18, 18), x + Pad - 12, rowY, rowW + 12, RowHeight - 8, Color.White, 4f, drawShadow: false);
 
-            string kindLabel = f.Kind switch
-            {
-                FindingKind.Obsolete => this.scanner.Translate(ScannerText.KindObsolete),
-                FindingKind.Replaced => this.scanner.Translate(ScannerText.KindReplaced),
-                _ => f.KindLabel,
-            };
+            string kindLabel = this.scanner.KindLabel(f.Kind);
             string tag = $"[{kindLabel}]";
             Utility.drawTextWithShadow(b, tag, Game1.smallFont, new Vector2(x + Pad + 16, rowY + 20), KindColor(f.Kind));
             float tagW = Game1.smallFont.MeasureString(tag + " ").X;
