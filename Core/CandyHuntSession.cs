@@ -96,6 +96,28 @@ public sealed class CandyHuntSession
         return true;
     }
 
+    /// <summary>Add wishes up to <paramref name="targetCount"/> without changing existing wishes or repeating villagers or candies.</summary>
+    public IReadOnlyList<CandyRequest> TopUpRequests(
+        IReadOnlyList<CandyVillager> villagers,
+        int targetCount,
+        IEnumerable<string> availableCandyIds,
+        Random rng)
+    {
+        if (!Active || Stage != CandyHuntStages.Candy)
+            return Array.Empty<CandyRequest>();
+        HashSet<string> usedNpcs = new(_requests.Select(request => request.NpcName), StringComparer.Ordinal);
+        HashSet<string> usedCandies = new(_requests.Select(request => request.ItemId), StringComparer.Ordinal);
+        List<CandyVillager> remainingVillagers = villagers
+            .Where(villager => !usedNpcs.Contains(villager.Name))
+            .ToList();
+        IEnumerable<string> remainingCandies = availableCandyIds
+            .Where(id => !usedCandies.Contains(id));
+
+        IReadOnlyList<CandyRequest> added = CandyHuntRules.PickRequests(remainingVillagers, targetCount - _requests.Count, remainingCandies, rng);
+        _requests.AddRange(added);
+        return added;
+    }
+
     /// <summary>Add the time bonus when the candy stage ends without a finale.</summary>
     public void FinishCandyStage(int timeBonusPerSecond)
     {

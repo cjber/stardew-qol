@@ -12,6 +12,7 @@ All notable changes to this project are documented here. The format follows
 - Deleting a later reminder no longer cancels one that is waiting to pop up today.
 - `lockfacing up`, `right`, `down` and `left` now turn the farmer to that direction as well as locking it.
 - In split screen, each player has their own facing lock.
+- A candy hunt started before villagers reach town now gains its wishes as they arrive.
 
 ## [1.2.0] - 2026-12-30
 
