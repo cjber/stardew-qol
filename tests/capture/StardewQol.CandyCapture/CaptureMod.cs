@@ -22,6 +22,7 @@ public sealed class CaptureMod : Mod
     private const string CandyMarker = "cjber.StardewQol/CandyHunt/candy";
     private const string FinaleMarker = "cjber.StardewQol/CandyHunt/finale";
     private const string PlayedDateKey = "cjber.StardewQol/CandyHunt/playedDate";
+    private const BindingFlags AnyInstance = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
     private const int Goal = 6;
     private const int MaxSweetRetries = 6;
     // Farmer's tile, and how far to the side an onlooker stands: the benches under the autumn bushes, then the
@@ -375,16 +376,20 @@ public sealed class CaptureMod : Mod
         this.Monitor.Log($"town characters: {names}", LogLevel.Info);
     }
 
+    private object CandyHunt()
+    {
+        IModInfo info = this.Helper.ModRegistry.Get("cjber.StardewQol")!;
+        object bundle = info.GetType().GetProperty("Mod", AnyInstance)!.GetValue(info)!;
+        return bundle.GetType().GetProperty("CandyHunt", AnyInstance)!.GetValue(bundle)!;
+    }
+
     // Reads the live wish list from the bundle's candy hunt session.
     private List<(string? NpcName, string? ItemId)> ReadRequests()
     {
-        const BindingFlags Any = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
         List<(string?, string?)> result = new();
-        IModInfo? info = this.Helper.ModRegistry.Get("cjber.StardewQol");
-        object? bundle = info?.GetType().GetProperty("Mod", Any)?.GetValue(info);
-        object? feature = bundle?.GetType().GetProperty("CandyHunt", Any)?.GetValue(bundle);
-        object? session = feature?.GetType().GetField("_session", Any)?.GetValue(feature);
-        if (session?.GetType().GetProperty("Requests", Any)?.GetValue(session) is not IEnumerable requests)
+        object feature = this.CandyHunt();
+        object? session = feature.GetType().GetField("_session", AnyInstance)?.GetValue(feature);
+        if (session?.GetType().GetProperty("Requests", AnyInstance)?.GetValue(session) is not IEnumerable requests)
             return result;
         foreach (object request in requests)
         {
@@ -658,6 +663,8 @@ public sealed class CaptureMod : Mod
         this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(0.5);
     }
 
+    // The hunt hides the pumpkin on a random tile, which a bush or roof can cover, so the real one moves to an open
+    // spot by the river. Its recorded tile changes first: the hunt counts a pumpkin removed from there as found.
     private void PrepareFinaleShot()
     {
         Vector2? finale = this.FindFinaleTile();
@@ -667,39 +674,20 @@ public sealed class CaptureMod : Mod
             Environment.Exit(1);
             return;
         }
-        this.Monitor.Log($"framing finale Great Pumpkin at ({finale.Value.X},{finale.Value.Y})", LogLevel.Info);
-        GameLocation location = Game1.currentLocation;
-        (int X, int Y, int Facing)[] offsets =
+        Vector2 stage = new(69, 63);
+        if (finale.Value != stage)
         {
-            (-2, 0, 1),
-            (2, 0, 3),
-            (0, 2, 0),
-            (0, -2, 2),
-            (-2, 1, 1),
-            (2, 1, 3),
-            (-2, -1, 1),
-            (2, -1, 3),
-        };
-        int standX = (int)finale.Value.X - 2;
-        int standY = (int)finale.Value.Y;
-        int facing = 1;
-        foreach ((int dx, int dy, int face) in offsets)
-        {
-            int x = (int)finale.Value.X + dx;
-            int y = (int)finale.Value.Y + dy;
-            Vector2 candidate = new(x, y);
-            if (!location.isTileOnMap(candidate) || !location.isTilePassable(candidate) || location.isWaterTile(x, y))
-                continue;
-            if (location.objects.ContainsKey(candidate))
-                continue;
-            standX = x;
-            standY = y;
-            facing = face;
-            break;
+            GameLocation location = Game1.currentLocation;
+            StardewValley.Object pumpkin = location.objects[finale.Value];
+            object feature = this.CandyHunt();
+            feature.GetType().GetField("_finaleTile", AnyInstance)!.SetValue(feature, stage);
+            location.objects.Remove(finale.Value);
+            pumpkin.TileLocation = stage;
+            location.objects[stage] = pumpkin;
         }
         Game1.options.desiredBaseZoomLevel = 1.25f;
-        PlacePlayer(standX, standY, facing);
-        this.Monitor.Log($"standing at ({standX},{standY}) facing {facing} for finale pumpkin at ({finale.Value.X},{finale.Value.Y})", LogLevel.Info);
+        PlacePlayer((int)stage.X - 2, (int)stage.Y, 1);
+        this.Monitor.Log($"moved the finale Great Pumpkin from ({finale.Value.X},{finale.Value.Y}) to ({stage.X},{stage.Y})", LogLevel.Info);
     }
 
     private void CollectFinale()
