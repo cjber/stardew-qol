@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
+using StardewModdingAPI.Utilities;
 using StardewQol.Core;
 using StardewValley;
 using StardewValley.BellsAndWhistles;
@@ -16,7 +17,7 @@ namespace StardewQol;
 internal sealed class FacingFeature
 {
     private readonly ModEntry mod;
-    private readonly FacingLockState state = new();
+    private readonly PerScreen<FacingLockState> state = new(() => new FacingLockState());
 
     public FacingFeature(ModEntry mod)
     {
@@ -51,9 +52,9 @@ internal sealed class FacingFeature
     {
         var helper = mod.Helper;
         helper.Events.Input.ButtonPressed += OnButtonPressed;
-        helper.Events.GameLoop.SaveLoaded += (_, _) => state.Reset();
-        helper.Events.GameLoop.DayStarted += (_, _) => state.Reset();
-        helper.Events.GameLoop.ReturnedToTitle += (_, _) => state.Reset();
+        helper.Events.GameLoop.SaveLoaded += (_, _) => state.Value.Reset();
+        helper.Events.GameLoop.DayStarted += (_, _) => state.Value.Reset();
+        helper.Events.GameLoop.ReturnedToTitle += (_, _) => state.Value.Reset();
         helper.Events.GameLoop.UpdateTicking += OnUpdateTicking;
         helper.Events.Display.RenderingHud += OnRenderingHud;
         helper.ConsoleCommands.Add(
@@ -65,7 +66,21 @@ internal sealed class FacingFeature
     internal void OnEnabledChanged()
     {
         if (!Config.Enabled)
-            state.Reset();
+            state.ResetAllScreens();
+    }
+
+    /// <summary>Turns the local farmer to <paramref name="direction"/> and locks their facing to it.</summary>
+    internal void LockDirection(int direction)
+    {
+        FacingLockState current = state.Value;
+        // A lock already held would veto the turn.
+        current.Disable();
+        // faceDirection replaces the current animation, which would cut off eating or a tool swing before it finishes.
+        if (Game1.player.CanMove)
+            Game1.player.faceDirection(direction);
+        else
+            Game1.player.FacingDirection = direction;
+        current.Enable(direction);
     }
 
     private void OnButtonPressed(object? sender, ButtonPressedEventArgs e)
@@ -98,13 +113,13 @@ internal sealed class FacingFeature
         switch (FacingCommands.Parse(args))
         {
             case FacingCommand.Enable:
-                state.Enable(Game1.player.FacingDirection);
+                state.Value.Enable(Game1.player.FacingDirection);
                 break;
             case FacingCommand.Disable:
-                state.Disable();
+                state.Value.Disable();
                 break;
             case FacingCommand.Toggle:
-                state.Toggle(Game1.player.FacingDirection);
+                state.Value.Toggle(Game1.player.FacingDirection);
                 break;
             case FacingCommand.EnableDirection:
                 if (!FacingCommands.TryParseDirection(args[0], out int direction))
@@ -112,7 +127,7 @@ internal sealed class FacingFeature
                     mod.Monitor.Log(mod.T(FacingText.CommandUsage), LogLevel.Warn);
                     return;
                 }
-                state.Enable(direction);
+                LockDirection(direction);
                 break;
             case FacingCommand.Status:
                 LogStatus();
@@ -134,15 +149,16 @@ internal sealed class FacingFeature
 
     private string StatusMessage()
     {
-        string key = FacingText.StatusKey(state.IsLocked);
-        return state.IsLocked
-            ? mod.T(key, new { direction = mod.T(FacingText.DirectionKey(state.LockedFacing)) })
+        FacingLockState current = state.Value;
+        string key = FacingText.StatusKey(current.IsLocked);
+        return current.IsLocked
+            ? mod.T(key, new { direction = mod.T(FacingText.DirectionKey(current.LockedFacing)) })
             : mod.T(key);
     }
 
     private void ToggleLock()
     {
-        state.Toggle(Game1.player.FacingDirection);
+        state.Value.Toggle(Game1.player.FacingDirection);
         LogStatus();
         if (FacingHud.ShouldShowToggleMessage(Config.ShowHudMessages))
             Game1.addHUDMessage(new HUDMessage(StatusMessage()) { noIcon = true });
@@ -152,18 +168,19 @@ internal sealed class FacingFeature
     {
         if (!Config.Enabled || !Context.IsWorldReady)
             return;
-        state.ReleaseIfInEvent(Game1.eventUp);
+        state.Value.ReleaseIfInEvent(Game1.eventUp);
     }
 
     private void OnRenderingHud(object? sender, RenderingHudEventArgs e)
     {
-        if (!Config.Enabled || !FacingHud.ShouldDrawBadge(Config.ShowIndicator, state.IsLocked, Context.IsWorldReady) || Game1.player is null)
+        FacingLockState current = state.Value;
+        if (!Config.Enabled || !FacingHud.ShouldDrawBadge(Config.ShowIndicator, current.IsLocked, Context.IsWorldReady) || Game1.player is null)
             return;
 
         string text = StatusMessage();
         SpriteFont font = Game1.smallFont;
         Vector2 textSize = font.MeasureString(text);
-        Rectangle arrow = ArrowSprites[state.LockedFacing & 3];
+        Rectangle arrow = ArrowSprites[current.LockedFacing & 3];
         const float arrowScale = 2f;
         const int pad = 20;
         int arrowWidth = (int)(arrow.Width * arrowScale);
@@ -233,16 +250,16 @@ internal sealed class FacingFeature
 
 internal static class FacingPatch
 {
-    internal static FacingLockState? State;
+    internal static PerScreen<FacingLockState>? State;
 
     public static bool Prefix(Character __instance)
     {
-        return State is not { IsLocked: true } || !ReferenceEquals(__instance, Game1.player);
+        return State?.Value is not { IsLocked: true } || !ReferenceEquals(__instance, Game1.player);
     }
 
     public static void FaceDirectionPrefix(Character __instance, ref int direction)
     {
-        if (State is not { IsLocked: true } state || !ReferenceEquals(__instance, Game1.player))
+        if (State?.Value is not { IsLocked: true } state || !ReferenceEquals(__instance, Game1.player))
             return;
         if (!FacingDirections.IsValid(direction))
             return;
@@ -253,11 +270,11 @@ internal static class FacingPatch
 
     public static void AnimatePrefix(FarmerSprite __instance, ref int whichAnimation)
     {
-        if (State is not { IsLocked: true } || Game1.player is null)
+        if (State?.Value is not { IsLocked: true } state || Game1.player is null)
             return;
         if (!ReferenceEquals(__instance, Game1.player.FarmerSprite))
             return;
 
-        whichAnimation = FacingAnimations.MapToFacing(whichAnimation, State.LockedFacing);
+        whichAnimation = FacingAnimations.MapToFacing(whichAnimation, state.LockedFacing);
     }
 }

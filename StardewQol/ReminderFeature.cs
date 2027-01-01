@@ -150,7 +150,7 @@ internal sealed class ReminderFeature
     internal bool Add(string text, GameDate start, int repeatEveryDays, out string message)
     {
         ReminderBook book = LoadBook();
-        ReminderError? error = book.TryAdd(text, start, repeatEveryDays, ModEntry.Today, out Reminder? added);
+        ReminderError? error = book.TryAdd(text, start, repeatEveryDays, ModEntry.Today, out Reminder? added, pending.Value.Ids);
         if (error is not null)
         {
             message = TranslateReminderError(error);

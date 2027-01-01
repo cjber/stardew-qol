@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using StardewQol.Core;
 using Xunit;
 
@@ -230,5 +232,124 @@ public class CandyHuntSessionTests
         int score = session.Score;
         Assert.False(session.CompleteRequest("Pam", 50, "(O)223"));
         Assert.Equal(score, session.Score);
+    }
+
+    [Fact]
+    public void TopUpRequestsFillsThreeWishesAfterEmptyStart()
+    {
+        CandyHuntSession session = new();
+        session.Start(6, 180);
+        Assert.Empty(session.Requests);
+
+        CandyVillager[] villagers =
+        {
+            new("Pam", "Pam"),
+            new("Lewis", "Lewis"),
+            new("Robin", "Robin"),
+            new("Linus", "Linus"),
+        };
+        string[] sweets = { "(O)612", "(O)220", "(O)223", "(O)221" };
+
+        IReadOnlyList<CandyRequest> added = session.TopUpRequests(villagers, CandyHuntRules.RequestCount, sweets, Array.Empty<string>(), new Random(1));
+        Assert.Equal(CandyHuntRules.RequestCount, added.Count);
+        Assert.Equal(CandyHuntRules.RequestCount, session.Requests.Count);
+        Assert.Equal(CandyHuntRules.RequestCount, session.Requests.Select(r => r.NpcName).Distinct().Count());
+        Assert.Equal(CandyHuntRules.RequestCount, session.Requests.Select(r => r.ItemId).Distinct().Count());
+    }
+
+    [Fact]
+    public void TopUpRequestsAddsOnlyMissingWishesWithoutChangingOrRepeatingExistingOnes()
+    {
+        CandyHuntSession session = new();
+        session.Start(6, 180, new[]
+        {
+            new CandyRequest { NpcName = "Pam", NpcDisplayName = "Pam", ItemId = "(O)612" },
+        });
+
+        CandyVillager[] villagers =
+        {
+            new("Pam", "Pam"),
+            new("Lewis", "Lewis"),
+            new("Robin", "Robin"),
+            new("Linus", "Linus"),
+        };
+        string[] sweets = { "(O)612", "(O)220", "(O)223", "(O)221" };
+
+        IReadOnlyList<CandyRequest> added = session.TopUpRequests(villagers, CandyHuntRules.RequestCount, sweets, Array.Empty<string>(), new Random(2));
+        Assert.Equal(2, added.Count);
+        Assert.Equal(CandyHuntRules.RequestCount, session.Requests.Count);
+        Assert.Equal("Pam", session.Requests[0].NpcName);
+        Assert.Equal("(O)612", session.Requests[0].ItemId);
+        Assert.Equal(CandyHuntRules.RequestCount, session.Requests.Select(r => r.NpcName).Distinct().Count());
+        Assert.Equal(CandyHuntRules.RequestCount, session.Requests.Select(r => r.ItemId).Distinct().Count());
+
+        Assert.Empty(session.TopUpRequests(villagers, CandyHuntRules.RequestCount, sweets, Array.Empty<string>(), new Random(3)));
+    }
+
+    [Fact]
+    public void TopUpRequestsCountsFulfilledWishesTowardLimit()
+    {
+        CandyHuntSession session = new();
+        session.Start(6, 180, new[]
+        {
+            new CandyRequest { NpcName = "Pam", NpcDisplayName = "Pam", ItemId = "(O)612" },
+            new CandyRequest { NpcName = "Lewis", NpcDisplayName = "Lewis", ItemId = "(O)220" },
+        });
+        Assert.True(session.CompleteRequest("Pam", 50, "(O)612"));
+
+        CandyVillager[] villagers =
+        {
+            new("Pam", "Pam"),
+            new("Lewis", "Lewis"),
+            new("Robin", "Robin"),
+            new("Linus", "Linus"),
+        };
+        string[] sweets = { "(O)612", "(O)220", "(O)223", "(O)221" };
+
+        IReadOnlyList<CandyRequest> added = session.TopUpRequests(villagers, CandyHuntRules.RequestCount, sweets, Array.Empty<string>(), new Random(4));
+        CandyRequest third = Assert.Single(added);
+        Assert.Equal(CandyHuntRules.RequestCount, session.Requests.Count);
+        Assert.NotEqual("Pam", third.NpcName);
+        Assert.NotEqual("Lewis", third.NpcName);
+        Assert.NotEqual("(O)612", third.ItemId);
+        Assert.NotEqual("(O)220", third.ItemId);
+        Assert.True(session.Requests[0].Fulfilled);
+
+        Assert.Empty(session.TopUpRequests(villagers, CandyHuntRules.RequestCount, sweets, Array.Empty<string>(), new Random(5)));
+    }
+
+    [Fact]
+    public void TopUpRequestsDoesNothingInFinaleOrWhenInactive()
+    {
+        CandyVillager[] villagers =
+        {
+            new("Pam", "Pam"),
+            new("Lewis", "Lewis"),
+            new("Robin", "Robin"),
+        };
+        string[] sweets = { "(O)612", "(O)220", "(O)223" };
+
+        CandyHuntSession inactive = new();
+        Assert.Empty(inactive.TopUpRequests(villagers, CandyHuntRules.RequestCount, sweets, Array.Empty<string>(), new Random(1)));
+        Assert.Empty(inactive.Requests);
+
+        CandyHuntSession finale = new();
+        finale.Start(1, 180);
+        finale.EnterFinale(45, 1);
+        Assert.Empty(finale.TopUpRequests(villagers, CandyHuntRules.RequestCount, sweets, Array.Empty<string>(), new Random(1)));
+        Assert.Empty(finale.Requests);
+    }
+
+    [Fact]
+    public void TopUpRequestsAsksOnlyForCarriedSweetsWhenOneCandyEndsTheStage()
+    {
+        CandyHuntSession session = new();
+        session.Start(2, 180);
+        session.Collect(10);
+
+        CandyVillager[] villagers = { new("Pam", "Pam"), new("Lewis", "Lewis") };
+        IReadOnlyList<CandyRequest> added = session.TopUpRequests(
+            villagers, CandyHuntRules.RequestCount, new[] { "(O)220", "(O)223" }, new[] { "(O)612" }, new Random(1));
+        Assert.Equal("(O)612", Assert.Single(added).ItemId);
     }
 }

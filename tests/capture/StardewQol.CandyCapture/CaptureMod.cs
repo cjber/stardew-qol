@@ -22,8 +22,17 @@ public sealed class CaptureMod : Mod
     private const string CandyMarker = "cjber.StardewQol/CandyHunt/candy";
     private const string FinaleMarker = "cjber.StardewQol/CandyHunt/finale";
     private const string PlayedDateKey = "cjber.StardewQol/CandyHunt/playedDate";
+    private const BindingFlags AnyInstance = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
     private const int Goal = 6;
     private const int MaxSweetRetries = 6;
+    // Farmer's tile, and how far to the side an onlooker stands: the benches under the autumn bushes, then the
+    // tree and pumpkin at the edge of the town square.
+    private static readonly (string Shot, int X, int Y, int Onlooker)[] LeadScenes =
+    {
+        ("candy-lead", 48, 77, 4),
+        ("candy-lead-alt", 35, 64, -4),
+    };
+
     private static readonly TimeSpan SweetPickupTimeout = TimeSpan.FromSeconds(10);
 
     private readonly string? outputDir = Environment.GetEnvironmentVariable("SQ_CAPTURE_OUT");
@@ -44,7 +53,8 @@ public sealed class CaptureMod : Mod
     private string? requestNpcName;
     private string? requestItemId;
     private NPC? requestNpc;
-    private readonly List<StardewValley.Object> liftedCandy = new();
+    private int leadIndex;
+    private DateTime leadDeadline;
     private int timeBeforeLead;
     private int sweetRetries;
     private int sweetTargetIndex = -1;
@@ -132,6 +142,7 @@ public sealed class CaptureMod : Mod
                 this.TakeScreenshot("candy-villager-wish");
                 Game1.viewportFreeze = false;
                 CloseOverlays();
+                this.GiveTreat(1);
                 this.DeliverRequest();
                 this.step = 4;
                 this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(1.0);
@@ -155,21 +166,19 @@ public sealed class CaptureMod : Mod
             case 20:
                 this.StageLeadHandover();
                 this.step = 21;
-                // Wait out the item hold-up pose so nothing is raised over the player's head.
-                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(6.0);
+                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(1.0);
                 break;
             case 21:
-                // The thank-you dialogue would cover the scene; the handover itself is already done.
+                FrameLeadHandover();
+                this.DeliverRequest();
+                // The thank-you dialogue would cover the villager's reaction.
                 CloseOverlays();
                 ClearHudMessages();
+                this.leadDeadline = DateTime.UtcNow + TimeSpan.FromSeconds(5);
                 this.step = 22;
-                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(0.6);
                 break;
             case 22:
-                this.TakeScreenshot("candy-lead");
-                this.RestoreAfterLead();
-                this.step = 6;
-                this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(0.2);
+                this.CaptureLeadReaction();
                 break;
             case 15:
                 ClearHudMessages();
@@ -367,16 +376,20 @@ public sealed class CaptureMod : Mod
         this.Monitor.Log($"town characters: {names}", LogLevel.Info);
     }
 
+    private object CandyHunt()
+    {
+        IModInfo info = this.Helper.ModRegistry.Get("cjber.StardewQol")!;
+        object bundle = info.GetType().GetProperty("Mod", AnyInstance)!.GetValue(info)!;
+        return bundle.GetType().GetProperty("CandyHunt", AnyInstance)!.GetValue(bundle)!;
+    }
+
     // Reads the live wish list from the bundle's candy hunt session.
     private List<(string? NpcName, string? ItemId)> ReadRequests()
     {
-        const BindingFlags Any = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
         List<(string?, string?)> result = new();
-        IModInfo? info = this.Helper.ModRegistry.Get("cjber.StardewQol");
-        object? bundle = info?.GetType().GetProperty("Mod", Any)?.GetValue(info);
-        object? feature = bundle?.GetType().GetProperty("CandyHunt", Any)?.GetValue(bundle);
-        object? session = feature?.GetType().GetField("_session", Any)?.GetValue(feature);
-        if (session?.GetType().GetProperty("Requests", Any)?.GetValue(session) is not IEnumerable requests)
+        object feature = this.CandyHunt();
+        object? session = feature.GetType().GetField("_session", AnyInstance)?.GetValue(feature);
+        if (session?.GetType().GetProperty("Requests", AnyInstance)?.GetValue(session) is not IEnumerable requests)
             return result;
         foreach (object request in requests)
         {
@@ -434,53 +447,66 @@ public sealed class CaptureMod : Mod
         this.Monitor.Log($"opened request dialogue for {npcName} asking for {itemId}; activeMenu={Game1.activeClickableMenu?.GetType().Name ?? "none"}", LogLevel.Info);
     }
 
-    // The lead image: with three candies in the bag at dusk, the last villager takes the treat they wished for
-    // on the open town square. Candy lying near the square is lifted off the ground until the shot is taken.
+    // Two candidates for the lead image: at dusk a villager takes the treat they wished for, while the farmer
+    // still holds up a second one. Only the first is in the gallery; the other stays in the capture folder.
     private void StageLeadHandover()
     {
         if (Game1.currentLocation is not { } town)
             return;
-        List<(string? NpcName, string? ItemId)> requests = ReadRequests();
-        (string? npcName, string? itemId) = requests.LastOrDefault(r => r.NpcName is not null);
-        this.requestNpc = town.characters.FirstOrDefault(c => c.Name == npcName);
-        if (this.requestNpc is null || itemId is null)
-        {
-            this.Monitor.Log("no villager request for the lead shot", LogLevel.Error);
-            Environment.Exit(1);
-            return;
-        }
-        this.requestItemId = itemId;
-        this.requestNpcName = npcName;
-        this.liftedCandy.Clear();
-        foreach ((Vector2 tile, _) in this.FindCandies().Where(c => Math.Abs(c.Tile.X - this.warpX) < 9 && Math.Abs(c.Tile.Y - this.warpY) < 7))
-        {
-            if (!town.objects.TryGetValue(tile, out StardewValley.Object? candy) || candy is null)
-                continue;
-            // Hide the candy instead of removing it: removal fires ObjectListChanged, the hunt counts it
-            // as collected, and restoring the object leaves a candy the hunt will never pick up.
-            candy.isTemporarilyInvisible = true;
-            this.liftedCandy.Add(candy);
-        }
-        this.timeBeforeLead = Game1.timeOfDay;
-        Game1.timeOfDay = 1840;
-        Game1.options.desiredBaseZoomLevel = 1.5f;
-        ClearHudMessages();
-        CloseOverlays();
-        PlacePlayer(this.warpX, this.warpY, 1);
-        StageNpc(this.requestNpc, this.warpX + 1, this.warpY, 3);
-        int slot = 0;
+        (_, int x, int y, int onlooker) = LeadScenes[this.leadIndex];
+        (this.requestNpcName, this.requestItemId) = this.ReadRequests()[^(this.leadIndex + 1)];
+        this.requestNpc = town.characters.First(c => c.Name == this.requestNpcName);
+        if (this.leadIndex == 0)
+            this.timeBeforeLead = Game1.timeOfDay;
+        Game1.timeOfDay = 1800;
+        Game1.options.desiredBaseZoomLevel = 2f;
+        // Keeps the toolbar at the bottom while the farmer stands low in the frame.
+        Game1.options.pinToolbarToggle = true;
+        this.GiveTreat(2);
+        Game1.player.CurrentToolIndex = Game1.player.Items.ToList().FindIndex(i => i?.QualifiedItemId == this.requestItemId);
+        PlacePlayer(x, y, 1);
+        StageNpc(this.requestNpc, x + 1, y, 3);
+        int distance = onlooker;
         foreach (NPC other in town.characters.Where(c => c.IsVillager && !ReferenceEquals(c, this.requestNpc)))
-            StageNpc(other, this.warpX + (slot == 0 ? 3 : -4), this.warpY + (slot++ == 0 ? 1 : -1), 2);
-        this.DeliverRequest();
+        {
+            StageNpc(other, x + distance, y - 1, 2);
+            // Everyone after the first onlooker stands outside the frame.
+            distance += Math.Sign(onlooker) * 6;
+        }
     }
 
-    private void RestoreAfterLead()
+    // Centres the pair between the hunt panel and the toolbar.
+    private static void FrameLeadHandover()
     {
-        foreach (StardewValley.Object candy in this.liftedCandy)
-            candy.isTemporarilyInvisible = false;
-        this.liftedCandy.Clear();
+        Game1.viewportFreeze = true;
+        Game1.viewport.X = (int)Game1.player.Position.X + 64 - Game1.viewport.Width / 2;
+        Game1.viewport.Y = (int)Game1.player.Position.Y + 64 - Game1.viewport.Height * 78 / 100;
+    }
+
+    private void CaptureLeadReaction()
+    {
+        // The last drawn frame is what gets captured, so the reaction must already have shown for a frame.
+        if (this.requestNpc is not { IsEmoting: true } npc || npc.CurrentEmoteIndex <= Character.happyEmote)
+        {
+            if (DateTime.UtcNow < this.leadDeadline)
+                return;
+            this.Monitor.Log($"{this.requestNpcName} did not react to the handover", LogLevel.Error);
+            Environment.Exit(1);
+        }
+        this.TakeScreenshot(LeadScenes[this.leadIndex].Shot);
+        Game1.player.Items.ReduceId(this.requestItemId, 1);
+        Game1.player.CurrentToolIndex = 0;
+        Game1.viewportFreeze = false;
+        this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(0.2);
+        if (++this.leadIndex < LeadScenes.Length)
+        {
+            this.step = 20;
+            return;
+        }
         Game1.timeOfDay = this.timeBeforeLead;
+        Game1.options.pinToolbarToggle = false;
         Game1.options.desiredBaseZoomLevel = 1f;
+        this.step = 6;
     }
 
     // Puts the player on dry, empty ground a few tiles from the target, facing it along the row.
@@ -510,25 +536,15 @@ public sealed class CaptureMod : Mod
         Environment.Exit(1);
     }
 
-    private static void PlaceObject(GameLocation location, string id, int x, int y)
+    private void GiveTreat(int count)
     {
-        Vector2 tile = new(x, y);
-        location.objects.Remove(tile);
-        if (ItemRegistry.Create(id, 1, 0, allowNull: true) is StardewValley.Object item)
-        {
-            item.TileLocation = tile;
-            location.objects.Add(tile, item);
-        }
+        Game1.player.addItemToInventoryBool(ItemRegistry.Create(this.requestItemId, count));
     }
 
     private void DeliverRequest()
     {
-        if (this.requestNpc is null || this.requestItemId is null)
+        if (this.requestNpc is null)
             return;
-        Item? item = ItemRegistry.Create(this.requestItemId, 1, 0, allowNull: true);
-        if (item is null)
-            return;
-        Game1.player.addItemToInventoryBool(item);
         this.requestNpc.checkAction(Game1.player, Game1.currentLocation);
         this.Monitor.Log($"delivered {this.requestItemId} to {this.requestNpcName}; activeMenu={Game1.activeClickableMenu?.GetType().Name ?? "none"}", LogLevel.Info);
     }
@@ -647,6 +663,8 @@ public sealed class CaptureMod : Mod
         this.stepAt = DateTime.UtcNow + TimeSpan.FromSeconds(0.5);
     }
 
+    // The hunt hides the pumpkin on a random tile, which a bush or roof can cover, so the real one moves to an open
+    // spot by the river. Its recorded tile changes first: the hunt counts a pumpkin removed from there as found.
     private void PrepareFinaleShot()
     {
         Vector2? finale = this.FindFinaleTile();
@@ -656,39 +674,20 @@ public sealed class CaptureMod : Mod
             Environment.Exit(1);
             return;
         }
-        this.Monitor.Log($"framing finale Great Pumpkin at ({finale.Value.X},{finale.Value.Y})", LogLevel.Info);
-        GameLocation location = Game1.currentLocation;
-        (int X, int Y, int Facing)[] offsets =
+        Vector2 stage = new(69, 63);
+        if (finale.Value != stage)
         {
-            (-2, 0, 1),
-            (2, 0, 3),
-            (0, 2, 0),
-            (0, -2, 2),
-            (-2, 1, 1),
-            (2, 1, 3),
-            (-2, -1, 1),
-            (2, -1, 3),
-        };
-        int standX = (int)finale.Value.X - 2;
-        int standY = (int)finale.Value.Y;
-        int facing = 1;
-        foreach ((int dx, int dy, int face) in offsets)
-        {
-            int x = (int)finale.Value.X + dx;
-            int y = (int)finale.Value.Y + dy;
-            Vector2 candidate = new(x, y);
-            if (!location.isTileOnMap(candidate) || !location.isTilePassable(candidate) || location.isWaterTile(x, y))
-                continue;
-            if (location.objects.ContainsKey(candidate))
-                continue;
-            standX = x;
-            standY = y;
-            facing = face;
-            break;
+            GameLocation location = Game1.currentLocation;
+            StardewValley.Object pumpkin = location.objects[finale.Value];
+            object feature = this.CandyHunt();
+            feature.GetType().GetField("_finaleTile", AnyInstance)!.SetValue(feature, stage);
+            location.objects.Remove(finale.Value);
+            pumpkin.TileLocation = stage;
+            location.objects[stage] = pumpkin;
         }
         Game1.options.desiredBaseZoomLevel = 1.25f;
-        PlacePlayer(standX, standY, facing);
-        this.Monitor.Log($"standing at ({standX},{standY}) facing {facing} for finale pumpkin at ({finale.Value.X},{finale.Value.Y})", LogLevel.Info);
+        PlacePlayer((int)stage.X - 2, (int)stage.Y, 1);
+        this.Monitor.Log($"moved the finale Great Pumpkin from ({finale.Value.X},{finale.Value.Y}) to ({stage.X},{stage.Y})", LogLevel.Info);
     }
 
     private void CollectFinale()

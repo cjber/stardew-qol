@@ -9,7 +9,7 @@
 <a href="https://github.com/cjber/stardew-qol/releases/latest"><img src="https://img.shields.io/github/v/release/cjber/stardew-qol" alt="Latest release"></a>
 </p>
 
-![The farmer stands beside a villager after delivering a treat in the town square at dusk](docs/screenshots/candy-lead.png)
+![A villager reacts happily as the farmer hands over a treat at dusk in Pelican Town](docs/screenshots/candy-lead.png)
 
 Trick-or-Treat Candy Hunt: find each villager the treat they wish for before the clock runs out.
 

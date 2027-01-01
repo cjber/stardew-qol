@@ -27,7 +27,6 @@ internal sealed class ReminderMenu : IClickableMenu
 
     private readonly ModEntry mod;
     private readonly TextBox textBox;
-    private readonly ClickableComponent textBoxArea;
 
     private int season;
     private int day;
@@ -78,7 +77,6 @@ internal sealed class ReminderMenu : IClickableMenu
             textLimit = ReminderBook.MaxTextLength,
             Text = "",
         };
-        textBoxArea = new ClickableComponent(new Rectangle(textBox.X, textBox.Y, textBox.Width, 48), "text");
         textBox.SelectMe();
 
         AddStepper(SeasonX, DateRowY, d => season = (season + d + 4) % 4);
@@ -154,12 +152,12 @@ internal sealed class ReminderMenu : IClickableMenu
     public override void receiveLeftClick(int x, int y, bool playSound = true)
     {
         base.receiveLeftClick(x, y, playSound);
-        if (textBoxArea.containsPoint(x, y))
-        {
-            textBox.SelectMe();
-            return;
-        }
+        // Update selects or deselects from the pointer, so calling it every tick would drop focus when the pointer moves away.
+        // It opens the controller's on-screen keyboard only on a new selection.
         textBox.Selected = false;
+        textBox.Update();
+        if (textBox.Selected)
+            return;
 
         foreach (var (button, step) in steppers)
         {
@@ -204,15 +202,26 @@ internal sealed class ReminderMenu : IClickableMenu
         }
     }
 
+    public override void receiveGamePadButton(Buttons button)
+    {
+        base.receiveGamePadButton(button);
+        // The game maps these buttons to the first menu key, E by default, which a selected text box would keep as typing.
+        if (button is Buttons.B or Buttons.Y or Buttons.Start)
+            textBox.Selected = false;
+    }
+
     public override void receiveKeyPress(Keys key)
     {
         if (textBox.Selected)
         {
             if (key == Keys.Escape)
                 textBox.Selected = false;
-            else if (key == Keys.Enter)
-                TryAdd();
-            return;
+            else
+            {
+                if (key == Keys.Enter)
+                    TryAdd();
+                return;
+            }
         }
         base.receiveKeyPress(key);
     }
@@ -221,12 +230,6 @@ internal sealed class ReminderMenu : IClickableMenu
     {
         textBox.Selected = false;
         base.cleanupBeforeExit();
-    }
-
-    public override void update(GameTime time)
-    {
-        base.update(time);
-        textBox.Update();
     }
 
     public override void draw(SpriteBatch b)

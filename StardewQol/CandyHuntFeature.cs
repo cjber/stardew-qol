@@ -349,7 +349,10 @@ internal sealed class CandyHuntFeature
             if (!_session.Active)
                 return;
             if (e.IsMultipleOf(60))
+            {
+                TopUpRequests();
                 BroadcastState();
+            }
             return;
         }
 
@@ -407,16 +410,7 @@ internal sealed class CandyHuntFeature
             return;
         }
 
-        List<CandyVillager> villagers = new();
-        foreach (NPC npc in location.characters)
-        {
-            if (!npc.IsVillager)
-                continue;
-            string displayName = string.IsNullOrWhiteSpace(npc.displayName) ? npc.Name : npc.displayName;
-            villagers.Add(new CandyVillager(npc.Name, displayName));
-        }
-        IEnumerable<string> hiddenSweet = _spawned.Values.Where(id => id != CandyHuntRules.CursedCandyItemId);
-        IReadOnlyList<CandyRequest> requests = CandyHuntRules.PickRequests(villagers, CandyHuntRules.RequestCount, hiddenSweet, rng);
+        IReadOnlyList<CandyRequest> requests = CandyHuntRules.PickRequests(CollectTownVillagers(location), CandyHuntRules.RequestCount, HiddenSweets(), rng);
         _session.Start(Config.CandyGoal, Config.HuntSeconds, requests);
         Game1.player.modData[CandyHuntRules.PlayedDateKey] = CandyHuntRules.DateKey(Game1.currentSeason, Game1.dayOfMonth, Game1.year);
         BroadcastState();
@@ -427,6 +421,42 @@ internal sealed class CandyHuntFeature
             time = CandyHuntRules.FormatTime(_session.TotalSeconds),
         }), 6000f));
         mod.Monitor.Log($"Started candy hunt with {_spawned.Count} candies ({requests.Count} wishes, goal {Config.CandyGoal}, {Config.HuntSeconds}s) at {string.Join(", ", _spawned.Keys.Select(t => $"({t.X},{t.Y})"))}.", LogLevel.Info);
+    }
+
+    private static List<CandyVillager> CollectTownVillagers(GameLocation location)
+    {
+        List<CandyVillager> villagers = new();
+        foreach (NPC npc in location.characters)
+        {
+            if (!npc.IsVillager)
+                continue;
+            string displayName = string.IsNullOrWhiteSpace(npc.displayName) ? npc.Name : npc.displayName;
+            villagers.Add(new CandyVillager(npc.Name, displayName));
+        }
+        return villagers;
+    }
+
+    private IEnumerable<string> HiddenSweets() => _spawned.Values.Where(id => id != CandyHuntRules.CursedCandyItemId);
+
+    private static IEnumerable<string> CarriedSweets(GameLocation location) =>
+        location.farmers
+            .SelectMany(farmer => farmer.Items)
+            .Where(item => item is { Stack: > 0 } && CandyHuntRules.CandyItemIds.Contains(item.QualifiedItemId))
+            .Select(item => item.QualifiedItemId);
+
+    /// <summary>Gives open wishes to villagers who reach town after the hunt started.</summary>
+    private void TopUpRequests()
+    {
+        if (_huntLocation == null)
+            return;
+        IReadOnlyList<CandyRequest> added = _session.TopUpRequests(
+            CollectTownVillagers(_huntLocation),
+            CandyHuntRules.RequestCount,
+            HiddenSweets(),
+            CarriedSweets(_huntLocation),
+            Game1.random);
+        if (added.Count > 0)
+            mod.Monitor.Log($"Added {added.Count} villager wish(es) as villagers arrived in town (total {_session.Requests.Count}).", LogLevel.Debug);
     }
 
     private bool SpawnCandy(GameLocation location, CandyTile spot, string qualifiedId)

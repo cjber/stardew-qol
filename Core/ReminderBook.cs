@@ -16,7 +16,14 @@ public sealed class ReminderBook
     public IReadOnlyList<Reminder> All => reminders;
 
     /// <summary>Adds a reminder, or returns why it was rejected and adds nothing.</summary>
-    public ReminderError? TryAdd(string text, GameDate start, int repeatEveryDays, GameDate today, out Reminder? added)
+    /// <param name="reservedIds">IDs still in use outside the book: a one-off waiting to pop up has already left it.</param>
+    public ReminderError? TryAdd(
+        string text,
+        GameDate start,
+        int repeatEveryDays,
+        GameDate today,
+        out Reminder? added,
+        IEnumerable<int>? reservedIds = null)
     {
         added = null;
         text = (text ?? "").Trim();
@@ -33,7 +40,7 @@ public sealed class ReminderBook
 
         added = new Reminder
         {
-            Id = reminders.Count == 0 ? 1 : reminders.Max(r => r.Id) + 1,
+            Id = reminders.Select(r => r.Id).Concat(reservedIds ?? Enumerable.Empty<int>()).DefaultIfEmpty(0).Max() + 1,
             Text = text,
             StartDay = start.AbsoluteDay,
             RepeatEveryDays = repeatEveryDays,

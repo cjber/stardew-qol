@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using StardewModdingAPI;
 using StardewValley;
@@ -6,16 +7,24 @@ using StardewValley.Menus;
 
 namespace StardewQol.CaptureShared;
 
-/// <summary>Makes the scripted Xvfb capture window fill a 1600x900 display, and checks that it does.</summary>
+/// <summary>Makes the scripted Xvfb capture window fill its display, and checks that it does.</summary>
 internal static class CaptureDisplay
 {
+    private static readonly Point Size = ReadSize();
+
+    private static Point ReadSize()
+    {
+        int[] size = (Environment.GetEnvironmentVariable("SQ_CAPTURE_SCREEN") ?? "1600x900").Split('x').Take(2).Select(int.Parse).ToArray();
+        return new Point(size[0], size[1]);
+    }
+
     /// <summary>Sizes the game window from inside the game: on a busy machine the capture script's resize can land before the game is ready, which keeps a 1280px back buffer.</summary>
     public static void Fill()
     {
         if (Environment.GetEnvironmentVariable("SQ_CAPTURE_XVFB") != "1")
             return;
         Game1.options.setWindowedOption("Windowed");
-        Game1.game1.SetWindowSize(1600, 900);
+        Game1.game1.SetWindowSize(Size.X, Size.Y);
         Game1.game1.Window.Position = Point.Zero;
     }
 
@@ -24,10 +33,10 @@ internal static class CaptureDisplay
         if (Environment.GetEnvironmentVariable("SQ_CAPTURE_XVFB") != "1")
             return;
         var display = Game1.graphics.GraphicsDevice.PresentationParameters;
-        if (display.BackBufferWidth != 1600 || display.BackBufferHeight != 900)
-            throw new InvalidOperationException($"back buffer is {display.BackBufferWidth}x{display.BackBufferHeight}, expected 1600x900");
+        if (display.BackBufferWidth != Size.X || display.BackBufferHeight != Size.Y)
+            throw new InvalidOperationException($"back buffer is {display.BackBufferWidth}x{display.BackBufferHeight}, expected {Size.X}x{Size.Y}");
         Rectangle bounds = Game1.game1.Window.ClientBounds;
-        if (bounds != new Rectangle(0, 0, 1600, 900))
+        if (bounds != new Rectangle(Point.Zero, Size))
             throw new InvalidOperationException($"game window does not fill the capture display: {bounds}");
     }
 }

@@ -1,27 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "5f93d2fe199650ee81ab1c95d861ca7714f6f6775297cce6410624b7e170192e",
+  "input_digest": "f11c10d6e0cc7573bb8c156a19303614d2444146c6e0f1dde6fbb1d5feac638f",
   "digest_scheme": 4,
-  "source_commit": "0e21d5c70d2867c7b120af9da4c2df4c47715d45",
+  "source_commit": "64f96a898bcaaa1c0a78882eafc879a035ff51ca",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-29T23:07:40Z"
+    "finished_at": "2027-01-01T21:08:17Z"
   },
   "review": {
-    "reviewer": "model:gpt-6",
-    "reviewed_at": "2026-12-29T23:10:53Z",
+    "reviewer": "model:claude-opus-5-6",
+    "reviewed_at": "2027-01-01T21:09:43Z",
     "coverage": {
       "verdict": "pass",
-      "note": "All seven features covered from the hunt through configuration."
+      "note": "All seven README features are shown: farm briefing, reminders (pop-up and menu), facing lock, World Almanac, candy hunt (handover, HUD, wish, finale), co-op wedding guests and the obsolete mod scanner, plus the settings page. The four hunt images show different stages, so none are near-duplicates."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/candy-finale.png",
       "kind": "capture",
-      "sha256": "9722523b094122604f5f8757e7394ad96245fc6fd4358959c875fdb4fe0f7ee3",
+      "sha256": "3d8fb25537c6bc0ca5908eeb4fb025f1b69b14a69bc4ad220049b358de2159ad",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -32,12 +32,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Pumpkin visible east of the farmer."
+      "note": "Finale panel: 'Find the Great Pumpkin', score 355, 0:39, 'The Great Pumpkin is to the east', plus a curse line. The golden pumpkin sits in the open just east of the farmer; neither is covered now."
     },
     {
       "path": "docs/screenshots/candy-hunt-hud.png",
       "kind": "capture",
-      "sha256": "3a07ffe49fa1d7707842d0bf564f0f5b0a2bb58f087bbffb03963c974a182aa2",
+      "sha256": "2911c7bb1ec7a50b9b813410f91831d425f2e5bbf9a84c80327c78a715623a8a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -48,12 +48,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Three of six candies and three wishes read clearly."
+      "note": "Hunt panel at 3/6, score 80, 2:51 with Pam's Plum Pudding done and Pierre and Lewis still waiting. A rainbow candy lies on the cobbles just ahead of the farmer, as the caption says more candy is waiting."
     },
     {
       "path": "docs/screenshots/candy-lead.png",
       "kind": "capture",
-      "sha256": "33ee5890884a7d442deebf438e8ba6b8e5abae19ef4801c0d6d8d8a302830221",
+      "sha256": "8da693663f98919e9742048b7094fdea0c828c9ba8b80e154e52ab5fad7bf209",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -64,12 +64,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Dusk frames Lewis beside the farmer with a completed wish, stronger than the daytime counter."
+      "note": "At 6:10 pm in autumn Pelican Town the farmer holds a pumpkin pie overhead and Lewis reacts with a smile bubble; the hunt panel shows Lewis: Pumpkin Pie (done), 3/6 and score 130. The pair, pie and bubble read at 300 px. Chosen over candy-lead-alt.png, which is mostly plain cobbles with every wish done and a curse line. A small faint pie near the left edge does not touch the subject."
     },
     {
       "path": "docs/screenshots/candy-villager-wish.png",
       "kind": "capture",
-      "sha256": "46935176bfc58e29e3d2f4e90e98bf8f19a5a17a4c92d3cf3df32223ef3e0cb2",
+      "sha256": "11bf85f4b0ed57919598340d74ea074cce13b7621a58931b6d7a0ea2e37a85bc",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -80,12 +80,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Pierre asks for Pumpkin Pie in the dialogue."
+      "note": "Pam asks 'Could you find me the Plum Pudding I'm craving for Spirit's Eve?' with her portrait; the panel above lists the same wish. Dialogue and panel do not overlap."
     },
     {
       "path": "docs/screenshots/facing-lock.png",
       "kind": "capture",
-      "sha256": "1c176cbcea7caf8c17c53018dea05ee68e19f227a74a8ecf225f349b592acb27",
+      "sha256": "7be7d1596cf125f418e838d34f3a6e28a6a260a02bd67089ebe515ae6bc94736",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -96,12 +96,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Upward facing badge visible."
+      "note": "Farmer in the aisle between two crop fields, back to the camera, watering can selected, badge 'Facing locked: up' whole at the top left. Nothing covers the farmer or crops being faced."
     },
     {
       "path": "docs/screenshots/farm-briefing.png",
       "kind": "capture",
-      "sha256": "a475c884722ba2b20f0b8c176c9fa7d3101fac987a09a4fb057cbbf4ba15545c",
+      "sha256": "401b361c332d995a1ec03389a301de668ce96a977137ae415de41e3c161b749b",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -112,12 +112,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Both columns fit with a wrapped crop warning."
+      "note": "Farm Briefing for Monday, Fall 22: rain tomorrow, Spirit's Eve in 5 days, George's birthday in 2, 54 ripe crops, 54 that die unripe, 3 finished machines and three reminders. Both columns fit inside the panel."
     },
     {
       "path": "docs/screenshots/gmcm-settings.png",
       "kind": "capture",
-      "sha256": "516f19fc94dfc688e439f414c4dfb06d96bc3b0fe6616a4ad46e782067c0cde8",
+      "sha256": "e503ce466e664507d663fc426c597aba52e9962b063f4329a05f457022275e0a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -128,12 +128,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "F7, F8 and LeftStick legible."
+      "note": "Generic Mod Config Menu page titled Homestead Helper with the Reminders (F7) and Facing lock (F8, LeftStick) sections, each with an Enabled box, and a scrollbar for the rest, as the caption says."
     },
     {
       "path": "docs/screenshots/obsolete-scanner.png",
       "kind": "capture",
-      "sha256": "03e0e1cda865ca326265366bb758cdc6b547be3a0b80f8f084205885a36f586e",
+      "sha256": "4ab999ce1bf58b7050bfce191ae35b33aad8db74c128141175830e4deef6f9af",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -144,12 +144,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "All four entries readable. Back sits over the frame, clear of content."
+      "note": "Title screen scanner with three Obsolete rows and one Replaced row, each with folder, reason and a Remove button. The panel now ends left of the BACK sign, and no text is cut."
     },
     {
       "path": "docs/screenshots/reminder-popup.png",
       "kind": "capture",
-      "sha256": "6d108a4b6d17ad89ed4231887457e8880694870e868f26dd37cfbe960e597409",
+      "sha256": "18042a2a8cd7cff38fc13b4e7f5ff7c58376e36e607f4e33b63cbe11382c9e15",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -160,12 +160,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Time and message agree at 10:20 am."
+      "note": "Message box 'Reminder: Harvest the parsnips and replant before the rain' over the Cindersap Forest pond, clock at Thu. 4, 10:20 am, as the caption says. Text is whole and the farmer is clear above it."
     },
     {
       "path": "docs/screenshots/reminders-menu.png",
       "kind": "capture",
-      "sha256": "7626f035509620693a6488c7919e686a6da6205e5ff0ade7b3d9c466648b7cd3",
+      "sha256": "106e5f00eaacfbf34911f81d0c20a5e4fe7886e41e512c86a7c861ad6b949126",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -176,12 +176,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Four dated reminders fit."
+      "note": "Reminders menu with text box, date and repeat arrows, Add, and four entries: Spring 5 every 7 days, Spring 7 every 28, Fall 13, Fall 16 every 112, each with a red X. Matches the README caption."
     },
     {
       "path": "docs/screenshots/wedding-guests.png",
       "kind": "capture",
-      "sha256": "ce58ca39e5d7552e4a7a47778788074ba52548e667681da3d418d07731c00bcd",
+      "sha256": "ca74cb3d76d5ab4307bbf804ee4978db16ad5328526b79216049197c0c37cca4",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -192,12 +192,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Altar and guests in frame."
+      "note": "Co-op wedding in the town square: couple under the white arch facing Lewis, townsfolk in rows, and the other player at the front right nearest the altar. The guest's back view resembles the groom but the position matches the caption."
     },
     {
       "path": "docs/screenshots/world-almanac.png",
       "kind": "capture",
-      "sha256": "8f98273b618766ce0fb3b912aa2001ec05cababc66988241258e4135c52956a7",
+      "sha256": "4684583a2c900c93dd9b72cc51904c69a2f858d2dfafa317780254dbf86581bb",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -208,7 +208,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Seed and options readable."
+      "note": "World Almanac page: Juniper (Standard), seed 424242, bundles, year 1 guarantee, mine rewards, farm monsters, profit margin, cabins, cabin layout and legacy randomization, one readable line each."
     },
     {
       "path": "media/icon-400.png",
@@ -217,7 +217,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "Book and star distinct at thumbnail size."
+      "note": "Pixel-art green almanac with a gold sun and cream pages, dark outline, clear margins on plain pale blue. Book and sun are distinct at 64 px. Simple, but crisp and recognisable as the almanac."
     }
   ]
 }

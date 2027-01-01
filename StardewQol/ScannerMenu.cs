@@ -44,14 +44,13 @@ internal sealed class ScannerMenu : IClickableMenu
 
     private void Layout()
     {
-        int w = Math.Min(1200, Game1.uiViewport.Width - 64);
-        int h = Math.Min(840, Game1.uiViewport.Height - 64);
-        this.initialize((Game1.uiViewport.Width - w) / 2, (Game1.uiViewport.Height - h) / 2, w, h, showUpperRightCloseButton: true);
+        // TitleMenu rebuilds its Back sign only after resizing this menu, so the layout works from its zoom, not its bounds.
+        (int x, int y, int w, int h) = MenuLayout.ScannerPanel(Game1.uiViewport.Width, Game1.uiViewport.Height, this.onTitle ? TitleMenu.pixelZoom : null);
+        this.initialize(x, y, w, h, showUpperRightCloseButton: true);
         int arrowX = this.xPositionOnScreen + w - Pad - 44;
         this.upArrow = new ClickableTextureComponent(new Rectangle(arrowX, this.yPositionOnScreen + RowsTop + 8, 44, 48), Game1.mouseCursors, new Rectangle(421, 459, 11, 12), 4f);
         this.downArrow = new ClickableTextureComponent(new Rectangle(arrowX, this.yPositionOnScreen + RowsTop + this.VisibleRows * RowHeight - 64, 44, 48), Game1.mouseCursors, new Rectangle(421, 472, 11, 12), 4f);
 
-        // Buttons sit bottom left: on the title screen the game draws its Back button bottom right.
         int by = this.yPositionOnScreen + h - 92;
         float labelWidth = Game1.smallFont.MeasureString(this.scanner.Translate(ScannerText.ButtonRescan)).X;
         this.rescanButton = new Rectangle(this.xPositionOnScreen + Pad, by, MenuLayout.RescanWidth(labelWidth), 64);
@@ -215,7 +214,7 @@ internal sealed class ScannerMenu : IClickableMenu
             this.downArrow.draw(b);
 
         int statusX = this.removeAllButton.Right + 24;
-        Utility.drawTextWithShadow(b, Fit(this.status, x + w - Pad - statusX - (this.onTitle ? 140 : 0)), Game1.smallFont, new Vector2(statusX, this.removeAllButton.Y + 16), Game1.textColor);
+        Utility.drawTextWithShadow(b, Fit(this.status, x + w - Pad - statusX), Game1.smallFont, new Vector2(statusX, this.removeAllButton.Y + 16), Game1.textColor);
         DrawButton(b, this.rescanButton, this.scanner.Translate(ScannerText.ButtonRescan), enabled: true);
         DrawButton(b, this.removeAllButton, this.scanner.Translate(ScannerText.ButtonRemoveAll), enabled: this.Pending.Any());
 
