@@ -410,8 +410,7 @@ internal sealed class CandyHuntFeature
             return;
         }
 
-        IEnumerable<string> hiddenSweet = _spawned.Values.Where(id => id != CandyHuntRules.CursedCandyItemId);
-        IReadOnlyList<CandyRequest> requests = CandyHuntRules.PickRequests(CollectTownVillagers(location), CandyHuntRules.RequestCount, hiddenSweet, rng);
+        IReadOnlyList<CandyRequest> requests = CandyHuntRules.PickRequests(CollectTownVillagers(location), CandyHuntRules.RequestCount, HiddenSweets(), rng);
         _session.Start(Config.CandyGoal, Config.HuntSeconds, requests);
         Game1.player.modData[CandyHuntRules.PlayedDateKey] = CandyHuntRules.DateKey(Game1.currentSeason, Game1.dayOfMonth, Game1.year);
         BroadcastState();
@@ -437,23 +436,13 @@ internal sealed class CandyHuntFeature
         return villagers;
     }
 
-    /// <summary>Sweets a new wish can ask for: still hidden, or already carried by a player in town.</summary>
-    private IEnumerable<string> ObtainableSweets(GameLocation location)
-    {
-        foreach (string id in _spawned.Values)
-        {
-            if (id != CandyHuntRules.CursedCandyItemId)
-                yield return id;
-        }
-        foreach (Farmer farmer in location.farmers)
-        {
-            foreach (Item? item in farmer.Items)
-            {
-                if (item != null && item.Stack > 0 && CandyHuntRules.CandyItemIds.Contains(item.QualifiedItemId, StringComparer.Ordinal))
-                    yield return item.QualifiedItemId;
-            }
-        }
-    }
+    private IEnumerable<string> HiddenSweets() => _spawned.Values.Where(id => id != CandyHuntRules.CursedCandyItemId);
+
+    private static IEnumerable<string> CarriedSweets(GameLocation location) =>
+        location.farmers
+            .SelectMany(farmer => farmer.Items)
+            .Where(item => item is { Stack: > 0 } && CandyHuntRules.CandyItemIds.Contains(item.QualifiedItemId))
+            .Select(item => item.QualifiedItemId);
 
     /// <summary>Gives open wishes to villagers who reach town after the hunt started.</summary>
     private void TopUpRequests()
@@ -463,7 +452,8 @@ internal sealed class CandyHuntFeature
         IReadOnlyList<CandyRequest> added = _session.TopUpRequests(
             CollectTownVillagers(_huntLocation),
             CandyHuntRules.RequestCount,
-            ObtainableSweets(_huntLocation),
+            HiddenSweets(),
+            CarriedSweets(_huntLocation),
             Game1.random);
         if (added.Count > 0)
             mod.Monitor.Log($"Added {added.Count} villager wish(es) as villagers arrived in town (total {_session.Requests.Count}).", LogLevel.Debug);

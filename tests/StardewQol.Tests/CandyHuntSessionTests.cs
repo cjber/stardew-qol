@@ -250,7 +250,7 @@ public class CandyHuntSessionTests
         };
         string[] sweets = { "(O)612", "(O)220", "(O)223", "(O)221" };
 
-        IReadOnlyList<CandyRequest> added = session.TopUpRequests(villagers, CandyHuntRules.RequestCount, sweets, new Random(1));
+        IReadOnlyList<CandyRequest> added = session.TopUpRequests(villagers, CandyHuntRules.RequestCount, sweets, Array.Empty<string>(), new Random(1));
         Assert.Equal(CandyHuntRules.RequestCount, added.Count);
         Assert.Equal(CandyHuntRules.RequestCount, session.Requests.Count);
         Assert.Equal(CandyHuntRules.RequestCount, session.Requests.Select(r => r.NpcName).Distinct().Count());
@@ -275,7 +275,7 @@ public class CandyHuntSessionTests
         };
         string[] sweets = { "(O)612", "(O)220", "(O)223", "(O)221" };
 
-        IReadOnlyList<CandyRequest> added = session.TopUpRequests(villagers, CandyHuntRules.RequestCount, sweets, new Random(2));
+        IReadOnlyList<CandyRequest> added = session.TopUpRequests(villagers, CandyHuntRules.RequestCount, sweets, Array.Empty<string>(), new Random(2));
         Assert.Equal(2, added.Count);
         Assert.Equal(CandyHuntRules.RequestCount, session.Requests.Count);
         Assert.Equal("Pam", session.Requests[0].NpcName);
@@ -283,7 +283,7 @@ public class CandyHuntSessionTests
         Assert.Equal(CandyHuntRules.RequestCount, session.Requests.Select(r => r.NpcName).Distinct().Count());
         Assert.Equal(CandyHuntRules.RequestCount, session.Requests.Select(r => r.ItemId).Distinct().Count());
 
-        Assert.Empty(session.TopUpRequests(villagers, CandyHuntRules.RequestCount, sweets, new Random(3)));
+        Assert.Empty(session.TopUpRequests(villagers, CandyHuntRules.RequestCount, sweets, Array.Empty<string>(), new Random(3)));
     }
 
     [Fact]
@@ -306,7 +306,7 @@ public class CandyHuntSessionTests
         };
         string[] sweets = { "(O)612", "(O)220", "(O)223", "(O)221" };
 
-        IReadOnlyList<CandyRequest> added = session.TopUpRequests(villagers, CandyHuntRules.RequestCount, sweets, new Random(4));
+        IReadOnlyList<CandyRequest> added = session.TopUpRequests(villagers, CandyHuntRules.RequestCount, sweets, Array.Empty<string>(), new Random(4));
         CandyRequest third = Assert.Single(added);
         Assert.Equal(CandyHuntRules.RequestCount, session.Requests.Count);
         Assert.NotEqual("Pam", third.NpcName);
@@ -315,7 +315,7 @@ public class CandyHuntSessionTests
         Assert.NotEqual("(O)220", third.ItemId);
         Assert.True(session.Requests[0].Fulfilled);
 
-        Assert.Empty(session.TopUpRequests(villagers, CandyHuntRules.RequestCount, sweets, new Random(5)));
+        Assert.Empty(session.TopUpRequests(villagers, CandyHuntRules.RequestCount, sweets, Array.Empty<string>(), new Random(5)));
     }
 
     [Fact]
@@ -330,13 +330,26 @@ public class CandyHuntSessionTests
         string[] sweets = { "(O)612", "(O)220", "(O)223" };
 
         CandyHuntSession inactive = new();
-        Assert.Empty(inactive.TopUpRequests(villagers, CandyHuntRules.RequestCount, sweets, new Random(1)));
+        Assert.Empty(inactive.TopUpRequests(villagers, CandyHuntRules.RequestCount, sweets, Array.Empty<string>(), new Random(1)));
         Assert.Empty(inactive.Requests);
 
         CandyHuntSession finale = new();
         finale.Start(1, 180);
         finale.EnterFinale(45, 1);
-        Assert.Empty(finale.TopUpRequests(villagers, CandyHuntRules.RequestCount, sweets, new Random(1)));
+        Assert.Empty(finale.TopUpRequests(villagers, CandyHuntRules.RequestCount, sweets, Array.Empty<string>(), new Random(1)));
         Assert.Empty(finale.Requests);
+    }
+
+    [Fact]
+    public void TopUpRequestsAsksOnlyForCarriedSweetsWhenOneCandyEndsTheStage()
+    {
+        CandyHuntSession session = new();
+        session.Start(2, 180);
+        session.Collect(10);
+
+        CandyVillager[] villagers = { new("Pam", "Pam"), new("Lewis", "Lewis") };
+        IReadOnlyList<CandyRequest> added = session.TopUpRequests(
+            villagers, CandyHuntRules.RequestCount, new[] { "(O)220", "(O)223" }, new[] { "(O)612" }, new Random(1));
+        Assert.Equal("(O)612", Assert.Single(added).ItemId);
     }
 }

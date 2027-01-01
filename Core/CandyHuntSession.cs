@@ -97,10 +97,12 @@ public sealed class CandyHuntSession
     }
 
     /// <summary>Add wishes up to <paramref name="targetCount"/> without changing existing wishes or repeating villagers or candies.</summary>
+    /// <remarks>When one more candy ends the stage, only carried sweets count: picking up a hidden one would leave no time to hand it in.</remarks>
     public IReadOnlyList<CandyRequest> TopUpRequests(
         IReadOnlyList<CandyVillager> villagers,
         int targetCount,
-        IEnumerable<string> availableCandyIds,
+        IEnumerable<string> hiddenSweets,
+        IEnumerable<string> carriedSweets,
         Random rng)
     {
         if (!Active || Stage != CandyHuntStages.Candy)
@@ -110,7 +112,7 @@ public sealed class CandyHuntSession
         List<CandyVillager> remainingVillagers = villagers
             .Where(villager => !usedNpcs.Contains(villager.Name))
             .ToList();
-        IEnumerable<string> remainingCandies = availableCandyIds
+        IEnumerable<string> remainingCandies = (Goal - Collected > 1 ? hiddenSweets.Concat(carriedSweets) : carriedSweets)
             .Where(id => !usedCandies.Contains(id));
 
         IReadOnlyList<CandyRequest> added = CandyHuntRules.PickRequests(remainingVillagers, targetCount - _requests.Count, remainingCandies, rng);
