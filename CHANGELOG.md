@@ -9,6 +9,7 @@ All notable changes to this project are documented here. The format follows
 ### Fixed
 
 - Typing a reminder no longer closes the menu or triggers game shortcuts when the mouse is away from the text box.
+- Deleting a later reminder no longer cancels one that is waiting to pop up today.
 
 ## [1.2.0] - 2026-12-30
 

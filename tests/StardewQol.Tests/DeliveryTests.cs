@@ -95,4 +95,27 @@ public class PendingQueueTests
         Assert.Equal(2, next!.Id);
         Assert.False(queue.TryDequeue(Today, out _));
     }
+
+    [Fact]
+    public void AddingReminderWhileOneOffForTodayIsQueuedDoesNotReuseItsId()
+    {
+        var today = new GameDate(1, 0, 1);
+        var day6 = new GameDate(1, 0, 6);
+        var book = new ReminderBook();
+        var queue = new PendingQueue();
+
+        Assert.Null(book.TryAdd("today note", today, 0, today, out Reminder? first, queue.Ids));
+        foreach (Reminder due in book.TakeDue(today))
+            queue.Enqueue(due, today);
+
+        Assert.Null(book.TryAdd("day 6 note", day6, 0, today, out Reminder? second, queue.Ids));
+        Assert.NotEqual(first!.Id, second!.Id);
+
+        Assert.True(book.Remove(second.Id));
+        queue.Remove(second.Id);
+
+        Assert.True(queue.TryDequeue(today, out Reminder? dequeued));
+        Assert.Equal(first.Id, dequeued!.Id);
+        Assert.Equal("today note", dequeued.Text);
+    }
 }

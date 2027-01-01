@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 
 namespace StardewQol.Core;
 
@@ -8,6 +9,8 @@ public sealed class PendingQueue
     private readonly Queue<(int Day, Reminder Reminder)> items = new();
 
     public int Count => items.Count;
+
+    public IEnumerable<int> Ids => items.Select(item => item.Reminder.Id);
 
     public void Enqueue(Reminder reminder, GameDate day) => items.Enqueue((day.AbsoluteDay, reminder));
 
