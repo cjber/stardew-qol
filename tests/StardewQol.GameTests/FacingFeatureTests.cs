@@ -81,6 +81,34 @@ public class FacingFeatureTests
     }
 
     [Fact]
+    public void LockDirectionLeavesARunningAnimationAlone()
+    {
+        RunWithFeature(feature =>
+        {
+            Farmer farmer = GameTestEnvironment.CreateFarmer();
+            RecordingSprite sprite = GameTestEnvironment.Raw<RecordingSprite>();
+            farmer.Sprite = sprite;
+            GameTestEnvironment.UseScreen(GameTestEnvironment.CreateScreen(0), farmer);
+
+            farmer.CanMove = false;
+            feature.LockDirection(FacingDirections.Left);
+            Assert.Equal(FacingDirections.Left, farmer.FacingDirection);
+            Assert.Equal(0, sprite.Turns);
+
+            farmer.CanMove = true;
+            feature.LockDirection(FacingDirections.Right);
+            Assert.Equal(1, sprite.Turns);
+        });
+    }
+
+    private sealed class RecordingSprite : FarmerSprite
+    {
+        internal int Turns;
+
+        public override void faceDirection(int direction) => Turns++;
+    }
+
+    [Fact]
     public void SplitScreenLockIsIsolatedPerScreen()
     {
         RunWithFeature(feature =>

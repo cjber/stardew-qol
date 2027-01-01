@@ -77,6 +77,7 @@ internal static class GameTestEnvironment
         AccessTools.Field(typeof(Farmer), "uniqueMultiplayerID").SetValue(farmer, new NetLong(multiplayerId));
         AccessTools.Field(typeof(Character), "facingDirection").SetValue(farmer, new NetDirection());
         AccessTools.Field(typeof(Character), "simpleNonVillagerNPC").SetValue(farmer, new NetBool());
+        farmer.CanMove = true;
         FieldInfo spriteField = AccessTools.Field(typeof(Character), "sprite");
         spriteField.SetValue(farmer, Activator.CreateInstance(spriteField.FieldType));
         return farmer;

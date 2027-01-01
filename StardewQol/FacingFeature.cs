@@ -54,7 +54,7 @@ internal sealed class FacingFeature
         helper.Events.Input.ButtonPressed += OnButtonPressed;
         helper.Events.GameLoop.SaveLoaded += (_, _) => state.Value.Reset();
         helper.Events.GameLoop.DayStarted += (_, _) => state.Value.Reset();
-        helper.Events.GameLoop.ReturnedToTitle += (_, _) => state.ResetAllScreens();
+        helper.Events.GameLoop.ReturnedToTitle += (_, _) => state.Value.Reset();
         helper.Events.GameLoop.UpdateTicking += OnUpdateTicking;
         helper.Events.Display.RenderingHud += OnRenderingHud;
         helper.ConsoleCommands.Add(
@@ -75,7 +75,11 @@ internal sealed class FacingFeature
         FacingLockState current = state.Value;
         // A lock already held would veto the turn.
         current.Disable();
-        Game1.player.faceDirection(direction);
+        // faceDirection replaces the current animation, which would cut off eating or a tool swing before it finishes.
+        if (Game1.player.CanMove)
+            Game1.player.faceDirection(direction);
+        else
+            Game1.player.FacingDirection = direction;
         current.Enable(direction);
     }
 
