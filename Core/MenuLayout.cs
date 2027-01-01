@@ -17,19 +17,27 @@ public static class MenuLayout
     public static int AddLabelX(int buttonX, float labelWidth) =>
         buttonX - (int)Math.Ceiling(labelWidth) - 5;
 
-    /// <summary>The scanner panel's left edge and width: centred, or moved left and narrowed to end before the title screen's Back sign.</summary>
-    /// <param name="backLeft">The sign's left edge, or null when the scanner opens in a save.</param>
-    public static (int X, int Width) ScannerPanel(int screenWidth, int? backLeft)
+    /// <summary>The scanner panel's bounds: centred, and on the title screen kept clear of the game's own buttons at full width.</summary>
+    /// <param name="titleZoom">The title screen's pixel zoom, or null when the scanner opens in a save.</param>
+    public static (int X, int Y, int Width, int Height) ScannerPanel(int screenWidth, int screenHeight, int? titleZoom)
     {
         int width = Math.Min(1200, screenWidth - 64);
+        int height = Math.Min(840, screenHeight - 64);
         int x = (screenWidth - width) / 2;
-        // The left margin clears the title screen's music button; the gap leaves room for the sign growing on hover.
-        if (backLeft is int left && x + width > left - 16)
-        {
-            width = Math.Min(width, left - 16 - 64);
-            x = left - 16 - width;
-        }
-        return (x, width);
+        int y = (screenHeight - height) / 2;
+        if (titleZoom is not int zoom)
+            return (x, y, width, height);
+
+        // The Back sign is 66x27 art pixels, 16 from the right edge and 8 from the bottom. The gap covers its growth on hover.
+        const int gap = 16;
+        int right = screenWidth - (66 + 16) * zoom - gap;
+        if (x + width <= right)
+            return (x, y, width, height);
+        if (right - width >= 64)
+            return (right - width, y, width, height);
+        // No room beside the sign: end above it, and start below the music and window buttons in the top corners.
+        const int top = 68;
+        return (x, top, width, Math.Min(height, screenHeight - (27 + 8) * zoom - gap - top));
     }
 
     public static int RescanWidth(float labelWidth) =>

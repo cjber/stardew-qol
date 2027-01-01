@@ -59,26 +59,44 @@ public class MenuLayoutTests
     }
 
     [Theory]
-    [InlineData(1280)]
-    [InlineData(1366)]
-    [InlineData(1600)]
-    [InlineData(1920)]
-    [InlineData(2560)]
-    public void ScannerPanelEndsBeforeTheTitleBackSign(int screenWidth)
+    [InlineData(1280, 720)]
+    [InlineData(1366, 768)]
+    [InlineData(1440, 900)]
+    [InlineData(1525, 900)]
+    [InlineData(1526, 900)]
+    [InlineData(1600, 900)]
+    [InlineData(1920, 1080)]
+    [InlineData(2560, 1440)]
+    public void ScannerPanelKeepsItsWidthAndClearsTheTitleButtons(int screenWidth, int screenHeight)
     {
-        int backLeft = screenWidth - 246;
-        (int x, int width) = MenuLayout.ScannerPanel(screenWidth, backLeft);
-        Assert.True(x + width <= backLeft - 16);
-        Assert.True(x >= 64);
-        Assert.InRange(width, 900, 1200);
+        (int x, int y, int width, int height) = MenuLayout.ScannerPanel(screenWidth, screenHeight, titleZoom: 3);
+
+        Assert.Equal(1200, width);
+        Assert.True(height >= 136 + 2 * 144 + 100, "two rows fit between the header and the buttons");
+        var panel = new CandyArea(x, y, width, height);
+        var close = new CandyArea(x + width - 36, y - 8, 48, 48);
+        // The Back sign at its hover size, the music button and the window button.
+        foreach (CandyArea button in new[]
+        {
+            new CandyArea(screenWidth - 246 - 9, screenHeight - 105 - 4, 198 + 18, 81 + 8),
+            new CandyArea(16, 16, 36, 36),
+            new CandyArea(screenWidth - 52, 16, 36, 36),
+        })
+        {
+            Assert.False(Overlaps(panel, button), $"panel {panel} covers {button}");
+            Assert.False(Overlaps(close, button), $"close button {close} covers {button}");
+        }
     }
 
+    private static bool Overlaps(CandyArea a, CandyArea b) =>
+        a.X < b.X + b.Width && b.X < a.X + a.Width && a.Y < b.Y + b.Height && b.Y < a.Y + a.Height;
+
     [Theory]
-    [InlineData(1280, 40, 1200)]
-    [InlineData(1600, 200, 1200)]
-    public void ScannerPanelStaysCentredInASave(int screenWidth, int x, int width)
+    [InlineData(1280, 720, 40, 32, 1200, 656)]
+    [InlineData(1600, 900, 200, 32, 1200, 836)]
+    public void ScannerPanelStaysCentredInASave(int screenWidth, int screenHeight, int x, int y, int width, int height)
     {
-        Assert.Equal((x, width), MenuLayout.ScannerPanel(screenWidth, null));
+        Assert.Equal((x, y, width, height), MenuLayout.ScannerPanel(screenWidth, screenHeight, titleZoom: null));
     }
 
     [Fact]

@@ -44,11 +44,9 @@ internal sealed class ScannerMenu : IClickableMenu
 
     private void Layout()
     {
-        // TitleMenu builds its 66 px Back sign, 16 px from the edge, only after resizing this menu, so its bounds cannot be read here.
-        int? backLeft = this.onTitle ? Game1.uiViewport.Width - (66 + 16) * TitleMenu.pixelZoom : null;
-        (int x, int w) = MenuLayout.ScannerPanel(Game1.uiViewport.Width, backLeft);
-        int h = Math.Min(840, Game1.uiViewport.Height - 64);
-        this.initialize(x, (Game1.uiViewport.Height - h) / 2, w, h, showUpperRightCloseButton: true);
+        // TitleMenu rebuilds its Back sign only after resizing this menu, so the layout works from its zoom, not its bounds.
+        (int x, int y, int w, int h) = MenuLayout.ScannerPanel(Game1.uiViewport.Width, Game1.uiViewport.Height, this.onTitle ? TitleMenu.pixelZoom : null);
+        this.initialize(x, y, w, h, showUpperRightCloseButton: true);
         int arrowX = this.xPositionOnScreen + w - Pad - 44;
         this.upArrow = new ClickableTextureComponent(new Rectangle(arrowX, this.yPositionOnScreen + RowsTop + 8, 44, 48), Game1.mouseCursors, new Rectangle(421, 459, 11, 12), 4f);
         this.downArrow = new ClickableTextureComponent(new Rectangle(arrowX, this.yPositionOnScreen + RowsTop + this.VisibleRows * RowHeight - 64, 44, 48), Game1.mouseCursors, new Rectangle(421, 472, 11, 12), 4f);
