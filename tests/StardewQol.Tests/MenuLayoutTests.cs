@@ -58,6 +58,29 @@ public class MenuLayoutTests
         Assert.Equal(buttonX - 28, rowLeft + textWidth);
     }
 
+    [Theory]
+    [InlineData(1280)]
+    [InlineData(1366)]
+    [InlineData(1600)]
+    [InlineData(1920)]
+    [InlineData(2560)]
+    public void ScannerPanelEndsBeforeTheTitleBackSign(int screenWidth)
+    {
+        int backLeft = screenWidth - 246;
+        (int x, int width) = MenuLayout.ScannerPanel(screenWidth, backLeft);
+        Assert.True(x + width <= backLeft - 16);
+        Assert.True(x >= 64);
+        Assert.InRange(width, 900, 1200);
+    }
+
+    [Theory]
+    [InlineData(1280, 40, 1200)]
+    [InlineData(1600, 200, 1200)]
+    public void ScannerPanelStaysCentredInASave(int screenWidth, int x, int width)
+    {
+        Assert.Equal((x, width), MenuLayout.ScannerPanel(screenWidth, null));
+    }
+
     [Fact]
     public void ScannerRowTextWidthDoesNotGoNegative()
     {

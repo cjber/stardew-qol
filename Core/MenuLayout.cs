@@ -17,6 +17,21 @@ public static class MenuLayout
     public static int AddLabelX(int buttonX, float labelWidth) =>
         buttonX - (int)Math.Ceiling(labelWidth) - 5;
 
+    /// <summary>The scanner panel's left edge and width: centred, or moved left and narrowed to end before the title screen's Back sign.</summary>
+    /// <param name="backLeft">The sign's left edge, or null when the scanner opens in a save.</param>
+    public static (int X, int Width) ScannerPanel(int screenWidth, int? backLeft)
+    {
+        int width = Math.Min(1200, screenWidth - 64);
+        int x = (screenWidth - width) / 2;
+        // The left margin clears the title screen's music button; the gap leaves room for the sign growing on hover.
+        if (backLeft is int left && x + width > left - 16)
+        {
+            width = Math.Min(width, left - 16 - 64);
+            x = left - 16 - width;
+        }
+        return (x, width);
+    }
+
     public static int RescanWidth(float labelWidth) =>
         ScannerButtonWidth(labelWidth);
 
