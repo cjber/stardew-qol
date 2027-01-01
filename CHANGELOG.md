@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Typing a reminder no longer closes the menu or triggers game shortcuts when the mouse is away from the text box.
+
 ## [1.2.0] - 2026-12-30
 
 ### Added

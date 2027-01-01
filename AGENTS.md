@@ -6,7 +6,7 @@ SMAPI mod for Stardew Valley 1.6.15 (SMAPI 4.5.2, C#, .NET 6) that bundles seven
 
 - Setup: install the .NET 6 SDK for the mod and the .NET 8 SDK for the tests. The mod build needs a local Stardew Valley install; the build package finds Steam or GOG installs, or set `GAME_PATH`.
 - Tests only (no game install needed): `SKIP_MOD_BUILD=1 scripts/gate.sh`
-- Gate (tests, mod build, `dist/stardew-qol.zip`, SMAPI smoke under Xvfb): `scripts/gate.sh`. `SKIP_SMOKE=1` skips the game launch.
+- Gate (tests, mod build, `tests/StardewQol.GameTests` against the installed game's DLLs without launching it, `dist/stardew-qol.zip`, SMAPI smoke under Xvfb): `scripts/gate.sh`. `SKIP_SMOKE=1` skips the game launch.
 - Screenshots: `scripts/capture.sh` regenerates every image in `docs/screenshots/` in one run on Xvfb: the test-only `tests/capture/StardewQol.Capture` mod (scanner, reminders, almanac, settings, facing lock; a new game created from the title screen), `StardewQol.CandyCapture` (the `candy-*` shots, lead image included) and `StardewQol.WeddingCapture` (a two-player LAN wedding for `wedding-guests`). `docs/store.json` lists the gallery order.
 - Icon: `python3 scripts/build-icon.py` draws the World Almanac sprite into `StardewQol/assets/almanac.png` and builds `media/icon-400.png` from it.
 - Release: bump `StardewQol/manifest.json` and `CHANGELOG.md`, run the gate, sign and push a `vX.Y.Z` tag on `main`, then upload `dist/stardew-qol.zip` to the GitHub release.

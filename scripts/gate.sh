@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the tests, build the mod (needs a local Stardew Valley install), package dist/ and run the SMAPI smoke.
+# Run the tests, build the mod and run its game tests (both need a local Stardew Valley install), package dist/ and run the SMAPI smoke.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -23,6 +23,7 @@ if [ -n "${GAME_PATH:-}" ]; then
   build_args+=(-p:GamePath="$GAME_PATH")
 fi
 dotnet build StardewQol -c Release --nologo -v quiet "${build_args[@]}"
+dotnet test tests/StardewQol.GameTests --nologo -v quiet "${build_args[@]}"
 scripts/package.sh
 
 if [ "${SKIP_SMOKE:-0}" = "1" ]; then
