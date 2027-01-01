@@ -153,6 +153,8 @@ internal sealed class ReminderMenu : IClickableMenu
     {
         base.receiveLeftClick(x, y, playSound);
         // Update selects or deselects from the pointer, so calling it every tick would drop focus when the pointer moves away.
+        // It opens the controller's on-screen keyboard only on a new selection.
+        textBox.Selected = false;
         textBox.Update();
         if (textBox.Selected)
             return;
