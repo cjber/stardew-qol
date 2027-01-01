@@ -48,11 +48,13 @@ public sealed class CaptureMod : Mod
 
         if (!this.worldRequested && Game1.activeClickableMenu is TitleMenu)
         {
-            if (this.mode == "capture" && !this.scannerShot)
+            if (this.mode != "smoke" && !this.scannerShot)
             {
                 this.CaptureScanner();
                 return;
             }
+            if (this.mode == "scanner")
+                return;
 
             this.worldRequested = NewWorld.TryCreate(coop: false);
             this.Monitor.Log("creating a new game", LogLevel.Info);
@@ -109,8 +111,13 @@ public sealed class CaptureMod : Mod
             return;
 
         this.TakeScreenshot("obsolete-scanner");
-        TitleMenu.subMenu = null;
         this.scannerShot = true;
+        if (this.mode == "scanner")
+        {
+            this.Monitor.Log("capture complete", LogLevel.Info);
+            return;
+        }
+        TitleMenu.subMenu = null;
     }
 
     private void RunCaptureStep()

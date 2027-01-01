@@ -1,14 +1,17 @@
 #!/usr/bin/env bash
 # Rebuild every image in docs/screenshots from real game sessions on Xvfb: the main scenes (obsolete mod scanner,
 # reminders, World Almanac, settings, facing lock), the Spirit's Eve candy hunt and a two-player LAN wedding.
+# `capture.sh scanner` photographs only the title screen scanner, into .cache/scanner-shots and never the gallery. Set
+# SQ_CAPTURE_SCREEN=1280x720x24 to check it on a narrow screen.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+export SQ_CAPTURE_SCREEN="${SQ_CAPTURE_SCREEN:-1600x900x24}"
 if [ -z "${SQ_CAPTURE_XVFB:-}" ]; then
   for attempt in $(seq 0 40); do
     n=$(( 200 + (($$ + attempt * 37) % 700) ))
     if [ -e "/tmp/.X${n}-lock" ] || [ -e "/tmp/.X11-unix/X${n}" ]; then continue; fi
-    Xvfb ":${n}" -screen 0 "${SQ_CAPTURE_SCREEN:-1600x900x24}" -nolisten tcp >/dev/null 2>&1 &
+    Xvfb ":${n}" -screen 0 "$SQ_CAPTURE_SCREEN" -nolisten tcp >/dev/null 2>&1 &
     xvfb_pid=$!
     for _ in $(seq 1 30); do
       if [ -S "/tmp/.X11-unix/X${n}" ] && kill -0 "$xvfb_pid" 2>/dev/null; then break; fi
@@ -55,6 +58,8 @@ MODS="$CACHE/mods"
 DATA="$CACHE/sdv-data"
 GMCM="$CACHE/gmcm/GenericModConfigMenu"
 SHOTS="$CACHE/capture-shots"
+if [ "${1:-}" = scanner ]; then SHOTS="$CACHE/scanner-shots"; fi
+IFS=x read -r WIDTH HEIGHT _ <<< "$SQ_CAPTURE_SCREEN"
 SCREEN="${SQ_WEDDING_SCREEN:-1600x900x24}"
 # The gallery, in store order. Each name is written by one stage below.
 GALLERY=(candy-lead reminder-popup reminders-menu facing-lock farm-briefing world-almanac candy-hunt-hud candy-villager-wish candy-finale
@@ -141,7 +146,7 @@ run_game() {
     candidate=$(xdotool search --onlyvisible --name 'Stardew Valley' 2>/dev/null | head -1 || true)
     if [ -n "$candidate" ] \
       && xdotool windowmove "$candidate" 0 0 2>/dev/null \
-      && xdotool windowsize "$candidate" 1600 900 2>/dev/null; then
+      && xdotool windowsize "$candidate" "$WIDTH" "$HEIGHT" 2>/dev/null; then
       win="$candidate"
       break
     fi
@@ -193,6 +198,12 @@ fake_mod BeeHouseFix "Bee House Flower Range Fix" kirbylink.beehousefix
 fake_mod ColoredChests "Colored Chests" 4befde5c-731c-4853-8e4b-c5cdf946805f
 fake_mod CustomLocalization "Custom Localization" ZaneYork.CustomLocalization
 fake_mod OldLocalization "Custom Localization (old)" SMAPI.CustomLocalization
+if [ "${1:-}" = scanner ]; then
+  run_game "$CACHE/capture-scanner.log" '(ERROR|FATAL) Homestead Helper' \
+    SQ_MODE=scanner SQ_CAPTURE_OUT="$SHOTS"
+  echo "Captured $SHOTS/obsolete-scanner.png"
+  exit 0
+fi
 run_game "$CACHE/capture.log" '(ERROR|FATAL) Homestead Helper' \
   SQ_MODE=capture SQ_CAPTURE_OUT="$SHOTS"
 
